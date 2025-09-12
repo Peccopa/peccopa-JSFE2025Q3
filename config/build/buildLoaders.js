@@ -1,16 +1,20 @@
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
-module.exports = function buildLoaders(options) {
-  const isDev = options.mode === 'development';
+module.exports = function buildLoaders({ mode }) {
+  const isDev = mode === 'development';
+
+  const cssLoaderWithModules = {
+    loader: 'css-loader',
+    options: {
+      modules: {
+        localIdentName: isDev ? '[path][local]' : '[hash:base64:8]',
+      },
+    },
+  };
 
   const scssLoader = {
     test: /\.s[ac]ss$/i,
-    use: [
-      isDev ? 'style-loader' : MiniCssExtractPlugin.loader,
-      'css-loader',
-      'sass-loader',
-    ],
+    use: [MiniCssExtractPlugin.loader, cssLoaderWithModules, 'sass-loader'],
   };
-
   return [scssLoader];
 };

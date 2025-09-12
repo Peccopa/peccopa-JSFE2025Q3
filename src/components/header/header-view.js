@@ -1,4 +1,4 @@
-import './header-view.scss';
+import { mainText } from './header.modules';
 
 export default class HeaderView {
   constructor() {
@@ -7,8 +7,8 @@ export default class HeaderView {
 
   createHeader() {
     const header = document.createElement('h1');
-    header.classList.add('header-1');
-    header.textContent = 'Header-1';
+    header.classList.add(mainText);
+    header.textContent = 'Header';
     document.body.append(header);
   }
 }

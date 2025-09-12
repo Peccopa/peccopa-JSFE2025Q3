@@ -1,5 +1,5 @@
 module.exports = function buildResolvers(options) {
   return {
-    extensions: ['.js'],
+    extensions: ['.js', '.scss', '.css'],
   };
 };
