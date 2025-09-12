@@ -1,1 +1,4 @@
-console.log('Hello world!');
+import HeaderView from './components/header/header-view';
+
+const header = new HeaderView();
+console.log('Hello World!');
