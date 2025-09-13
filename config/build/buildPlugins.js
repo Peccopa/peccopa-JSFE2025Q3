@@ -1,6 +1,8 @@
+const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = function buildPlugins(options) {
   const { mode, paths } = options;
@@ -12,8 +14,17 @@ module.exports = function buildPlugins(options) {
     }),
     new HtmlWebpackPlugin({
       template: paths.html,
+      favicon: path.resolve(paths.public, 'favicon.ico'),
     }),
     new webpack.ProgressPlugin(),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(paths.public, 'locales'),
+          to: path.resolve(paths.output, 'locales'),
+        },
+      ],
+    }),
   ];
 
   return plugins;

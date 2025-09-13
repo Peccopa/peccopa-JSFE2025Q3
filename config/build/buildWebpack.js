@@ -13,6 +13,7 @@ module.exports = function buildWebpack(options) {
     output: {
       path: paths.output,
       filename: '[name].[contenthash:8].js',
+      assetModuleFilename: 'assets/[name][ext]',
       clean: true,
     },
     plugins: buildPlugins(options),
