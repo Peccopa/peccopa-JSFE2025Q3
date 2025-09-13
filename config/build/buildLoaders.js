@@ -16,5 +16,11 @@ module.exports = function buildLoaders({ mode }) {
     test: /\.s[ac]ss$/i,
     use: [MiniCssExtractPlugin.loader, cssLoaderWithModules, 'sass-loader'],
   };
-  return [scssLoader];
+
+  const assetLoader = {
+    test: /\.(png|svg|jpg|jpeg|gif)$/i,
+    type: 'asset/resource',
+  };
+
+  return [scssLoader, assetLoader];
 };
