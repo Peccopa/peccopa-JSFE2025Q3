@@ -1,4 +1,5 @@
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const { buildBabelLoader } = require('./babel/buildBabelLoader');
 
 module.exports = function buildLoaders({ mode }) {
   const isDev = mode === 'development';
@@ -22,16 +23,7 @@ module.exports = function buildLoaders({ mode }) {
     type: 'asset/resource',
   };
 
-  const babelLoader = {
-    test: /\.m?js$/,
-    exclude: /node_modules/,
-    use: {
-      loader: 'babel-loader',
-      options: {
-        presets: ['@babel/preset-env'],
-      },
-    },
-  };
+  const babelLoader = buildBabelLoader();
 
   return [scssLoader, assetLoader, babelLoader];
 };
