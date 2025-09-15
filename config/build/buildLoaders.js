@@ -22,5 +22,16 @@ module.exports = function buildLoaders({ mode }) {
     type: 'asset/resource',
   };
 
-  return [scssLoader, assetLoader];
+  const babelLoader = {
+    test: /\.m?js$/,
+    exclude: /node_modules/,
+    use: {
+      loader: 'babel-loader',
+      options: {
+        presets: ['@babel/preset-env'],
+      },
+    },
+  };
+
+  return [scssLoader, assetLoader, babelLoader];
 };

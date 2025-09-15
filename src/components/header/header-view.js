@@ -1,7 +1,7 @@
 import { mainText } from './header.modules';
-import picJPG from '../../assets/1.jpg';
-import picPNG from '../../assets/2.png';
-import picSVG from '../../assets/3.svg';
+import picJPG from '@/assets/1.jpg';
+import picPNG from '@/assets/2.png';
+import picSVG from '@/assets/3.svg';
 
 export default class HeaderView {
   constructor() {
