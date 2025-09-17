@@ -8,6 +8,7 @@ module.exports = (env) => {
     html: path.resolve(__dirname, 'public', 'index.html'),
     public: path.resolve(__dirname, 'public'),
     src: path.resolve(__dirname, 'src'),
+    app: path.resolve(__dirname, 'src/app'),
   };
 
   const config = buildWebpack({
