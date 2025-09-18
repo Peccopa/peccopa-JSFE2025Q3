@@ -1,12 +1,18 @@
 import Component from '@/utils/Component';
-import Container from '@/components/layouts/Container';
+import * as styles from './footer.modules';
+
+const container = new Component({
+  element: 'div',
+  classes: [styles.container],
+  // children: [],
+});
 
 export default class Footer extends Component {
   constructor(
     props = {
       element: 'footer',
-      classes: ['footer'],
-      children: [new Container()],
+      classes: [styles.footer],
+      children: [container],
     }
   ) {
     super(props);

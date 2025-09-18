@@ -1,0 +1,23 @@
+@use '@/styles.modules.scss' as root;
+
+.titleH2 {
+  // padding: 0px 20px;
+
+  display: inline-block;
+  width: 100%;
+  max-width: 70rem;
+  font-family: root.$second-family;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 200%;
+  color: root.$color-gold;
+  text-align: center;
+  background-color: black;
+}
+
+.titleH2::before {
+  content: '';
+  display: block;
+  width: 700px;
+  border: 0.1rem solid root.$color-gold;
+}

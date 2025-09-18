@@ -1,0 +1,49 @@
+@import 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap';
+
+$first-family: 'Inter', erdana, sans-serif;
+$second-family: 'Merriweather', verdana, sans-serif;
+$third-family: 'Roboto', verdana, sans-serif;
+$color-main: #fff;
+$color-gold: #bdae82;
+$color-dark: #000;
+
+* {
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 10px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+button {
+  border: none;
+}
+
+img {
+  user-select: none;
+  user-select: none;
+  user-select: none;
+  user-select: none;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.root {
+  display: block;
+  color: $color-main;
+  background-color: $color-dark;
+}

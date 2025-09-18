@@ -5,11 +5,13 @@ const en = new Component({
   classes: ['lang-en'],
   content: 'en',
 });
+
 const slash = new Component({
   element: 'span',
   classes: ['lang-slash'],
   content: '/',
 });
+
 const ru = new Component({
   element: 'span',
   classes: ['lang-ru'],

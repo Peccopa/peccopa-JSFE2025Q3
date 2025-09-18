@@ -3,7 +3,7 @@ export default class Component {
   #children = [];
 
   constructor(props) {
-    const { element, classes, content, children, attributes, namespace } =
+    const { element, classes, content, children, attributes, namespace, href } =
       props;
     if (element) this.createElement(element);
     if (namespace && element) this.createElementNS(namespace, element);
@@ -11,6 +11,7 @@ export default class Component {
     if (children) this.appendChildren(children);
     if (attributes) this.setAttributes(attributes);
     if (content) this.setTextContent(content);
+    if (href) this.setHref(href);
   }
 
   get element() {
@@ -56,5 +57,9 @@ export default class Component {
 
   setTextContent(content) {
     this.#element.textContent = content;
+  }
+
+  setHref(href) {
+    this.#element.href = href;
   }
 }

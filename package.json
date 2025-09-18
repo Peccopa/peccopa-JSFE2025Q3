@@ -57,7 +57,7 @@
     ],
     "src/**/*.{css,scss}": [
       "prettier . --write --list-different --ignore-unknown",
-      "stylelint **/*.{scss,css}"
+      "stylelint **/*.{scss,css} --fix"
     ]
   }
 }

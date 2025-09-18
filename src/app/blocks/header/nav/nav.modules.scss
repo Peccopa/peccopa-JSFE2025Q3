@@ -1,0 +1,19 @@
+@use '@/styles.modules.scss' as root;
+
+.nav {
+  display: block;
+}
+
+.menu {
+  display: flex;
+}
+
+.item {
+  font-size: 20px;
+
+  // font-family: var(--font-family);
+  font-weight: 400;
+  line-height: 250%;
+  color: root.$color-main;
+  list-style: none;
+}
