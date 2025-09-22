@@ -1,0 +1,13 @@
+@use '@/root.modules' as root;
+
+.title {
+  display: block;
+
+  &_h3 {
+    display: block;
+
+    &_dark {
+      color: root.$color-dark;
+    }
+  }
+}

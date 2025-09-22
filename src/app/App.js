@@ -1,11 +1,12 @@
-import Component from '@/utils/Component';
+import Component from '@/components/Component';
 import MainPage from '@/pages/MainPage';
+import { app } from '@/styles.modules';
 
 export default class App extends Component {
   constructor(
     props = {
       element: 'div',
-      classes: ['app'],
+      classes: [app],
       children: [new MainPage()],
     }
   ) {

@@ -1,0 +1,16 @@
+@use '@/root.modules' as root;
+
+.header {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: root.$color-dark;
+}
+
+.header_container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: root.$desktop-width;
+  min-height: 6rem;
+}

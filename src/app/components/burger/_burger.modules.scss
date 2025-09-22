@@ -1,0 +1,53 @@
+@use '@/root.modules' as root;
+
+.burger {
+  cursor: pointer;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  width: 6rem;
+  height: 6rem;
+
+  &_top_line {
+    width: 1.2rem;
+    margin-left: 6px;
+    border: solid 0.1rem root.$color-light;
+    transition: all 0.3s ease-in-out;
+  }
+
+  &_btm_line {
+    width: 2rem;
+    border: solid 0.1rem root.$color-light;
+    transition: all 0.3s ease-in-out;
+  }
+
+  &_active {
+    position: relative;
+    gap: 0;
+  }
+
+  &_active > &_top_line {
+    position: absolute;
+    transform: rotate(-405deg);
+    width: 2rem;
+    margin-left: 2px;
+  }
+
+  &_active > &_btm_line {
+    position: absolute;
+    transform: rotate(405deg);
+    margin-right: -2px;
+  }
+
+  &:hover > &_top_line,
+  &:hover > &_btm_line {
+    border: solid 0.1rem root.$color-brand;
+  }
+
+  @media (max-width: root.$tablet-width) {
+    display: flex;
+  }
+}

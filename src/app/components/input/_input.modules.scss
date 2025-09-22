@@ -1,0 +1,13 @@
+@use '@/root.modules' as root;
+
+.input {
+  display: block;
+
+  &_text {
+    display: block;
+  }
+
+  &_phone {
+    display: block;
+  }
+}

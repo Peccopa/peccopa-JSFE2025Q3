@@ -8,5 +8,6 @@ export default {
   ignoreFiles: ['build/**/*.css'],
   rules: {
     'selector-class-pattern': null,
+    // 'declaration-empty-line-before': 'never',
   },
 };

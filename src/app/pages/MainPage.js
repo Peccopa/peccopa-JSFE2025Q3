@@ -1,14 +1,14 @@
-import Component from '@/utils/Component';
-import Header from '@/blocks/header/Header';
-import Main from '@/blocks/main/Main';
-import Footer from '@/blocks/footer/Footer';
-import * as styles from './main-page.modules';
+import Component from '@/components/Component';
+import Header from '@/pages/main-page/header/Header';
+import Main from '@/pages/main-page/main/Main';
+import Footer from '@/pages/main-page/footer/Footer';
+import { main_page } from '@/styles.modules';
 
 export default class MainPage extends Component {
   constructor(
     props = {
       element: 'div',
-      classes: [styles.main],
+      classes: [main_page],
       children: [new Header(), new Main(), new Footer()],
     }
   ) {
