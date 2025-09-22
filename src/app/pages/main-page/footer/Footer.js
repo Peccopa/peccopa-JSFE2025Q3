@@ -1,13 +1,13 @@
 import Component from '@/components/Component';
-import * as styles from './footer.modules';
-import Form from './form/Form';
+import { footer } from '@/styles.modules';
 import Links from './links/Links';
+import Form from './form/Form';
 
 export default class Footer extends Component {
   constructor(
     props = {
       element: 'footer',
-      classes: [styles.footer],
+      classes: [footer],
       children: [new Form(), new Links()],
     }
   ) {

@@ -2,12 +2,35 @@
 
 .input {
   display: block;
+  width: 100%;
+  max-width: 380px;
+  height: 60px;
+  padding: 0 12px;
+  border: 1px solid root.$color-dark;
+  font-family: root.$second-family;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background: root.$color-light;
+  transition: all 0.3s ease-in-out;
 
-  &_text {
-    display: block;
+  &::placeholder {
+    color: root.$color-shady;
   }
 
-  &_phone {
-    display: block;
+  &:focus {
+    border: 1px solid root.$color-brand;
+    color: #1e1e1e;
+    outline: none;
+  }
+
+  &:hover {
+    border: 1px solid root.$color-brand;
+    color: #1e1e1e;
+  }
+
+  @media (max-width: root.$bigmob-width) {
+    max-width: 340px;
   }
 }

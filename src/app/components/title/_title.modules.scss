@@ -1,10 +1,14 @@
 @use '@/root.modules' as root;
 
 .title {
-  display: block;
+  font-family: root.$second-family;
+  text-align: center;
+  text-transform: uppercase;
 
   &_h3 {
-    display: block;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 140%;
 
     &_dark {
       color: root.$color-dark;

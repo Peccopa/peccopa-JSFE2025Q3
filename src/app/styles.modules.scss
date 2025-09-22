@@ -15,3 +15,8 @@
 @use '@/pages/main-page/header/header.modules';
 @use '@/pages/main-page/header/nav/nav.modules';
 @use '@/pages/main-page/header/logo/logo.modules';
+
+/* Footer */
+@use '@/pages/main-page/footer/footer.modules';
+@use '@/pages/main-page/footer/form/form.modules';
+@use '@/pages/main-page/footer/links/links.modules';

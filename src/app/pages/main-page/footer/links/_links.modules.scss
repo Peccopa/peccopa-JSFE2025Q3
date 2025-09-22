@@ -1,0 +1,16 @@
+@use '@/root.modules' as root;
+
+.links_container {
+  display: flex;
+  gap: 4rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 10rem;
+  background-color: root.$color-dark;
+
+  @media (max-width: root.$bigmob-width) {
+    flex-direction: column;
+    gap: 3.6rem;
+    padding: 2rem;
+  }
+}

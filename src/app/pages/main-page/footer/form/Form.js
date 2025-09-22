@@ -2,7 +2,7 @@ import Component from '@/components/Component';
 import Title from '@/components/title/Title';
 import Input from '@/components/input/Input';
 import Button from '@/components/button/Button';
-import * as styles from './form.modules';
+import { form, form_container } from '@/styles.modules';
 
 const inputName = new Input('text', 'your name');
 inputName.element.name = 'name';
@@ -11,12 +11,13 @@ inputName.element.autocomplete = true;
 const inputPhone = new Input('tel', '+1');
 inputPhone.element.name = 'phone';
 inputPhone.element.autocomplete = true;
+inputPhone.element.inputmode = 'tel';
 
 const button = new Button();
 
-const form = new Component({
+const blank = new Component({
   element: 'form',
-  classes: [styles.form],
+  classes: [form],
   children: [inputName, inputPhone, button],
 });
 
@@ -30,8 +31,8 @@ export default class Form extends Component {
   constructor(
     props = {
       element: 'div',
-      classes: [styles.container],
-      children: [title, form],
+      classes: [form_container],
+      children: [title, blank],
     }
   ) {
     super(props);

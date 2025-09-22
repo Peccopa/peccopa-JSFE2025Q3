@@ -6,7 +6,11 @@ export default class Title extends Component {
     element = 'h1',
     content = 'Header-1',
     modifier = '',
-    classes = `${title}_${element}${modifier && '_' + modifier}`
+    classes = [
+      title,
+      `${title}_${element}`,
+      `${title}_${element}${modifier && '_' + modifier}`,
+    ]
   ) {
     super({ element, content, classes });
   }

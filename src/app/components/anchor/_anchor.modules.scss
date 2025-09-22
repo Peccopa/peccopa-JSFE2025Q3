@@ -11,6 +11,11 @@
   transition: 0.3s;
 }
 
+.anchor:focus {
+  color: root.$color-brand;
+  outline: none;
+}
+
 .anchor:hover {
   color: root.$color-brand;
 }
