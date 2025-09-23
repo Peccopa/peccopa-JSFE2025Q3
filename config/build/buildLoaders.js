@@ -19,7 +19,7 @@ module.exports = function buildLoaders({ mode }) {
   };
 
   const assetLoader = {
-    test: /\.(png|svg|jpg|jpeg|gif)$/i,
+    test: /\.(png|svg|jpg|jpeg|gif|webp)$/i,
     type: 'asset/resource',
   };
 

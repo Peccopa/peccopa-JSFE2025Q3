@@ -1,0 +1,12 @@
+@use '@/root.modules' as root;
+
+.portfolio {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  &_container {
+    width: 100%;
+    max-width: root.$desktop-width;
+  }
+}

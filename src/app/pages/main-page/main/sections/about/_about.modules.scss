@@ -1,0 +1,56 @@
+@use '@/root.modules' as root;
+
+.about {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 60px 20px;
+
+  &_container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    width: 100%;
+    max-width: root.$desktop-width;
+
+    @media (max-width: root.$tablet-width) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &_card {
+    display: flex;
+    flex-direction: column;
+    max-width: 440px;
+
+    @media (max-width: root.$tablet-width) {
+      max-width: 728px;
+
+      &:last-child {
+        align-self: start;
+      }
+
+      &:last-child > img {
+        display: none;
+      }
+    }
+  }
+
+  &_photo {
+    display: block;
+    width: 100%;
+
+    &:nth-child(even) {
+      margin-top: 40px;
+    }
+
+    &:nth-child(odd) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &_text {
+    color: root.$color-dark;
+  }
+}

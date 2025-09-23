@@ -16,6 +16,14 @@
 @use '@/pages/main-page/header/nav/nav.modules';
 @use '@/pages/main-page/header/logo/logo.modules';
 
+/* Main */
+@use '@/pages/main-page/main/main.modules';
+@use '@/pages/main-page/main/sections/hero/hero.modules';
+@use '@/pages/main-page/main/sections/about/about.modules';
+@use '@/pages/main-page/main/sections/portfolio/portfolio.modules';
+@use '@/pages/main-page/main/sections/price/price.modules';
+@use '@/pages/main-page/main/sections/faq/faq.modules';
+
 /* Footer */
 @use '@/pages/main-page/footer/footer.modules';
 @use '@/pages/main-page/footer/form/form.modules';

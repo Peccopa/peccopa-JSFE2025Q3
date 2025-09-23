@@ -1,5 +1,6 @@
 @import 'https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&display=swap';
 
+/* Variables */
 $first-family: 'Mulish', 'Verdana', sans-serif;
 $second-family: 'Oswald', 'Verdana', sans-serif;
 $color-dark: #222;
@@ -11,6 +12,7 @@ $tablet-width: 768px;
 $bigmob-width: 640px;
 $mobile-width: 380px;
 
+/* Normalize tags */
 * {
   user-select: none;
   box-sizing: border-box;
@@ -25,8 +27,9 @@ html {
 }
 
 body {
+  @extend %main-text-format;
+
   overflow-x: hidden;
-  font-family: $first-family;
   color: $color-light;
 }
 
@@ -47,4 +50,12 @@ img {
   user-select: none;
   display: block;
   -webkit-user-drag: none;
+}
+
+/* Placeholders */
+%main-text-format {
+  font-family: $first-family;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
 }

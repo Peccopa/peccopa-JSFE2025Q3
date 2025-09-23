@@ -9,6 +9,8 @@ export default class Component {
       content,
       children,
       attributes,
+      src,
+      alt,
       namespace,
       href,
       type,
@@ -28,6 +30,8 @@ export default class Component {
     if (type) this.setType(type);
     if (name) this.setName(name);
     if (href) this.setHref(href);
+    if (src) this.setSrc(src);
+    if (alt) this.setAlt(alt);
   }
 
   get element() {
@@ -102,6 +106,16 @@ export default class Component {
 
   addListener(event, callback) {
     this.#element.addEventListener(event, callback);
+    return this.#element;
+  }
+
+  setSrc(src) {
+    this.#element.src = src;
+    return this.#element;
+  }
+
+  setAlt(alt) {
+    this.#element.alt = alt;
     return this.#element;
   }
 }
