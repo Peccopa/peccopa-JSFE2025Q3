@@ -1,12 +1,144 @@
 @use '@/root.modules' as root;
 
 .hero {
+  overflow: hidden;
   display: flex;
+  gap: 20px;
   justify-content: center;
   width: 100%;
+  background-color: root.$color-dark;
 
   &_container {
-    width: 100%;
+    display: flex;
+    gap: 20px;
     max-width: root.$desktop-width;
+  }
+
+  &_content {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 20px;
+
+    @media (width <= 768px) {
+      gap: 20px;
+    }
+
+    @media (width < root.$bigmob-width) {
+      flex-wrap: wrap;
+      justify-content: end;
+    }
+  }
+
+  &_bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    padding: 60px 0;
+
+    &_promo {
+      @extend %vetical-text;
+    }
+
+    &_line {
+      width: 1px;
+      height: 536px;
+      background-color: root.$color-light;
+
+      @media (width <= 768px) {
+        height: 432px;
+      }
+    }
+
+    &_year {
+      @extend %vetical-text;
+    }
+
+    @media (width < root.$tablet-width) {
+      display: none;
+    }
+  }
+
+  &_main {
+    display: block;
+
+    &_content {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: start;
+      margin: 160px 0;
+
+      @media (width < root.$tablet-width) {
+        margin: 60px 0 40px;
+      }
+
+      @media (width < root.$bigmob-width) {
+        margin: 60px 0 0;
+      }
+    }
+
+    &_counters {
+      display: flex;
+      gap: 60px;
+    }
+  }
+
+  &_photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 220px;
+
+    &_img {
+      width: 100%;
+      min-width: 120px;
+      height: 220px;
+      background-image: url('@@/hero/blocks/photo.webp');
+      background-position: center;
+      background-size: cover;
+    }
+
+    @media (width <= 1200px) {
+      display: none;
+    }
+  }
+
+  &_vera {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: space-between;
+    min-width: 220px;
+    max-width: 280px;
+    padding: 60px 0;
+
+    &_img {
+      width: 100%;
+
+      @media (max-width: root.$tablet-width) {
+        max-width: 220px;
+        padding-bottom: 60px;
+      }
+    }
+
+    &_text {
+      max-width: 220px;
+      text-align: right;
+
+      @media (width < root.$bigmob-width) {
+        padding-bottom: 60px;
+      }
+    }
+
+    @media (width < root.$bigmob-width) {
+      width: 220px;
+      padding: 0;
+    }
   }
 }

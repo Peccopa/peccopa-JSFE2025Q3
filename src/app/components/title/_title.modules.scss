@@ -1,10 +1,39 @@
 @use '@/root.modules' as root;
 
+@function calc-fluid-font-size($f-min, $f-max, $v-min, $v-max) {
+  $k: calc(($f-max - $f-min) / ($v-max - $v-min));
+  $b: $f-min - $k * $v-min;
+  $b: $b * 1px;
+
+  @return calc(#{$k} * 100vw + #{$b});
+}
+
 .title {
   font-family: root.$second-family;
   font-weight: 400;
   text-align: center;
   text-transform: uppercase;
+
+  &_h1 {
+    font-size: 116px;
+    font-weight: 300;
+    line-height: 114%;
+    text-align: left;
+
+    @media (width >= 768px) and (width <= 1440px) {
+      font-size: calc-fluid-font-size(68, 116, 768, 1440);
+    }
+
+    @media (width <= 768px) {
+      font-size: 68px;
+      line-height: 118%;
+    }
+
+    @media (width < 700px) {
+      font-size: 56px;
+      line-height: 114%;
+    }
+  }
 
   &_h2 {
     font-size: 32px;

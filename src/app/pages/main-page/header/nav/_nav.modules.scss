@@ -1,7 +1,13 @@
 @use '@/root.modules' as root;
 
 .nav {
+  z-index: 9;
   display: block;
+
+  @media (width <= 768px) {
+    // visibility: hidden;
+    display: none;
+  }
 }
 
 .nav_menu {

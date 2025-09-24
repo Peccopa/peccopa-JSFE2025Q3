@@ -4,6 +4,7 @@ import { price, price_container } from '@/styles.modules';
 export default class Price extends Component {
   constructor(
     props = {
+      id: 'price',
       element: 'section',
       classes: [price],
       children: [

@@ -25,5 +25,8 @@ module.exports = function buildLoaders({ mode }) {
 
   const babelLoader = buildBabelLoader();
 
-  return [scssLoader, assetLoader, babelLoader];
+  const loaders = [scssLoader, assetLoader];
+  !isDev && loaders.push(babelLoader);
+
+  return loaders;
 };

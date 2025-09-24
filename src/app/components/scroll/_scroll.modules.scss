@@ -1,0 +1,28 @@
+@use '@/root.modules' as root;
+
+.scroll {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  transition: all 0.3s ease-in-out;
+
+  &_text {
+    text-align: right;
+  }
+
+  &_arrow > path {
+    transition: all 0.3s ease-in-out;
+  }
+
+  @media (width < root.$bigmob-width) {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    &:hover,
+    &:hover > svg > path {
+      color: root.$color-brand;
+      stroke: root.$color-brand;
+    }
+  }
+}

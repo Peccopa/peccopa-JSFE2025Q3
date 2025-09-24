@@ -42,9 +42,11 @@
     margin-right: -2px;
   }
 
-  &:hover > &_top_line,
-  &:hover > &_btm_line {
-    border: solid 0.1rem root.$color-brand;
+  @media (hover: hover) {
+    &:hover > &_top_line,
+    &:hover > &_btm_line {
+      border: solid 0.1rem root.$color-brand;
+    }
   }
 
   @media (max-width: root.$tablet-width) {

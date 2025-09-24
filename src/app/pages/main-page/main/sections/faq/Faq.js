@@ -4,6 +4,7 @@ import { faq, faq_container } from '@/styles.modules';
 export default class Faq extends Component {
   constructor(
     props = {
+      id: 'faq',
       element: 'section',
       classes: [faq],
       children: [

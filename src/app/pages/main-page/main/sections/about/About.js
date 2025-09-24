@@ -5,6 +5,7 @@ import { cards as children } from './cards/cards';
 export default class About extends Component {
   constructor(
     props = {
+      id: 'about',
       element: 'section',
       classes: [about],
       children: [

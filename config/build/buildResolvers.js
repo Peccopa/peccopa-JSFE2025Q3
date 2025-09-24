@@ -3,6 +3,7 @@ module.exports = function buildResolvers(options) {
     extensions: ['.js', '.scss', '.css'],
     alias: {
       '@': options.paths.app,
+      '@@': options.paths.sections,
     },
   };
 };

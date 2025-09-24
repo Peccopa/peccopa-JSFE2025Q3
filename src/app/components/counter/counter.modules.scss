@@ -1,0 +1,42 @@
+@use '@/root.modules' as root;
+
+.counter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: root.$second-family;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 112%;
+  text-transform: uppercase;
+
+  &_char {
+    display: block;
+    width: 19px;
+    height: 54px;
+  }
+
+  &_inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &_number {
+      display: block;
+    }
+
+    &_text {
+      font-family: root.$first-family;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 150%;
+      text-align: right;
+      text-transform: none;
+      white-space: nowrap;
+    }
+  }
+
+  @media (width < root.$bigmob-width) {
+    flex-wrap: nowrap;
+  }
+}

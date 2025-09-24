@@ -27,6 +27,7 @@ const container = new Component({
 export default class Header extends Component {
   constructor(
     props = {
+      id: 'header',
       element: 'header',
       classes: [header],
       children: [container, burger],

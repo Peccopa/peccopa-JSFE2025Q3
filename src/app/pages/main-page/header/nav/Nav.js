@@ -7,12 +7,7 @@ const children = ['about me', 'portfolio', 'price', 'faq', 'contacts'].map(
     return new Component({
       element: 'li',
       classes: [nav_item],
-      children: [
-        new Anchor(
-          content,
-          `#${typeof content === 'string' ? content.toLowerCase() : content}`
-        ),
-      ],
+      children: [new Anchor(content, `#${content.split(' ')[0]}`)],
     });
   }
 );

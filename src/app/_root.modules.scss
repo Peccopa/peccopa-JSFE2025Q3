@@ -29,7 +29,7 @@ html {
 body {
   @extend %main-text-format;
 
-  overflow-x: hidden;
+  // overflow-x: hidden;
   color: $color-light;
 }
 
@@ -58,4 +58,12 @@ img {
   font-size: 16px;
   font-weight: 400;
   line-height: 150%;
+}
+
+%vetical-text {
+  transform: rotate(180deg);
+  writing-mode: vertical-lr;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 133%;
 }

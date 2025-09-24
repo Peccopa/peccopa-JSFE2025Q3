@@ -18,6 +18,8 @@ export default class Component {
       name,
       event,
       callback,
+      title,
+      id,
     } = props;
     if (element) this.createElement(element);
     if (namespace && element) this.createElementNS(namespace, element);
@@ -32,6 +34,8 @@ export default class Component {
     if (href) this.setHref(href);
     if (src) this.setSrc(src);
     if (alt) this.setAlt(alt);
+    if (title) this.setTitle(title);
+    if (id) this.setId(id);
   }
 
   get element() {
@@ -116,6 +120,16 @@ export default class Component {
 
   setAlt(alt) {
     this.#element.alt = alt;
+    return this.#element;
+  }
+
+  setTitle(title) {
+    this.#element.title = title;
+    return this.#element;
+  }
+
+  setId(id) {
+    this.#element.id = id;
     return this.#element;
   }
 }

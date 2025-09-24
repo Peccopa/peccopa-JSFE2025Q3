@@ -7,6 +7,8 @@
 @use '@/components/burger/burger.modules';
 @use '@/components/input/input.modules';
 @use '@/components/title/title.modules';
+@use '@/components/scroll/scroll.modules';
+@use '@/components/counter/counter.modules';
 
 /* Pages */
 @use '@/pages/main-page.modules';

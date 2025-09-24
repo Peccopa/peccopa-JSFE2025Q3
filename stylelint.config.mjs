@@ -8,6 +8,7 @@ export default {
   ignoreFiles: ['build/**/*.css'],
   rules: {
     'selector-class-pattern': null,
+    'media-feature-name-no-unknown': null,
     // 'declaration-empty-line-before': 'never',
   },
 };
