@@ -21,7 +21,7 @@ module.exports = function buildPlugins(options) {
       patterns: [
         {
           from: path.resolve(paths.public, 'locales'),
-          to: path.resolve(paths.output, 'locales'),
+          to: path.resolve(paths.output, 'assets/locales'),
         },
       ],
     }),

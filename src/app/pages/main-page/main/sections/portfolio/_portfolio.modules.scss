@@ -6,7 +6,124 @@
   width: 100%;
 
   &_container {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
     width: 100%;
     max-width: root.$desktop-width;
+    padding: 60px 20px;
+    background-color: root.$color-dark;
+  }
+
+  &_header {
+    display: block;
+    max-width: 360px;
+
+    & > h2 {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+  }
+
+  &_text {
+    display: block;
+  }
+
+  &_slider {
+    display: block;
+  }
+
+  &_clip {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    min-height: 654px;
+  }
+
+  &_photo {
+    display: block;
+    background-position: center;
+    background-size: cover;
+
+    &:nth-child(1) {
+      align-self: flex-end;
+      min-width: 400px;
+      height: 534px;
+      background-image: url('@@/portfolio/photos/1.webp');
+    }
+
+    &:nth-child(2) {
+      min-width: 220px;
+      height: 220px;
+      background-image: url('@@/portfolio/photos/2.webp');
+    }
+
+    &:nth-child(3) {
+      min-width: 280px;
+      height: 374px;
+      background-image: url('@@/portfolio/photos/3.webp');
+    }
+
+    &:nth-child(4) {
+      align-self: flex-start;
+      min-width: 400px;
+      height: 534px;
+      background-image: url('@@/portfolio/photos/4.webp');
+    }
+
+    &:nth-child(5) {
+      min-width: 280px;
+      height: 374px;
+      margin-bottom: 40px;
+      background-image: url('@@/portfolio/photos/5.webp');
+    }
+
+    &:nth-child(6) {
+      min-width: 220px;
+      height: 220px;
+      background-image: url('@@/portfolio/photos/6.webp');
+    }
+
+    &:nth-child(7) {
+      align-self: flex-start;
+      min-width: 280px;
+      height: 374px;
+      background-image: url('@@/portfolio/photos/7.webp');
+    }
+
+    &:nth-child(8) {
+      align-self: flex-end;
+      min-width: 400px;
+      height: 534px;
+      background-image: url('@@/portfolio/photos/8.webp');
+    }
+
+    &:nth-child(9) {
+      min-width: 220px;
+      height: 220px;
+      background-image: url('@@/portfolio/photos/9.webp');
+    }
+
+    &:nth-child(10) {
+      align-self: flex-start;
+      min-width: 280px;
+      height: 374px;
+      background-image: url('@@/portfolio/photos/10.webp');
+    }
+
+    &:nth-child(11) {
+      min-width: 280px;
+      height: 374px;
+      background-image: url('@@/portfolio/photos/11.webp');
+    }
+
+    &:nth-child(12) {
+      align-self: flex-start;
+      min-width: 400px;
+      height: 534px;
+      background-image: url('@@/portfolio/photos/12.webp');
+    }
   }
 }

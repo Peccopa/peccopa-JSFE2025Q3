@@ -6,8 +6,14 @@
   width: 2rem;
   height: 2rem;
   margin: 2rem;
-}
 
-.logo_path {
-  fill: root.$color-brand;
+  &_svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  &_path {
+    fill: root.$color-brand;
+  }
 }

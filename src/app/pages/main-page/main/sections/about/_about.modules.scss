@@ -13,8 +13,12 @@
     width: 100%;
     max-width: root.$desktop-width;
 
+    @media (width < root.$desktop-width) {
+      flex-wrap: wrap;
+    }
+
     @media (max-width: root.$tablet-width) {
-      flex-direction: column;
+      flex-flow: column nowrap;
       align-items: center;
     }
   }
@@ -24,6 +28,35 @@
     flex-direction: column;
     max-width: 440px;
 
+    & > h2 {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    &:nth-child(1) > div {
+      background-image: url('@@/about/cards/1.webp');
+    }
+
+    &:nth-child(2) > div {
+      background-image: url('@@/about/cards/2.webp');
+    }
+
+    &:nth-child(3) > div {
+      background-image: url('@@/about/cards/3.webp');
+    }
+
+    @media (width < 980px) {
+      max-width: 728px;
+    }
+
+    @media (max-width < root.$tablet-width) {
+      align-items: center;
+    }
+
+    @media (max-width: root.$bigmob-width) {
+      align-items: start;
+    }
+
     @media (max-width: root.$tablet-width) {
       max-width: 728px;
 
@@ -31,7 +64,7 @@
         align-self: start;
       }
 
-      &:last-child > img {
+      &:last-child > div {
         display: none;
       }
     }
@@ -39,7 +72,10 @@
 
   &_photo {
     display: block;
-    width: 100%;
+    width: 440px;
+    height: 440px;
+    background-position: center;
+    background-size: cover;
 
     &:nth-child(even) {
       margin-top: 40px;
@@ -47,6 +83,16 @@
 
     &:nth-child(odd) {
       margin-bottom: 40px;
+    }
+
+    @media (width < 980px) {
+      width: 728px;
+      height: 728px;
+    }
+
+    @media (width < root.$tablet-width) {
+      width: 340px;
+      height: 340px;
     }
   }
 

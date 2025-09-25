@@ -9,7 +9,7 @@
     "format": "npx prettier . --write --list-different --ignore-unknown",
     "lint": "npx eslint .",
     "stylelint": "npx stylelint **/*.{scss,css}",
-    "stylelint fix": "npx stylelint --fix **/*.{scss,css}",
+    "stylelint:fix": "npx stylelint --fix **/*.{scss,css}",
     "prepare": "husky"
   },
   "repository": {

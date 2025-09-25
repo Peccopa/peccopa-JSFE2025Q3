@@ -5,8 +5,7 @@
   display: block;
 
   @media (width <= 768px) {
-    // visibility: hidden;
-    display: none;
+    visibility: hidden;
   }
 }
 
@@ -30,6 +29,14 @@
     height: 100vh;
     background-color: root.$color-dark;
     transition: all 0.3s ease-in-out;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: calc(100vh * 2);
+      background-color: inherit;
+    }
   }
 
   .nav_menu {
@@ -40,5 +47,6 @@
 
   .nav_open {
     left: 0%;
+    visibility: visible;
   }
 }

@@ -1,8 +1,5 @@
 import Component from '@/components/Component';
 import Title from '@/components/title/Title';
-import card_1 from './1.webp';
-import card_2 from './2.webp';
-import card_3 from './3.webp';
 import { about_card, about_photo, about_text } from '@/styles.modules';
 
 export const cards = [
@@ -11,10 +8,9 @@ export const cards = [
     classes: [about_card],
     children: [
       new Component({
-        element: 'img',
+        element: 'div',
         classes: [about_photo],
-        alt: 'photographer',
-        src: card_1,
+        title: 'photographer',
       }),
       new Title('h2', 'about me', 'dark'),
       new Component({
@@ -36,10 +32,9 @@ export const cards = [
         classes: [about_text],
       }),
       new Component({
-        element: 'img',
+        element: 'div',
         classes: [about_photo],
-        alt: 'photographer',
-        src: card_2,
+        title: 'photographer',
       }),
     ],
   }),
@@ -48,10 +43,9 @@ export const cards = [
     classes: [about_card],
     children: [
       new Component({
-        element: 'img',
+        element: 'div',
         classes: [about_photo],
-        alt: 'photographer',
-        src: card_3,
+        title: 'photographer',
       }),
       new Component({
         element: 'p',

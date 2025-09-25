@@ -40,13 +40,10 @@ const arrow = new Component({
 
 export default class Scroll extends Component {
   constructor(
-    event = 'click',
-    callback = () => alert('click'),
     props = {
-      element: 'div',
+      element: 'a',
+      href: '#about',
       classes: [scroll],
-      event,
-      callback,
       children: [text, arrow],
     }
   ) {

@@ -28,6 +28,6 @@ export const heroMain = new Component({
         new Title('h3', 'Capture the Moment. Tell Your Story.'),
       ],
     }),
-    new Scroll('click', () => window.scrollTo(0, document.body.scrollHeight)),
+    new Scroll(),
   ],
 });

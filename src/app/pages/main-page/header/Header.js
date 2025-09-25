@@ -3,20 +3,38 @@ import Burger from '@/components/burger/Burger';
 import Logo from './logo/Logo';
 import Nav from './nav/Nav';
 import {
-  burger_active,
-  nav_open,
   header,
   header_container,
+  burger,
+  burger_active,
+  nav_open,
 } from '@/styles.modules';
+import toggleBodyScroll from '@/utils/toggleBodyScroll';
 
-const toggleNavMenu = function () {
-  this.classList.toggle(`${burger_active}`);
-  nav.element.classList.toggle(`${nav_open}`);
+export const toggleNavMenu = function ({ target }) {
+  let burgerMenu = target.classList.contains(burger)
+    ? target
+    : target.parentElement.classList.contains(burger)
+      ? target.parentElement
+      : null;
+
+  if (burgerMenu) {
+    toggleMenu(burgerMenu);
+  } else if (nav.element.classList.contains(nav_open)) {
+    burgerMenu = event.currentTarget.lastChild;
+    toggleMenu(burgerMenu);
+  }
+
+  function toggleMenu(burgerMenu) {
+    burgerMenu.classList.toggle(`${burger_active}`);
+    nav.element.classList.toggle(`${nav_open}`);
+    toggleBodyScroll();
+  }
 };
 
 const logo = new Logo();
 const nav = new Nav();
-const burger = new Burger('click', toggleNavMenu);
+const burgerMenu = new Burger();
 
 const container = new Component({
   element: 'div',
@@ -30,7 +48,9 @@ export default class Header extends Component {
       id: 'header',
       element: 'header',
       classes: [header],
-      children: [container, burger],
+      children: [container, burgerMenu],
+      event: 'click',
+      callback: (event) => toggleNavMenu(event),
     }
   ) {
     super(props);

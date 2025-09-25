@@ -1,6 +1,6 @@
 import Component from '@/components/Component';
 import { svgPath } from './svg-path';
-import { logo, logo_path } from '@/styles.modules.scss';
+import { logo, logo_svg, logo_path } from '@/styles.modules.scss';
 
 const path = new Component({
   namespace: 'http://www.w3.org/2000/svg',
@@ -9,19 +9,26 @@ const path = new Component({
   attributes: { fill: '#FF3C3C', d: svgPath },
 });
 
+const svg = new Component({
+  namespace: 'http://www.w3.org/2000/svg',
+  element: 'svg',
+  classes: [logo_svg],
+  attributes: {
+    width: 19,
+    height: 17,
+    viewBox: '0 0 19 17',
+    fill: 'none',
+  },
+  children: [path],
+});
+
 export default class Logo extends Component {
   constructor(
     props = {
-      namespace: 'http://www.w3.org/2000/svg',
-      element: 'svg',
+      element: 'a',
+      href: '/',
       classes: [logo],
-      attributes: {
-        width: 19,
-        height: 17,
-        viewBox: '0 0 19 17',
-        fill: 'none',
-      },
-      children: [path],
+      children: [svg],
     }
   ) {
     super(props);

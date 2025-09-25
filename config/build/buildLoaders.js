@@ -21,6 +21,7 @@ module.exports = function buildLoaders({ mode }) {
   const assetLoader = {
     test: /\.(png|svg|jpg|jpeg|gif|webp)$/i,
     type: 'asset/resource',
+    generator: { filename: 'assets/[name].[hash:8].[ext]' },
   };
 
   const babelLoader = buildBabelLoader();
