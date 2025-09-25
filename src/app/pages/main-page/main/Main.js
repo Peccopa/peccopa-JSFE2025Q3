@@ -2,7 +2,7 @@ import Component from '@/components/Component';
 import Hero from './sections/hero/Hero';
 import About from './sections/about/About';
 import Portfolio from './sections/portfolio/Portfolio';
-import Price from './sections/price/price';
+import Price from './sections/price/Price';
 import Faq from './sections/faq/Faq';
 import { main } from '@/styles.modules';
 

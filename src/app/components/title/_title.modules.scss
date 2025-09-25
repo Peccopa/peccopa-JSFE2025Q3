@@ -52,4 +52,13 @@
       color: root.$color-dark;
     }
   }
+
+  &_h4 {
+    font-size: 16px;
+    line-height: 150%;
+
+    &_dark {
+      color: root.$color-dark;
+    }
+  }
 }

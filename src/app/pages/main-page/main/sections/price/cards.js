@@ -1,0 +1,58 @@
+export const cards = [
+  {
+    title: 'Mini',
+    items: [
+      'Up to 1 hour of shooting',
+      '1 outfit / 1 location',
+      '20 edited photos',
+      'Online gallery',
+      'Delivery within 7 days',
+    ],
+    cost: '€150',
+    text: 'For short sessions and quick results',
+  },
+  {
+    title: 'Classic',
+    items: [
+      'Up to 2 hours of shooting',
+      '2 outfits / 2 locations',
+      '40+ edited photos',
+      'Online gallery',
+      'Pre-shoot consultation',
+      'Posing guidance',
+      'Delivery within 10 days',
+    ],
+    cost: '€280',
+    text: 'Perfect for couples, portraits, or lifestyle',
+  },
+  {
+    title: 'Story',
+    items: [
+      'Up to 4 hours of shooting',
+      '3–4 outfits and locations',
+      '80+ edited photos',
+      'Online gallery + backup link',
+      'Custom route planning',
+      'Moodboard and styling help',
+      'Includes breaks and travel time',
+      'Delivery within 14 days',
+    ],
+    cost: '€450',
+    text: 'For when you want to capture everything',
+  },
+  {
+    title: 'Wedding',
+    items: [
+      'Up to 8 hours of shooting',
+      'All key moments covered',
+      '250+ artistically edited photos',
+      'Custom timeline planning',
+      'Online gallery + USB drive',
+      'Delivery within 21 days',
+      'Extras: photo album, prints',
+      'Optional second-day shoot',
+    ],
+    cost: '€900',
+    text: 'Full-day or partial wedding coverage',
+  },
+];

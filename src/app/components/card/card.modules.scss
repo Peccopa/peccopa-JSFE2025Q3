@@ -1,0 +1,66 @@
+@use '@/root.modules' as root;
+
+.price_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 320px;
+  min-height: 500px;
+  padding: 24px 24px 22px;
+  border: 1px solid root.$color-dark;
+
+  h3,
+  h4 {
+    text-align: left;
+  }
+
+  button {
+    width: 272px;
+  }
+
+  &_top {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &_bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  &_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &_item {
+      // list-style-type: square;
+      // list-style-position: inside;
+      position: relative;
+      margin-left: 12px;
+      color: root.$color-dark;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        transform: translate(-50%, -50%);
+        display: block;
+        width: 6px;
+        height: 6px;
+        background-color: root.$color-dark;
+      }
+    }
+  }
+
+  &_text {
+    width: 100%;
+    font-style: italic;
+    line-height: 125%;
+    color: root.$color-dark;
+  }
+}
