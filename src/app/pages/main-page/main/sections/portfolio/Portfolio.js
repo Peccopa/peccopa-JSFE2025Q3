@@ -19,7 +19,7 @@ const photos = Array.from({ length: 12 }).map(() => {
 });
 
 const header = new Component({
-  element: 'div',
+  element: 'header',
   classes: [portfolio_header],
   children: [
     new Title('h2', 'my portfolio'),

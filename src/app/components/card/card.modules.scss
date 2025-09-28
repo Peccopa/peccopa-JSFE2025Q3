@@ -1,6 +1,7 @@
 @use '@/root.modules' as root;
 
 .price_card {
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -8,6 +9,7 @@
   min-height: 500px;
   padding: 24px 24px 22px;
   border: 1px solid root.$color-dark;
+  transition: all 0.3s ease-in-out;
 
   h3,
   h4 {
@@ -62,5 +64,16 @@
     font-style: italic;
     line-height: 125%;
     color: root.$color-dark;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border: 1px solid root.$color-brand;
+    }
+
+    &:hover button {
+      color: root.$color-dark;
+      background: root.$color-brand;
+    }
   }
 }

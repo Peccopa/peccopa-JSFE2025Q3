@@ -12,7 +12,7 @@ import Card from '@/components/card/Card';
 import { cards } from './cards';
 
 const header = new Component({
-  element: 'div',
+  element: 'header',
   classes: [price_header],
   children: [
     new Title('h2', 'Packages & Pricing', 'dark'),

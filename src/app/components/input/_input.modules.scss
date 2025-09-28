@@ -25,9 +25,11 @@
     outline: none;
   }
 
-  &:hover {
-    border: 1px solid root.$color-brand;
-    color: #1e1e1e;
+  @media (hover: hover) {
+    &:hover {
+      border: 1px solid root.$color-brand;
+      color: #1e1e1e;
+    }
   }
 
   @media (max-width: root.$bigmob-width) {

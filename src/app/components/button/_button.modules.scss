@@ -16,15 +16,17 @@
   background: root.$color-dark;
   transition: all 0.3s ease-in-out;
 
-  &:focus {
-    color: root.$color-dark;
-    background: root.$color-brand;
-    outline: none;
-  }
+  // &:focus {
+  //   color: root.$color-dark;
+  //   background: root.$color-brand;
+  //   outline: none;
+  // }
 
-  &:hover {
-    color: root.$color-dark;
-    background: root.$color-brand;
+  @media (hover: hover) {
+    &:hover {
+      color: root.$color-dark;
+      background: root.$color-brand;
+    }
   }
 
   @media (max-width: root.$bigmob-width) {

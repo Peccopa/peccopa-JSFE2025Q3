@@ -29,7 +29,7 @@ html {
 body {
   @extend %main-text-format;
 
-  // overflow-x: hidden;
+  overflow-x: hidden;
   color: $color-light;
 }
 

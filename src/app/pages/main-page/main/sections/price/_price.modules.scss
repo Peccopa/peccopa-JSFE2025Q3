@@ -4,6 +4,7 @@
   display: flex;
   justify-content: center;
   width: 100%;
+  background-color: root.$color-light;
 
   &_container {
     width: 100%;
@@ -30,9 +31,13 @@
     flex-wrap: wrap;
     justify-content: space-between;
 
+    @media (width < 1380px) {
+      gap: 40px;
+      justify-content: center;
+    }
+
     @media (width <= root.$tablet-width) {
       gap: 20px;
-      justify-content: center;
     }
   }
 }

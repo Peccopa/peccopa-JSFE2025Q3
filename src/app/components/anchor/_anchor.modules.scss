@@ -17,6 +17,8 @@
   outline: none;
 }
 
-.anchor:hover {
-  color: root.$color-brand;
+@media (hover: hover) {
+  .anchor:hover {
+    color: root.$color-brand;
+  }
 }

@@ -4,21 +4,22 @@
   display: flex;
   justify-content: center;
   width: 100%;
+  background-color: root.$color-dark;
 
   &_container {
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 40px;
     width: 100%;
     max-width: root.$desktop-width;
-    padding: 60px 20px;
+    padding: 60px 0;
     background-color: root.$color-dark;
   }
 
   &_header {
     display: block;
     max-width: 360px;
+    margin-left: 20px;
 
     & > h2 {
       margin-bottom: 12px;
@@ -28,9 +29,14 @@
 
   &_text {
     display: block;
+
+    @media (width <= 480px) {
+      width: 340px;
+    }
   }
 
   &_slider {
+    overflow: hidden;
     display: block;
   }
 
