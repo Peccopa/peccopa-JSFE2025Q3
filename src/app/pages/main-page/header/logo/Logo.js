@@ -26,7 +26,7 @@ export default class Logo extends Component {
   constructor(
     props = {
       element: 'a',
-      href: '/',
+      href: '#',
       classes: [logo],
       children: [svg],
     }
