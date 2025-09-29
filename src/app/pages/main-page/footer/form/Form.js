@@ -6,11 +6,11 @@ import { form, form_container } from '@/styles.modules';
 
 const inputName = new Input('text', 'your name');
 inputName.element.name = 'name';
-inputName.element.autocomplete = true;
+inputName.element.autocomplete = 'on';
 
 const inputPhone = new Input('tel', '+1');
 inputPhone.element.name = 'phone';
-inputPhone.element.autocomplete = true;
+inputPhone.element.autocomplete = 'on';
 inputPhone.element.inputmode = 'tel';
 
 const button = new Button();

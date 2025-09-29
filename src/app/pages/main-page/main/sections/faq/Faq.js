@@ -19,11 +19,11 @@ function createFaqItems(faqList, { openAccordionElement }) {
   return faqList.map(({ question, answer }, index) => {
     let object = null;
     if (index === opened) {
-      object = { open: true };
+      object = { open: '' };
     }
     return new Component({
       element: 'details',
-      name: 'faq',
+      // name: 'faq',
       classes: [faq_item],
       attributes: object,
       children: [
