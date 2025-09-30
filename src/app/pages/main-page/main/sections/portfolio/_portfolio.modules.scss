@@ -11,7 +11,8 @@
     flex-direction: column;
     gap: 40px;
     width: 100%;
-    max-width: root.$desktop-width;
+
+    // max-width: root.$desktop-width;
     padding: 60px 0;
     background-color: root.$color-dark;
   }

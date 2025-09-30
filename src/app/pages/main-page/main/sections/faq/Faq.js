@@ -23,7 +23,7 @@ function createFaqItems(faqList, { openAccordionElement }) {
     }
     return new Component({
       element: 'details',
-      // name: 'faq',
+      name: 'faq',
       classes: [faq_item],
       attributes: object,
       children: [
