@@ -37,13 +37,26 @@ const header = new Component({
   ],
 });
 
-function mouseEnterSlider({ target }) {
-  const isMobileDevice =
+function isMobileDevice() {
+  const device =
     /mobile|iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(
       navigator.userAgent
     );
-  if (isMobileDevice) return;
+  const clip = document.querySelector(`.${portfolio_clip}`);
+  if (device) {
+    // console.log('mobile');
+    clip.style.zIndex = 20;
+  } else {
+    // console.log('desktop');
+    clip.style.zIndex = 1;
+  }
+}
 
+setInterval(() => {
+  isMobileDevice();
+}, 1000);
+
+function mouseEnterSlider({ target }) {
   if (target.classList.contains(portfolio_slider_left)) {
     target.nextElementSibling.className = portfolio_clip + ' ' + move_left;
   } else if (target.classList.contains(portfolio_slider_right)) {
@@ -74,12 +87,24 @@ const slider = new Component({
           x1 = event.touches[0].clientX;
         },
         touchmove: (event) => {
+          // const element = event.currentTarget;
+          // const currentLeft = parseInt(window.getComputedStyle(element).left);
+          // let x2 = event.touches[0].clientX;
+          // let xDiff = x2 - x1;
+          // element.style.left = currentLeft + xDiff + 'px';
+
           const element = event.currentTarget;
-          const currentLeft = parseInt(window.getComputedStyle(element).left);
           let x2 = event.touches[0].clientX;
           let xDiff = x2 - x1;
-          element.style.left = currentLeft + xDiff + 'px';
-          // ((x1 = null), (x2 = null));
+          if (xDiff > 0) {
+            element.className = portfolio_clip + ' ' + move_left;
+          } else {
+            element.className = portfolio_clip + ' ' + move_right;
+          }
+        },
+        touchend: (event) => {
+          const element = event.currentTarget;
+          element.className = portfolio_clip + ' ' + move_stop;
         },
       },
     }),
