@@ -8,6 +8,11 @@ import {
   portfolio_slider,
   portfolio_clip,
   portfolio_photo,
+  portfolio_slider_left,
+  portfolio_slider_right,
+  move_left,
+  move_right,
+  move_stop,
 } from '@/styles.modules';
 
 const photos = Array.from({ length: 12 }).map(() => {
@@ -32,14 +37,56 @@ const header = new Component({
   ],
 });
 
+function mouseEnterSlider({ target }) {
+  const isMobileDevice =
+    /mobile|iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(
+      navigator.userAgent
+    );
+  if (isMobileDevice) return;
+
+  if (target.classList.contains(portfolio_slider_left)) {
+    target.nextElementSibling.className = portfolio_clip + ' ' + move_left;
+  } else if (target.classList.contains(portfolio_slider_right)) {
+    target.previousElementSibling.className = portfolio_clip + ' ' + move_right;
+  } else {
+    target.className = portfolio_clip + ' ' + move_stop;
+  }
+}
+
+let x1 = null;
+
 const slider = new Component({
   element: 'div',
   classes: [portfolio_slider],
   children: [
     new Component({
       element: 'div',
+      classes: [portfolio_slider_left],
+      event: { mouseenter: (event) => mouseEnterSlider(event) },
+    }),
+    new Component({
+      element: 'div',
       classes: [portfolio_clip],
       children: photos,
+      event: {
+        mouseenter: (event) => mouseEnterSlider(event),
+        touchstart: (event) => {
+          x1 = event.touches[0].clientX;
+        },
+        touchmove: (event) => {
+          const element = event.currentTarget;
+          const currentLeft = parseInt(window.getComputedStyle(element).left);
+          let x2 = event.touches[0].clientX;
+          let xDiff = x2 - x1;
+          element.style.left = currentLeft + xDiff + 'px';
+          // ((x1 = null), (x2 = null));
+        },
+      },
+    }),
+    new Component({
+      element: 'div',
+      classes: [portfolio_slider_right],
+      event: { mouseenter: (event) => mouseEnterSlider(event) },
     }),
   ],
 });

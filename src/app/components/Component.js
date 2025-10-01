@@ -17,13 +17,12 @@ export default class Component {
       placeholder,
       name,
       event,
-      callback,
       title,
       id,
     } = props;
     if (element) this.createElement(element);
     if (namespace && element) this.createElementNS(namespace, element);
-    if (event && callback) this.addListener(event, callback);
+    if (event) this.addListener(event);
     if (classes) this.setClasses(classes);
     if (children) this.appendChildren(children);
     if (attributes) this.setAttributes(attributes);
@@ -108,8 +107,11 @@ export default class Component {
     return this.#element;
   }
 
-  addListener(event, callback) {
-    this.#element.addEventListener(event, callback);
+  addListener(event) {
+    const events = Object.entries(event);
+    events.forEach((e) => {
+      this.#element.addEventListener(e[0], e[1]);
+    });
     return this.#element;
   }
 

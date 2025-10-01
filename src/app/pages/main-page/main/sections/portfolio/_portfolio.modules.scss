@@ -1,6 +1,7 @@
 @use '@/root.modules' as root;
 
 .portfolio {
+  overflow: hidden;
   display: flex;
   justify-content: center;
   width: 100%;
@@ -11,16 +12,16 @@
     flex-direction: column;
     gap: 40px;
     width: 100%;
-
-    // max-width: root.$desktop-width;
     padding: 60px 0;
     background-color: root.$color-dark;
   }
 
   &_header {
     display: block;
-    max-width: 360px;
-    margin-left: 20px;
+    width: 100%;
+    max-width: root.$desktop-width;
+    margin: 0 auto;
+    padding-left: 20px;
 
     & > h2 {
       margin-bottom: 12px;
@@ -30,6 +31,7 @@
 
   &_text {
     display: block;
+    max-width: 360px;
 
     @media (width <= 480px) {
       width: 340px;
@@ -37,16 +39,42 @@
   }
 
   &_slider {
-    overflow: hidden;
-    display: block;
+    position: relative;
+    width: 100%;
+    height: 654px;
+    transition: all 2s ease-in-out;
+
+    &_left {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      width: 30%;
+      height: 100%;
+    }
+
+    &_right {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      right: 0;
+      width: 30%;
+      height: 100%;
+    }
   }
 
   &_clip {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     gap: 20px;
     align-items: center;
     justify-content: center;
     min-height: 654px;
+    transition: all 1s linear;
+
+    // z-index: 20;
   }
 
   &_photo {
@@ -133,4 +161,20 @@
       background-image: url('@@/portfolio/photos/12.webp');
     }
   }
+}
+
+.move_left {
+  left: 0%;
+  transform: translateX(calc(0% + 20px));
+}
+
+.move_right {
+  left: 100%;
+  transform: translateX(calc(-100% - 20px));
+}
+
+.move_stop {
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 600s ease-in-out;
 }

@@ -14,13 +14,12 @@ const btmLine = new Component({
 export default class Burger extends Component {
   constructor(
     event,
-    callback,
     props = {
       element: 'div',
       classes: [burger],
       children: [topLine, btmLine],
     }
   ) {
-    super({ event, callback, ...props });
+    super({ event, ...props });
   }
 }

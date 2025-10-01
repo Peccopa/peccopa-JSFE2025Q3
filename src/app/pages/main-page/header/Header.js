@@ -49,8 +49,7 @@ export default class Header extends Component {
       element: 'header',
       classes: [header],
       children: [container, burgerMenu],
-      event: 'click',
-      callback: (event) => toggleNavMenu(event),
+      event: { click: (event) => toggleNavMenu(event) },
     }
   ) {
     super(props);
