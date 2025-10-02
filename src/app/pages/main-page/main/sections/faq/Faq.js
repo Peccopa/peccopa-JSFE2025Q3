@@ -12,20 +12,18 @@ import {
 } from '@/styles.modules';
 import { list as listOfQuestions } from './list';
 
-const localStorageObject = { openAccordionElement: 0 };
+function createFaqItems(faqList) {
+  const opened = +localStorage.getItem('openAccordionElement') || 0;
 
-function createFaqItems(faqList, { openAccordionElement }) {
-  const opened = openAccordionElement ?? 0;
   return faqList.map(({ question, answer }, index) => {
-    let object = null;
-    if (index === opened) {
-      object = { open: '' };
-    }
     return new Component({
       element: 'details',
       name: 'faq',
       classes: [faq_item],
-      attributes: object,
+      attributes: index === opened ? { open: '' } : null,
+      event: {
+        click: () => localStorage.setItem('openAccordionElement', index),
+      },
       children: [
         new Component({
           element: 'summary',
@@ -45,7 +43,7 @@ function createFaqItems(faqList, { openAccordionElement }) {
 const faqList = new Component({
   element: 'div',
   classes: [faq_list],
-  children: createFaqItems(listOfQuestions, localStorageObject),
+  children: createFaqItems(listOfQuestions),
 });
 
 const faqHeader = new Component({
