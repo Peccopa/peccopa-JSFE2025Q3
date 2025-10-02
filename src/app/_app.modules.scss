@@ -8,3 +8,11 @@
 .opacity_1 {
   opacity: 1;
 }
+
+.layer {
+  position: fixed;
+  z-index: 50;
+  width: 100%;
+  min-height: 100%;
+  background-color: rgb(34 34 34 / 60%);
+}

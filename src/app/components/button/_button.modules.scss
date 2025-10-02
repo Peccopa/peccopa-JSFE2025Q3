@@ -16,11 +16,11 @@
   background: root.$color-dark;
   transition: all 0.3s ease-in-out;
 
-  // &:focus {
-  //   color: root.$color-dark;
-  //   background: root.$color-brand;
-  //   outline: none;
-  // }
+  &:active {
+    color: root.$color-dark;
+    background: root.$color-brand;
+    outline: none;
+  }
 
   @media (hover: hover) {
     &:hover {
