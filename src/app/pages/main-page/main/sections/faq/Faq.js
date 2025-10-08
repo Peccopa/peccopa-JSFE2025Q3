@@ -13,16 +13,25 @@ import {
 import { list as listOfQuestions } from './list';
 
 function createFaqItems(faqList) {
-  const opened = +localStorage.getItem('openAccordionElement') || 0;
+  const opened = localStorage.getItem('openAccordionElement') ?? 0;
 
   return faqList.map(({ question, answer }, index) => {
     return new Component({
       element: 'details',
       name: 'faq',
       classes: [faq_item],
-      attributes: index === opened ? { open: '' } : null,
+      attributes: index === +opened ? { open: '' } : null,
       event: {
-        click: () => localStorage.setItem('openAccordionElement', index),
+        click: () => {
+          const localStorageValue = +localStorage.getItem(
+            'openAccordionElement'
+          );
+          if (index === localStorageValue) {
+            localStorage.setItem('openAccordionElement', null);
+          } else {
+            localStorage.setItem('openAccordionElement', index);
+          }
+        },
       },
       children: [
         new Component({
