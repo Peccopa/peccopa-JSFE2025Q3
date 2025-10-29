@@ -15,7 +15,7 @@ export default function openModalWindow() {
   toggleBodyScroll();
   const form = new Form();
   form.setClasses([modal_window]);
-  form.appendChild(
+  form.setChild(
     new Component({
       element: 'div',
       classes: [modal_cross],

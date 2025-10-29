@@ -19,7 +19,7 @@ export default class Counter extends Component {
   ) {
     super(props);
 
-    this.appendChildren([
+    this.setChildren([
       this.setChar(char),
       new Component({
         element: 'div',

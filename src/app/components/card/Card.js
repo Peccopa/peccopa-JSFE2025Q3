@@ -59,7 +59,7 @@ export default class Card extends Component {
       children: [text, button],
     });
 
-    this.#element.appendChildren([cardTop, cardBottom]);
+    this.#element.setChildren([cardTop, cardBottom]);
     return this.#element;
   }
 }

@@ -12,7 +12,7 @@ export default class Form extends Component {
     }
   ) {
     super(props);
-    this.appendChildren([this.createTitle(), this.createFormBlank()]);
+    this.setChildren([this.createTitle(), this.createFormBlank()]);
   }
 
   createInputName() {
