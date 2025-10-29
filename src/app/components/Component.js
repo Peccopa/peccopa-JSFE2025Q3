@@ -3,39 +3,18 @@ export default class Component {
   #children = [];
 
   constructor(props) {
-    const {
-      element,
-      classes,
-      content,
-      children,
-      attributes,
-      src,
-      alt,
-      namespace,
-      href,
-      type,
-      placeholder,
-      name,
-      event,
-      title,
-      id,
-    } = props;
-    if (!element)
+    const { element, namespace, event, ...rest } = props;
+    if (!element) {
       throw new Error('Element is not created. Provide a valid `element`');
-    if (element) this.createElement(element, namespace);
-    if (event) this.addListener(event);
-    if (classes) this.setClasses(classes);
-    if (children) this.appendChildren(children);
-    if (attributes) this.setAttributes(attributes);
-    if (content) this.setTextContent(content);
-    if (placeholder) this.setPlaceholder(placeholder);
-    if (type) this.setType(type);
-    if (name) this.setName(name);
-    if (href) this.setHref(href);
-    if (src) this.setSrc(src);
-    if (alt) this.setAlt(alt);
-    if (title) this.setTitle(title);
-    if (id) this.setId(id);
+    } else {
+      this.createElement(element, namespace);
+      if (event) this.addListener(event);
+      Object.entries(rest).forEach(([key, value]) => {
+        const method = `set${key[0].toUpperCase()}${key.slice(1)}`;
+        const handler = this[method];
+        if (handler) handler.call(this, value);
+      });
+    }
   }
 
   get element() {
@@ -56,6 +35,14 @@ export default class Component {
     }
   }
 
+  addListener(event) {
+    const events = Object.entries(event);
+    events.forEach((e) => {
+      this.#element.addEventListener(e[0], e[1]);
+    });
+    return this.#element;
+  }
+
   setClasses(classes) {
     if (typeof classes === 'string') {
       this.#element.classList.add(classes);
@@ -66,24 +53,25 @@ export default class Component {
   }
 
   setAttributes(attributes) {
+    if (!attributes) return;
     Object.entries(attributes).forEach(([key, value]) =>
       this.#element.setAttribute(key, value)
     );
     return this.#element;
   }
 
-  appendChildren(children) {
-    children.forEach((child) => this.appendChild(child));
+  setChildren(children) {
+    children.forEach((child) => this.setChild(child));
     return this.#element;
   }
 
-  appendChild(child) {
+  setChild(child) {
     this.#element.append(child.element);
     this.#children.push(child);
     return this.#element;
   }
 
-  setTextContent(content) {
+  setContent(content) {
     this.#element.textContent = content;
     return this.#element;
   }
@@ -105,14 +93,6 @@ export default class Component {
 
   setName(name) {
     this.#element.name = name;
-    return this.#element;
-  }
-
-  addListener(event) {
-    const events = Object.entries(event);
-    events.forEach((e) => {
-      this.#element.addEventListener(e[0], e[1]);
-    });
     return this.#element;
   }
 
