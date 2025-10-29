@@ -1,0 +1,33 @@
+@use '@/root.modules' as root;
+
+.input {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  padding: 0 12px;
+  border: 1px solid root.$color-dark;
+  font-family: root.$second-family;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  text-transform: uppercase;
+  background: root.$color-light;
+  transition: all 0.3s ease-in-out;
+
+  &::placeholder {
+    color: root.$color-shady;
+  }
+
+  &:focus {
+    border: 1px solid root.$color-brand;
+    color: root.$color-input;
+    outline: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      border: 1px solid root.$color-brand;
+      color: root.$color-input;
+    }
+  }
+}

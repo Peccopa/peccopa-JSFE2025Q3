@@ -1,4 +1,5 @@
 import Component from '@/components/Component';
+import Piano from '@/components/piano/Piano';
 import { main } from '@/styles.modules';
 
 export default class Main extends Component {
@@ -6,7 +7,7 @@ export default class Main extends Component {
     props = {
       element: 'main',
       classes: [main],
-      children: [],
+      children: [new Piano()],
     }
   ) {
     super(props);
