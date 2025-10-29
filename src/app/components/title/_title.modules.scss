@@ -1,0 +1,26 @@
+@use '@/root.modules' as root;
+
+.title {
+  cursor: pointer;
+  font-family: root.$second-family;
+  font-weight: 400;
+  text-align: center;
+  text-transform: uppercase;
+
+  &_h1 {
+    font-size: 4.8rem;
+    font-weight: 300;
+    line-height: 114%;
+    transition: all 0.3s ease-in-out;
+
+    @media (hover: hover) {
+      &:hover {
+        color: root.$color-brand;
+      }
+    }
+
+    @media (width <= root.$midmob-width) {
+      font-size: 3.6rem;
+    }
+  }
+}

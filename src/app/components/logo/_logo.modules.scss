@@ -1,0 +1,22 @@
+@use '@/root.modules' as root;
+
+.logo {
+  cursor: pointer;
+  width: 5.4rem;
+  height: 5.4rem;
+  background-image: url('@/components/logo/vmk.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: all 0.3s ease-in-out;
+
+  @media (hover: hover) {
+    &:hover {
+      transform: rotate(45deg);
+    }
+  }
+
+  @media (width <= root.$midmob-width) {
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+}

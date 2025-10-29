@@ -1,0 +1,12 @@
+@use '@/root.modules' as root;
+
+.app {
+  width: 100%;
+  margin: 0 auto;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.opacity_1 {
+  opacity: 1;
+}

@@ -1,0 +1,20 @@
+@use '@/app.modules';
+@use '@/root.modules';
+
+/* Components */
+@use '@/components/title/title.modules';
+@use '@/components/logo/logo.modules';
+@use '@/components/anchor/anchor.modules';
+
+/* Pages */
+@use '@/pages/main-page.modules';
+
+/* Header */
+@use '@/pages/main-page/header/header.modules';
+
+/* Main */
+@use '@/pages/main-page/main/main.modules';
+
+/* Footer */
+@use '@/pages/main-page/footer/footer.modules';
+@use '@/pages/main-page/footer/links/links.modules';

@@ -1,0 +1,9 @@
+@use '@/root.modules' as root;
+
+.links_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  background-color: root.$color-dark;
+}

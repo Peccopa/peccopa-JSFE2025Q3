@@ -1,0 +1,28 @@
+@use '@/root.modules' as root;
+
+.anchor {
+  font-family: root.$second-family;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 150%;
+  color: root.$color-light;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  transition: 0.3s;
+}
+
+.anchor:focus {
+  color: root.$color-brand;
+  outline: none;
+}
+
+.anchor:visited {
+  color: root.$color-light;
+}
+
+@media (hover: hover) {
+  .anchor:hover {
+    color: root.$color-brand;
+  }
+}
