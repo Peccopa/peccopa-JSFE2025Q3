@@ -33,6 +33,7 @@
   }
 
   & span {
+    pointer-events: none;
     display: block;
     color: black;
     transition: color 0.15s ease-in-out;

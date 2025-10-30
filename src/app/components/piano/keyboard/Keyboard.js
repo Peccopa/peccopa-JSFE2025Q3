@@ -4,7 +4,11 @@ import BlackKey from './black-key/BlackKey';
 import { keyboard, visibility_hidden } from '@/styles.modules';
 import { AudioList } from '../../../audio/AudioManager';
 
+// console.log(AudioList);
+
 export default class Keyboard extends Component {
+  #pressedKeys = new Set();
+
   constructor(
     props = {
       element: 'ul',
@@ -13,6 +17,7 @@ export default class Keyboard extends Component {
   ) {
     super(props);
     this.addKeys(AudioList);
+    this.initKeyboardEvents();
   }
 
   addKeys(list) {
@@ -33,5 +38,27 @@ export default class Keyboard extends Component {
     this.setChildren(children);
 
     return children;
+  }
+
+  initKeyboardEvents() {
+    document.addEventListener('keydown', (event) => {
+      const code = event.code;
+      if (this.#pressedKeys.has(code)) return;
+      this.#pressedKeys.add(code);
+
+      const letter = code.toLowerCase().slice(-1);
+      const foundKey = Array.from(AudioList.keys).find((key) => {
+        return key.endsWith(letter);
+      });
+      if (foundKey) {
+        console.log(event);
+        AudioList.play(foundKey);
+      }
+    });
+
+    document.addEventListener('keyup', (event) => {
+      const code = event.code;
+      this.#pressedKeys.delete(code);
+    });
   }
 }

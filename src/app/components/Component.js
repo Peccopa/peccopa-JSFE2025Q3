@@ -3,12 +3,11 @@ export default class Component {
   #children = [];
 
   constructor(props) {
-    const { element, namespace, event, ...rest } = props;
+    const { element, namespace, ...rest } = props;
     if (!element) {
       throw new Error('Element is not created. Provide a valid `element`');
     } else {
       this.createElement(element, namespace);
-      if (event) this.addListener(event);
       Object.entries(rest).forEach(([key, value]) => {
         const method = `set${key[0].toUpperCase()}${key.slice(1)}`;
         const handler = this[method];
@@ -35,9 +34,9 @@ export default class Component {
     }
   }
 
-  addListener(event) {
-    const events = Object.entries(event);
-    events.forEach((e) => {
+  setListeners(listeners) {
+    const arr = Object.entries(listeners);
+    arr.forEach((e) => {
       this.#element.addEventListener(e[0], e[1]);
     });
     return this.#element;

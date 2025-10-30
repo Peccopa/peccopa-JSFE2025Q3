@@ -1,9 +1,11 @@
 import Component from '@/components/Component';
 import { white_key, switcher } from '@/styles.modules';
+import { AudioList } from '../../../../audio/AudioManager';
 
 export default class WhiteKey extends Component {
+  #key = null;
   constructor(
-    content = 'x',
+    content,
     props = {
       element: 'li',
       classes: white_key,
@@ -21,5 +23,18 @@ export default class WhiteKey extends Component {
     }
   ) {
     super(props);
+    this.#key = content;
+    this.setListeners({
+      pointerdown: () => this.play(),
+    });
+  }
+
+  play() {
+    const foundKey = Array.from(AudioList.keys).find((key) => {
+      return key.endsWith(this.#key.toLowerCase());
+    });
+    if (foundKey) {
+      AudioList.play(foundKey);
+    }
   }
 }
