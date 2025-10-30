@@ -5,9 +5,13 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig([
   {
     files: ['**/*.{js,mjs,cjs}'],
-    plugins: { js },
-    extends: ['js/recommended'],
-    languageOptions: { globals: globals.browser },
+    ...js.configs.recommended, // ✅ вместо extends
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node, // ✅ чтобы ESLint понимал require, module, process и т.д.
+      },
+    },
     linterOptions: {
       noInlineConfig: true,
       reportUnusedDisableDirectives: true,

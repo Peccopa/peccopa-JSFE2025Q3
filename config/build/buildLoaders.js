@@ -24,8 +24,16 @@ module.exports = function buildLoaders({ mode }) {
     generator: { filename: 'assets/images/[name].[hash:8].[ext]' },
   };
 
+  const soundLoader = {
+  test: /\.(mp3|wav)$/i,
+  type: 'asset/resource',
+  generator: {
+    filename: 'assets/sounds/[name].[hash:8].[ext]',
+  },
+};
+
   const babelLoader = buildBabelLoader();
-  const loaders = [scssLoader, assetLoader];
+  const loaders = [scssLoader, assetLoader, soundLoader];
   !isDev && loaders.push(babelLoader);
 
   return loaders;
