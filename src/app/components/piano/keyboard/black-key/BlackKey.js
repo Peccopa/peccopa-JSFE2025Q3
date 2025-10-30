@@ -1,5 +1,5 @@
 import Component from '@/components/Component';
-import { black_key } from '@/styles.modules';
+import { black_key, switcher } from '@/styles.modules';
 
 export default class BlackKey extends Component {
   constructor(
@@ -8,6 +8,11 @@ export default class BlackKey extends Component {
       element: 'li',
       classes: black_key,
       children: [
+        new Component({
+          element: 'span',
+          content: '⚙',
+          classes: switcher,
+        }),
         new Component({
           element: 'span',
           content,

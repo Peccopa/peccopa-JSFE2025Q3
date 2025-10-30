@@ -1,7 +1,7 @@
 import Component from '@/components/Component';
-import { keyboard } from '@/styles.modules';
 import WhiteKey from './white-key/WhiteKey';
 import BlackKey from './black-key/BlackKey';
+import { keyboard, visibility_hidden } from '@/styles.modules';
 
 const keys = [
   { a: 'white' },
@@ -9,6 +9,7 @@ const keys = [
   { s: 'white' },
   { e: 'black' },
   { d: 'white' },
+  { '': 'black' },
   { f: 'white' },
   { t: 'black' },
   { g: 'white' },
@@ -16,6 +17,7 @@ const keys = [
   { h: 'white' },
   { u: 'black' },
   { j: 'white' },
+  { '': 'black' },
   { k: 'white' },
   { o: 'black' },
   { l: 'white' },
@@ -27,9 +29,11 @@ const addKeys = (keys) => {
   return keys.map((obj) => {
     const [key, color] = Object.entries(obj).flat();
     if (color === 'white') {
-      return new WhiteKey(key);
+      return new WhiteKey(key.toUpperCase());
     } else {
-      return new BlackKey(key);
+      const black_key = new BlackKey(key.toUpperCase());
+      if (key === '') black_key.setClasses(visibility_hidden);
+      return black_key;
     }
   });
 };

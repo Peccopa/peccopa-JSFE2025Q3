@@ -11,7 +11,7 @@
 @use '@/components/piano/keyboard/white-key/white-key.modules';
 @use '@/components/piano/keyboard/black-key/black-key.modules';
 @use '@/components/piano/panel/input/input.modules';
-@use '@/components/piano/panel/switcher/switcher.modules';
+@use '@/components/piano/panel/play/play.modules';
 
 /* Pages */
 @use '@/pages/main-page.modules';

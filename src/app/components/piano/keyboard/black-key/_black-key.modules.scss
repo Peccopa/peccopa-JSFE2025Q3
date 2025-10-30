@@ -1,6 +1,86 @@
 @use '@/root.modules' as root;
 
 .black_key {
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
   display: flex;
-  color: #000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 5%;
+  height: 20rem;
+  margin: 0 -10%;
+  padding: 1rem 0 2rem;
+  border-radius: 0 0 0.6rem 0.6rem;
+  color: white;
+  background: linear-gradient(145deg, #2d2d2d, #131313);
+  box-shadow:
+    inset 1px 1px 3px rgb(255 255 255 / 8%),
+    inset -1px -2px 4px rgb(0 0 0 / 80%),
+    0 6px 12px -3px rgb(0 0 0 / 90%);
+  transition:
+    opacity 0.3s ease-in-out,
+    background 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out,
+    transform 0.1s ease-in-out;
+
+  &::before {
+    pointer-events: none;
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 20%;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 12%),
+      rgb(255 255 255 / 3%),
+      transparent
+    );
+  }
+
+  & span {
+    z-index: 3;
+    display: block;
+    transition: color 0.15s ease-in-out;
+  }
+
+  &:hover {
+    background: linear-gradient(145deg, #242424, #0f0f0f);
+    box-shadow:
+      inset 1px 1px 4px rgb(255 255 255 / 10%),
+      inset -1px -2px 5px rgb(0 0 0 / 85%),
+      0 6px 14px -3px rgb(0 0 0 / 100%);
+  }
+
+  &:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 2px 2px 5px rgb(0 0 0 / 70%),
+      inset -2px -2px 4px rgb(255 255 255 / 5%),
+      0 2px 6px -2px rgb(0 0 0 / 80%);
+  }
+
+  &:active > span {
+    color: root.$color-brand;
+  }
+
+  .switcher {
+    display: block;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+
+    @media (width < root.$tablet-width) {
+      padding: 0;
+    }
+  }
+
+  .switcher:hover {
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+  }
 }

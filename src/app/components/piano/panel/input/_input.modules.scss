@@ -4,29 +4,39 @@
   display: block;
   width: 100%;
   max-width: 380px;
+  height: 2.8rem;
+  margin-left: auto;
   padding: 0 12px;
   border: 1px solid root.$color-dark;
+  border-radius: 0.5rem;
   font-family: root.$second-family;
   font-size: 16px;
   font-weight: 400;
   line-height: 150%;
   text-transform: uppercase;
   background: root.$color-light;
+
+  // text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.8); /* плотная тень вниз */
+
+  box-shadow: inset -2px 2px 3px rgb(0 0 0 / 50%); /* блик сверху-слева */
   transition: all 0.3s ease-in-out;
+
+  // inset -3px -3px 6px rgba(0, 0, 0, 0.9),       /* тень снизу-справа */
+  // inset 0 2px 3px rgba(0, 0, 0, 0.9);           /* утолщение дна */
 
   &::placeholder {
     color: root.$color-shady;
   }
 
   &:focus {
-    border: 1px solid root.$color-brand;
+    // border: 1px solid root.$color-brand;
     color: root.$color-input;
     outline: none;
   }
 
   @media (hover: hover) {
     &:hover {
-      border: 1px solid root.$color-brand;
+      // border: 1px solid root.$color-brand;
       color: root.$color-input;
     }
   }

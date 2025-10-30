@@ -1,5 +1,5 @@
 import Component from '@/components/Component';
-import { white_key } from '@/styles.modules';
+import { white_key, switcher } from '@/styles.modules';
 
 export default class WhiteKey extends Component {
   constructor(
@@ -8,6 +8,11 @@ export default class WhiteKey extends Component {
       element: 'li',
       classes: white_key,
       children: [
+        new Component({
+          element: 'span',
+          content: '⚙',
+          classes: switcher,
+        }),
         new Component({
           element: 'span',
           content,

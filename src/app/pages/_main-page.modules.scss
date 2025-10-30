@@ -9,4 +9,9 @@
   min-height: 100vh;
   margin: 0 auto;
   padding: 2rem;
+  transition: all 0.3s ease-in-out;
+
+  @media (width <= root.$midmob-width) {
+    padding: 1rem;
+  }
 }
