@@ -1,42 +1,29 @@
 import Component from '@/components/Component';
-import WhiteKey from './white-key/WhiteKey';
-import BlackKey from './black-key/BlackKey';
-import { keyboard, visibility_hidden } from '@/styles.modules';
-import { AudioList } from '../../../audio/AudioManager';
-
-// console.log(AudioList);
+import { keyboard_view, white_active, black_active } from '@/styles.modules';
+import { audioList } from '../../../audio/AudioManager';
+import { keyboardState } from './keyboardState';
+import Key from './key/Key';
 
 export default class Keyboard extends Component {
   #pressedKeys = new Set();
+  keyboardState;
 
   constructor(
     props = {
       element: 'ul',
-      classes: keyboard,
+      classes: keyboard_view,
     }
   ) {
     super(props);
-    this.addKeys(AudioList);
+    this.initKeys(keyboardState);
     this.initKeyboardEvents();
   }
 
-  addKeys(list) {
-    const keys = list.keys;
-    const children = keys.map((keyName) => {
-      const arr = keyName.split('_');
-      const key = arr.at(-1);
-      const color = arr[1];
-      if (color === 'w') {
-        return new WhiteKey(key.toUpperCase());
-      } else {
-        const black_key = new BlackKey(key.toUpperCase());
-        if (key === 'x') black_key.setClasses(visibility_hidden);
-        return black_key;
-      }
+  initKeys(keyboardState) {
+    const children = keyboardState.map((keyState) => {
+      return new Key(keyState);
     });
-
     this.setChildren(children);
-
     return children;
   }
 
@@ -46,19 +33,29 @@ export default class Keyboard extends Component {
       if (this.#pressedKeys.has(code)) return;
       this.#pressedKeys.add(code);
 
-      const letter = code.toLowerCase().slice(-1);
-      const foundKey = Array.from(AudioList.keys).find((key) => {
-        return key.endsWith(letter);
-      });
-      if (foundKey) {
-        console.log(event);
-        AudioList.play(foundKey);
-      }
+      const key = this.children.find((k) => k.state?.keyCode === code) || null;
+      if (!key) return;
+      const {
+        state: { sound, color },
+      } = key;
+      if (color === 'white') key.setClasses(white_active);
+      if (color === 'black') key.setClasses(black_active);
+      audioList.play(sound);
+
+      console.log(key);
     });
 
     document.addEventListener('keyup', (event) => {
       const code = event.code;
       this.#pressedKeys.delete(code);
+
+      const key = this.children.find((k) => k.state?.keyCode === code) || null;
+      if (!key) return;
+      const {
+        state: { color },
+      } = key;
+      if (color === 'white') key.removeClasses(white_active);
+      if (color === 'black') key.removeClasses(black_active);
     });
   }
 }

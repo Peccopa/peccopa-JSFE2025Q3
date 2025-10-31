@@ -8,8 +8,8 @@
 @use '@/components/piano/piano.modules';
 @use '@/components/piano/panel/panel.modules';
 @use '@/components/piano/keyboard/keyboard.modules';
-@use '@/components/piano/keyboard/white-key/white-key.modules';
-@use '@/components/piano/keyboard/black-key/black-key.modules';
+@use '@/components/piano/keyboard/key/white-key.modules';
+@use '@/components/piano/keyboard/key/black-key.modules';
 @use '@/components/piano/panel/input/input.modules';
 @use '@/components/piano/panel/play/play.modules';
 

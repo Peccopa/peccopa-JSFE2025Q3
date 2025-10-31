@@ -1,3 +1,4 @@
+// Контекст от webpack
 // Создаём контекст для всех .wav файлов в папке
 const soundsContext = require.context(
   '../../../public/assets/sounds', // папка

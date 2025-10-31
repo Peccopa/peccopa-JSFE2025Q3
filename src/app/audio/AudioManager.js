@@ -11,7 +11,10 @@ export class AudioManager {
     });
   }
 
-  // Геттер для ключей
+  get map() {
+    return this.#audioMap;
+  }
+
   get keys() {
     return [...this.#audioMap.keys()];
   }
@@ -19,10 +22,9 @@ export class AudioManager {
   play(key) {
     const audio = this.#audioMap.get(key);
     if (!audio) return;
-
-    audio.currentTime = 0; //сброс воспроизведения
+    audio.currentTime = 0;
     audio.play();
   }
 }
 
-export const AudioList = new AudioManager(playlist);
+export const audioList = new AudioManager(playlist);

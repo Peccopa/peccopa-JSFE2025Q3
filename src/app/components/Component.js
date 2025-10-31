@@ -51,6 +51,15 @@ export default class Component {
     return this.#element;
   }
 
+  removeClasses(classes) {
+    if (typeof classes === 'string') {
+      this.#element.classList.remove(classes);
+    } else if (Array.isArray(classes)) {
+      classes.forEach((c) => this.#element.classList.remove(c));
+    }
+    return this.#element;
+  }
+
   setAttributes(attributes) {
     if (!attributes) return;
     Object.entries(attributes).forEach(([key, value]) =>
