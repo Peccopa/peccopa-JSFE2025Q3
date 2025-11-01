@@ -20,7 +20,8 @@ export default class Key extends Component {
       children: [
         new Component({
           element: 'span',
-          content: '⚙',
+          // content: '⚙',
+          content: '🔒',
           classes: switcher,
           listeners: {
             pointerdown: (event) => this.rebind(event),

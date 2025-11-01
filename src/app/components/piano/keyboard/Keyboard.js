@@ -37,13 +37,15 @@ export default class Keyboard extends Component {
 
   initKeyboardEvents() {
     document.addEventListener('keydown', (event) => {
-      const keyboardStatus = this.root.appState.keyboardStatus;
       const code = event.code;
-      if (this.#pressedKeys.size > 0) return;
-      if (this.#pressedKeys.has(code)) return;
-      this.#pressedKeys.add(code);
 
+      const keyboardStatus = this.root.appState.keyboardStatus;
+      const keysArr = this.children.map((e) => e.state.keyCode);
       if (keyboardStatus === 'playing') {
+        if (!keysArr.includes(code)) return;
+        if (this.#pressedKeys.size > 0) return;
+        if (this.#pressedKeys.has(code)) return;
+        this.#pressedKeys.add(code);
         const key =
           this.children.find((k) => k.state?.keyCode === code) || null;
         if (!key) return;
@@ -54,7 +56,6 @@ export default class Keyboard extends Component {
         if (color === 'black') key.setClasses(black_active);
         audioList.play(sound);
       } else if (keyboardStatus === 'typing') {
-        const keysArr = this.children.map((e) => e.state.keyCode);
         const popup_inp = this.root.appState.popupWindow.children[1];
         const popup_msg = this.root.appState.popupWindow.children[2];
 
@@ -67,7 +68,11 @@ export default class Keyboard extends Component {
           popup_msg.removeClasses(popup_msg_ready);
           popup_msg.setContent('This key is already used');
           popup_msg.setClasses(popup_msg_alert);
-        } else if (code === 'Enter') {
+          popup_inp.setPlaceholder(keyMap[code]);
+        } else if (
+          code === 'Enter' &&
+          popup_msg.element.textContent === 'To apply this key press Enter'
+        ) {
           const value = popup_inp.element.placeholder;
           const bind = this.root.appState.keyBind;
           bind.state.keyCode = Object.keys(keyMap).find(
@@ -84,9 +89,6 @@ export default class Keyboard extends Component {
     });
 
     document.addEventListener('keyup', (event) => {
-      // if (!this.keyIsActive) return;
-      // this.keyIsActive = false;
-
       const code = event.code;
       this.#pressedKeys.delete(code);
 
