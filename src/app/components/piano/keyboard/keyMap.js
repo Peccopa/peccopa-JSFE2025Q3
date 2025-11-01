@@ -53,8 +53,8 @@ export const keyMap = {
   Slash: '/',
 
   // Пробел и спец
-  Space: ' ',
-  Enter: '⏎',
-  Tab: '⇥',
-  Backspace: '⌫',
+  // Space: ' ',
+  // Enter: '⏎',
+  // Tab: '⇥',
+  // Backspace: '⌫',
 };

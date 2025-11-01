@@ -1,17 +1,5 @@
 @use '@/root.modules' as root;
 
-.black_active {
-  transform: translateY(2px);
-  box-shadow:
-    inset 2px 2px 5px rgb(0 0 0 / 70%),
-    inset -2px -2px 4px rgb(255 255 255 / 5%),
-    0 2px 6px -2px rgb(0 0 0 / 80%);
-
-  & > span {
-    color: root.$color-brand;
-  }
-}
-
 .black_key {
   cursor: pointer;
   position: relative;
@@ -60,6 +48,7 @@
     transition: color 0.15s ease-in-out;
   }
 
+  // Hover — затемнение + лёгкая рельефность
   &:hover {
     background: linear-gradient(145deg, #242424, #0f0f0f);
     box-shadow:
@@ -68,16 +57,18 @@
       0 6px 14px -3px rgb(0 0 0 / 100%);
   }
 
-  &:active {
+  // Active / клавиатура — одинаковый стиль
+  &:active,
+  &.black_active {
     transform: translateY(2px);
     box-shadow:
       inset 2px 2px 5px rgb(0 0 0 / 70%),
       inset -2px -2px 4px rgb(255 255 255 / 5%),
       0 2px 6px -2px rgb(0 0 0 / 80%);
-  }
 
-  &:active > span {
-    color: root.$color-brand;
+    & > span {
+      color: root.$color-brand;
+    }
   }
 
   .switcher {
@@ -86,13 +77,12 @@
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
 
+    &:hover {
+      opacity: 1;
+    }
+
     @media (width < root.$tablet-width) {
       padding: 0;
     }
-  }
-
-  .switcher:hover {
-    opacity: 1;
-    transition: opacity 0.3s ease-in-out;
   }
 }

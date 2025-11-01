@@ -12,6 +12,7 @@
 @use '@/components/piano/keyboard/key/black-key.modules';
 @use '@/components/piano/panel/input/input.modules';
 @use '@/components/piano/panel/play/play.modules';
+@use '@/components/popup/popup.modules';
 
 /* Pages */
 @use '@/pages/main-page.modules';
