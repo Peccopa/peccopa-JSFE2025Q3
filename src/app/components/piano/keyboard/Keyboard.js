@@ -13,6 +13,7 @@ import { keyMap } from './keyMap';
 
 export default class Keyboard extends Component {
   #pressedKeys = new Set();
+  keyIsActive = false;
   keyboardState;
 
   constructor(
@@ -36,11 +37,12 @@ export default class Keyboard extends Component {
 
   initKeyboardEvents() {
     document.addEventListener('keydown', (event) => {
+      const keyboardStatus = this.root.appState.keyboardStatus;
       const code = event.code;
+      if (this.#pressedKeys.size > 0) return;
       if (this.#pressedKeys.has(code)) return;
       this.#pressedKeys.add(code);
 
-      const keyboardStatus = this.root.appState.keyboardStatus;
       if (keyboardStatus === 'playing') {
         const key =
           this.children.find((k) => k.state?.keyCode === code) || null;
@@ -82,6 +84,9 @@ export default class Keyboard extends Component {
     });
 
     document.addEventListener('keyup', (event) => {
+      // if (!this.keyIsActive) return;
+      // this.keyIsActive = false;
+
       const code = event.code;
       this.#pressedKeys.delete(code);
 
