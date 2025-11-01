@@ -4,7 +4,8 @@ import { app } from '@/styles.modules';
 
 export default class App extends Component {
   appState = {
-    keyboardStatus: 'piano',
+    popupWindow: null,
+    keyboardStatus: 'playing',
   };
 
   constructor(

@@ -1,13 +1,13 @@
 @use '@/root.modules' as root;
 
 .title {
-  cursor: pointer;
   font-family: root.$second-family;
   font-weight: 400;
   text-align: center;
   text-transform: uppercase;
 
   &_h1 {
+    cursor: pointer;
     font-size: 4.8rem;
     font-weight: 300;
     line-height: 114%;

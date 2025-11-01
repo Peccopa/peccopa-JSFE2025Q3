@@ -149,6 +149,17 @@ export default class Component {
     return null;
   }
 
+  findChild(className) {
+    for (const child of this.#children) {
+      if (child.constructor.name === className) {
+        return child;
+      }
+      const found = child.findChild(className);
+      if (found) return found;
+    }
+    return null;
+  }
+
   remove() {
     // Удаляем элемент из DOM, если он есть
     if (this.#element && this.#element.parentNode) {

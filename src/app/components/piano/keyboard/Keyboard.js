@@ -1,5 +1,11 @@
 import Component from '@/components/Component';
-import { keyboard_view, white_active, black_active } from '@/styles.modules';
+import {
+  keyboard_view,
+  white_active,
+  black_active,
+  popup_msg_alert,
+  popup_msg_ready,
+} from '@/styles.modules';
 import { audioList } from '../../../audio/AudioManager';
 import { keyboardState } from './keyboardState';
 import Key from './key/Key';
@@ -35,7 +41,7 @@ export default class Keyboard extends Component {
       this.#pressedKeys.add(code);
 
       const keyboardStatus = this.root.appState.keyboardStatus;
-      if (keyboardStatus === 'piano') {
+      if (keyboardStatus === 'playing') {
         const key =
           this.children.find((k) => k.state?.keyCode === code) || null;
         if (!key) return;
@@ -47,15 +53,30 @@ export default class Keyboard extends Component {
         audioList.play(sound);
       } else if (keyboardStatus === 'typing') {
         const keysArr = this.children.map((e) => e.state.keyCode);
+        const popup_inp = this.root.appState.popupWindow.children[1];
+        const popup_msg = this.root.appState.popupWindow.children[2];
 
         if (!keysArr.includes(code) && keyMap[code]) {
-          console.log('Change letter');
+          popup_msg.removeClasses(popup_msg_alert);
+          popup_msg.setClasses(popup_msg_ready);
+          popup_msg.setContent('To apply this key press Enter');
+          popup_inp.setPlaceholder(keyMap[code]);
         } else if (keysArr.includes(code)) {
-          console.log('This key is already used');
+          popup_msg.removeClasses(popup_msg_ready);
+          popup_msg.setContent('This key is already used');
+          popup_msg.setClasses(popup_msg_alert);
         } else if (code === 'Enter') {
-          console.log('Apply and use key');
+          const value = popup_inp.element.placeholder;
+          const bind = this.root.appState.keyBind;
+          bind.state.keyCode = Object.keys(keyMap).find(
+            (key) => keyMap[key] === value
+          );
+          this.findParent('Main').children[1].remove();
+          this.root.appState.keyboardStatus = 'playing';
+          bind.children[1].setContent(value);
         } else if (code === 'Escape') {
-          console.log('Close popup');
+          this.findParent('Main').children[1].remove();
+          this.root.appState.keyboardStatus = 'playing';
         }
       }
     });
@@ -65,7 +86,7 @@ export default class Keyboard extends Component {
       this.#pressedKeys.delete(code);
 
       const keyboardStatus = this.root.appState.keyboardStatus;
-      if (keyboardStatus === 'piano') {
+      if (keyboardStatus === 'playing') {
         const key =
           this.children.find((k) => k.state?.keyCode === code) || null;
         if (!key) return;

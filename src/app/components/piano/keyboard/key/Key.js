@@ -54,11 +54,20 @@ export default class Key extends Component {
 
   rebind() {
     this.root.appState.keyboardStatus = 'typing';
+    this.root.appState.keyBind = this;
 
     const main = this.findParent('Main');
     const overlay = new Component({
       element: 'div',
       classes: overlay_style,
+      listeners: {
+        click: (event) => {
+          if (event.target.classList.contains(overlay_style)) {
+            overlay.root.appState.keyboardStatus = 'playing';
+            overlay.remove();
+          }
+        },
+      },
     });
     main.setChild(overlay);
     requestAnimationFrame(() => {
@@ -66,6 +75,7 @@ export default class Key extends Component {
     });
 
     const popup = new Popup();
+    this.root.appState.popupWindow = popup;
     overlay.setChild(popup);
     popup.children[1].setPlaceholder(keyMap[this.state.keyCode]);
     requestAnimationFrame(() => {
