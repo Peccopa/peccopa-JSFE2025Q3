@@ -38,18 +38,14 @@
     transition: color 0.15s ease-in-out;
   }
 
-  // Hover — только затемнение
   &:hover {
     background: linear-gradient(#f8f8f8 96%, #eaeaea 4%);
   }
 
   &:hover > span {
     opacity: 1;
-
-    // color: root.$col or-brand;
   }
 
-  // Active / клавиатура — одинаковый стиль
   &:active,
   &.white_active {
     transform: translateY(3px);
@@ -67,23 +63,21 @@
   .switcher {
     display: block;
     padding: 1rem;
-    font-weight: 900;
-    color: black;
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
 
-    // &:hover {
-    //   opacity: 1;
-    //   transition: opacity 0.3s ease-in-out;
-    // }
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+      }
+    }
 
-    @media (width < root.$tablet-width) {
-      padding: 0;
+    @media (hover: none) and (pointer: coarse) {
+      opacity: 1;
     }
   }
 }
 
-// Эффект бортиков для первой и последней клавиши
 .white_key:first-child::before,
 .white_key:last-child::before {
   pointer-events: none;

@@ -55,6 +55,8 @@ export default class Input extends Component {
       const text = input.value;
       const insert = char === lower ? translated : translated.toUpperCase();
 
+      if (input.value.length >= 34 && start === end) return;
+
       if (allowedKeys.includes(insert)) {
         input.value = text.slice(0, start) + insert + text.slice(end);
         input.setSelectionRange(start + 1, start + 1);

@@ -38,7 +38,7 @@ export default class Key extends Component {
     this.state = state;
     this.setStyles(state);
     this.setListeners({
-      pointerdown: (event) => this.play(this.state.sound, event),
+      click: (event) => this.play(this.state.sound, event),
     });
   }
 
@@ -60,18 +60,28 @@ export default class Key extends Component {
     const overlay = new Component({
       element: 'div',
       classes: overlay_style,
-      listeners: {
-        click: (event) => {
-          if (event.target.classList.contains(overlay_style)) {
-            overlay.root.appState.keyboardStatus = 'playing';
-            overlay.remove();
-          }
-        },
-      },
+      // listeners: {
+      //   click: (event) => {
+      //     if (event.target.classList.contains(overlay_style)) {
+      //       overlay.root.appState.keyboardStatus = 'playing';
+      //       overlay.remove();
+      //     }
+      //   },
+      // },
     });
     main.setChild(overlay);
     requestAnimationFrame(() => {
       overlay.setClasses(overlay_show);
+      setTimeout(() => {
+        overlay.setListeners({
+          click: (event) => {
+            if (event.target.classList.contains(overlay_style)) {
+              overlay.root.appState.keyboardStatus = 'playing';
+              overlay.remove();
+            }
+          },
+        });
+      }, 300);
     });
 
     const popup = new Popup();

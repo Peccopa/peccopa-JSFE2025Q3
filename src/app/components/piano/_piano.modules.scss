@@ -31,13 +31,15 @@
   0%,
   100% {
     box-shadow:
-      0 0 20px rgb(255 0 0 / 50%),
+      // 0 0 20px rgb(255 0 0 / 50%),
+      0 0 20px rgb(255 255 255 / 50%),
       inset 0 0 10px rgb(0 0 0 / 30%);
   }
 
   50% {
     box-shadow:
-      0 0 30px rgb(255 0 0 / 70%),
+      // 0 0 30px rgb(255 0 0 / 70%),
+      0 0 30px rgb(255 255 255 / 70%),
       inset 0 0 10px rgb(0 0 0 / 30%);
   }
 }
@@ -48,6 +50,6 @@
 
   // opacity: 0.6;
   border-radius: 1rem;
-  transition: opacity 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
   animation: pulse 1.5s infinite ease-in-out;
 }

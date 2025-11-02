@@ -48,7 +48,6 @@
     transition: color 0.15s ease-in-out;
   }
 
-  // Hover — затемнение + лёгкая рельефность
   &:hover {
     background: linear-gradient(145deg, #242424, #0f0f0f);
     box-shadow:
@@ -59,11 +58,8 @@
 
   &:hover > span {
     opacity: 1;
-
-    // color: root.$color-brand;
   }
 
-  // Active / клавиатура — одинаковый стиль
   &:active,
   &.black_active {
     transform: translateY(2px);
@@ -83,12 +79,14 @@
     opacity: 0;
     transition: opacity 0.3s ease-in-out;
 
-    // &:hover {
-    //   opacity: 1;
-    // }
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+      }
+    }
 
-    @media (width < root.$tablet-width) {
-      padding: 0;
+    @media (hover: none) and (pointer: coarse) {
+      opacity: 1;
     }
   }
 }
