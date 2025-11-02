@@ -6,6 +6,7 @@ export default class App extends Component {
   appState = {
     popupWindow: null,
     keyboardStatus: 'playing',
+    isPlaying: false,
   };
 
   constructor(

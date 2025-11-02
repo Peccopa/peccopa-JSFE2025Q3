@@ -37,8 +37,9 @@ export default class Keyboard extends Component {
 
   initKeyboardEvents() {
     document.addEventListener('keydown', (event) => {
-      const code = event.code;
+      if (this.root.appState.isPlaying) return;
 
+      const code = event.code;
       const keyboardStatus = this.root.appState.keyboardStatus;
       const keysArr = this.children.map((e) => e.state.keyCode);
       if (keyboardStatus === 'playing') {
@@ -73,14 +74,24 @@ export default class Keyboard extends Component {
           code === 'Enter' &&
           popup_msg.element.textContent === 'To apply this key press Enter'
         ) {
-          const value = popup_inp.element.placeholder;
+          const input = this.root.findChild('Input');
+          const currentInputValue = input.element.value.toUpperCase();
           const bind = this.root.appState.keyBind;
-          bind.state.keyCode = Object.keys(keyMap).find(
-            (key) => keyMap[key] === value
+          const currentChar = keyMap[bind.state.keyCode].toUpperCase();
+          const newChar = popup_inp.element.placeholder.toUpperCase();
+          const newInputValue = currentInputValue.replaceAll(
+            currentChar,
+            newChar
           );
+          input.element.value = newInputValue;
+
+          bind.state.keyCode = Object.keys(keyMap).find(
+            (key) => keyMap[key] === newChar
+          );
+
           this.findParent('Main').children[1].remove();
           this.root.appState.keyboardStatus = 'playing';
-          bind.children[1].setContent(value);
+          bind.children[1].setContent(newChar);
         } else if (code === 'Escape') {
           this.findParent('Main').children[1].remove();
           this.root.appState.keyboardStatus = 'playing';

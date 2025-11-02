@@ -48,8 +48,7 @@ export default class Key extends Component {
     if (keyCode === 'FakeKey') this.setClasses(visibility_hidden);
   }
 
-  play(sound, event) {
-    if (event.target.classList.contains(switcher)) return;
+  play(sound) {
     audioList.play(sound);
   }
 

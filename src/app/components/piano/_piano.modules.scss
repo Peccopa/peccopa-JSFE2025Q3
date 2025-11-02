@@ -25,3 +25,29 @@
     padding: 1rem;
   }
 }
+
+// ===== DISABLED PIANO =====
+@keyframes pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgb(255 0 0 / 50%),
+      inset 0 0 10px rgb(0 0 0 / 30%);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgb(255 0 0 / 70%),
+      inset 0 0 10px rgb(0 0 0 / 30%);
+  }
+}
+
+.disabled_piano {
+  pointer-events: none;
+  user-select: none;
+
+  // opacity: 0.6;
+  border-radius: 1rem;
+  transition: opacity 0.3s ease-in-out;
+  animation: pulse 1.5s infinite ease-in-out;
+}
