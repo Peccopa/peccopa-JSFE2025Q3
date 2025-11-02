@@ -38,7 +38,7 @@ export default class Key extends Component {
     this.state = state;
     this.setStyles(state);
     this.setListeners({
-      click: (event) => this.play(this.state.sound, event),
+      mousedown: (event) => this.play(this.state.sound, event),
     });
   }
 

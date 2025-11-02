@@ -50,14 +50,14 @@ export default class Component {
   setListeners(listeners) {
     const arr = Object.entries(listeners);
     arr.forEach((e) => {
-      this.#element.addEventListener(e[0], e[1]);
+      this.#element?.addEventListener(e[0], e[1]);
     });
     return this.#element;
   }
 
   setClasses(classes) {
     if (typeof classes === 'string') {
-      this.#element.classList.add(classes);
+      this.#element?.classList.add(classes);
     } else if (Array.isArray(classes)) {
       classes.forEach((c) => this.#element.classList.add(c));
     }
