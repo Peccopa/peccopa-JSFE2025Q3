@@ -1,6 +1,7 @@
 import Component from '@/components/Component';
 import { input } from '@/styles.modules';
 import { keyMap } from '../../keyboard/keyMap';
+import { ruToEnMap } from '../../keyboard/ruToEnMap';
 
 export default class Input extends Component {
   constructor(
@@ -12,14 +13,17 @@ export default class Input extends Component {
       placeholder: 'Type here...',
       attributes: { autocomplete: 'off', maxlength: 34 },
       listeners: {
-        keydown: (e) => this.inputControl(e),
+        beforeinput: (e) => this.inputHandler(e),
       },
     }
   ) {
     super(props);
   }
 
-  inputControl(e) {
+  inputHandler(e) {
+    const input = this.element;
+    const keyboard = this.root.findChild('Keyboard');
+
     const controlKeys = [
       'Backspace',
       'Delete',
@@ -29,7 +33,6 @@ export default class Input extends Component {
       'Enter',
     ];
 
-    const keyboard = this.root.findChild('Keyboard');
     const allowedKeys = [
       ...new Set(
         keyboard.children.flatMap((cur) => {
@@ -39,7 +42,27 @@ export default class Input extends Component {
       ),
     ].concat(controlKeys);
 
-    if (!allowedKeys.includes(e.key)) {
+    const char = e.data || e.key;
+    if (!char) return;
+
+    const lower = char.toLowerCase();
+    const translated = ruToEnMap[lower];
+    if (translated) {
+      e.preventDefault();
+
+      const start = input.selectionStart;
+      const end = input.selectionEnd;
+      const text = input.value;
+      const insert = char === lower ? translated : translated.toUpperCase();
+
+      if (allowedKeys.includes(insert)) {
+        input.value = text.slice(0, start) + insert + text.slice(end);
+        input.setSelectionRange(start + 1, start + 1);
+      }
+      return;
+    }
+
+    if (!allowedKeys.includes(char)) {
       e.preventDefault();
     }
   }

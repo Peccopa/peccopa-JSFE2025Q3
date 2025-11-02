@@ -51,10 +51,4 @@ export const keyMap = {
   Comma: ',',
   Period: '.',
   Slash: '/',
-
-  // Пробел и спец
-  // Space: ' ',
-  // Enter: '⏎',
-  // Tab: '⇥',
-  // Backspace: '⌫',
 };
