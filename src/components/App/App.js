@@ -1,13 +1,13 @@
-// import Component from '@/components/Component';
-// import { app } from '@/styles.modules';
+import BaseComponent from '@/core/BaseComponent';
+import { app } from './App.module';
 
-// export default class App extends Component {
-//   constructor(
-//     props = {
-//       element: 'div',
-//       classes: [app],
-//     }
-//   ) {
-//     super(props);
-//   }
-// }
+export default class App extends BaseComponent {
+  constructor(
+    props = {
+      element: 'div',
+      classes: app,
+    }
+  ) {
+    super(props);
+  }
+}
