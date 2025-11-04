@@ -4,18 +4,26 @@ const { buildBabelLoader } = require('./babel/buildBabelLoader');
 module.exports = function buildLoaders({ mode }) {
   const isDev = mode === 'development';
 
-  const cssLoaderWithModules = {
-    loader: 'css-loader',
-    options: {
-      modules: {
-        localIdentName: isDev ? '[path][local]' : '[hash:base64:8]',
+  const scssLoaderModules = {
+    test: /\.module\.s[ac]ss$/i,
+    use: [
+      MiniCssExtractPlugin.loader,
+      {
+        loader: 'css-loader',
+        options: {
+          modules: {
+            localIdentName: isDev ? '[path][local]' : '[hash:base64:8]',
+          },
+        },
       },
-    },
+      'sass-loader',
+    ],
   };
 
-  const scssLoader = {
+  const scssLoaderGlobal = {
     test: /\.s[ac]ss$/i,
-    use: [MiniCssExtractPlugin.loader, cssLoaderWithModules, 'sass-loader'],
+    exclude: /\.module\.s[ac]ss$/i,
+    use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader'],
   };
 
   const assetLoader = {
@@ -33,7 +41,7 @@ module.exports = function buildLoaders({ mode }) {
 };
 
   const babelLoader = buildBabelLoader();
-  const loaders = [scssLoader, assetLoader, soundLoader];
+  const loaders = [scssLoaderModules, scssLoaderGlobal, assetLoader, soundLoader];
   !isDev && loaders.push(babelLoader);
 
   return loaders;
