@@ -87,7 +87,7 @@ export default class BaseComponent {
 
   // === CHILDREN ===
   setChildren(children) {
-    const fragment = document.createDocumentFragment(); // Сомнительно, но ОК...
+    const fragment = document.createDocumentFragment();
     children.forEach((child) => {
       fragment.appendChild(child.element);
       this.#children.push(child);
@@ -199,6 +199,26 @@ export default class BaseComponent {
 
     this.#parent = null;
     this.#element = null;
+  }
+
+  // === VISIBILITY ===
+
+  show() {
+    this.removeClasses('hidden');
+    this.setClasses('visible');
+  }
+
+  hide() {
+    this.removeClasses('visible');
+    this.setClasses('hidden');
+  }
+
+  toggle() {
+    if (this.element.classList.contains('hidden')) {
+      this.show();
+    } else {
+      this.hide();
+    }
   }
 
   // === UTILS ===

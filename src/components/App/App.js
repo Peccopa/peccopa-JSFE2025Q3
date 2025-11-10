@@ -1,40 +1,42 @@
+import appStore from '@/core/appStore';
+import { dispatch } from '@/core/dispatcher';
 import BaseComponent from '@/core/BaseComponent';
 import StartScreen from '@/components/StartScreen/StartScreen';
-import GameScreen from '@/components/GameScreen/GameScreen';
 import { app } from './App.module';
-import '@/styles/states.scss';
+import '@/styles/global';
 
 export default class App extends BaseComponent {
-  constructor() {
-    super({ element: 'div' });
-    this.setId('app');
-    this.setClasses([app, 'hidden']);
+  constructor(props) {
+    super({
+      element: 'div',
+      classes: [app, 'hidden'],
+      id: 'app',
+      ...props,
+    });
 
     this.startScreen = new StartScreen({ parent: this });
-    this.gameScreen = new GameScreen({ parent: this });
+    this.setChildren([this.startScreen]);
 
-    this.setChildren([this.startScreen, this.gameScreen]);
-
-    this.setListeners({
-      click: (e) => this.handleKeydown(e),
-    });
+    this.unsubscribe = appStore.subscribe(this.handleVisibilityChange);
   }
 
-  show() {
-    this.removeClasses('hidden');
-    this.setClasses('visible');
+  showApp() {
+    dispatch({ type: 'visible_true' });
   }
 
-  onMount() {
-    console.log('App mounted');
+  hideApp() {
+    dispatch({ type: 'visible_false' });
   }
+
+  handleVisibilityChange = (state) => {
+    if (state.visible) {
+      this.show();
+    } else {
+      this.hide();
+    }
+  };
 
   onUnmount() {
-    console.log('App unmounted');
-    this.removeListeners();
-  }
-
-  handleKeydown(e) {
-    console.log(e);
+    this.unsubscribe?.();
   }
 }
