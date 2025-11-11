@@ -2,21 +2,19 @@ import appStore from '@/core/appStore';
 import { dispatch } from '@/core/dispatcher';
 import BaseComponent from '@/core/BaseComponent';
 import StartScreen from '@/components/StartScreen/StartScreen';
-import { app } from './App.module';
+import styles from './App.module';
 import '@/styles/global';
 
 export default class App extends BaseComponent {
   constructor(props) {
     super({
-      element: 'div',
-      classes: [app, 'hidden'],
-      id: 'app',
       ...props,
+      element: 'div',
+      classes: [styles.app, 'hidden'],
+      parent,
     });
 
-    this.startScreen = new StartScreen({ parent: this });
-    this.setChildren([this.startScreen]);
-
+    this.setChildren([new StartScreen({ parent: this })]);
     this.unsubscribe = appStore.subscribe(this.handleVisibilityChange);
   }
 

@@ -1,13 +1,13 @@
 import BaseComponent from '@/core/BaseComponent';
-import { title } from './Title.module.scss';
+import style from './Title.module';
 
 export default class Title extends BaseComponent {
-  constructor({ text = '', level = 1, classes = '', ...props } = {}) {
+  constructor(props) {
     super({
-      element: `h${level}`,
-      content: text,
-      classes: [title, classes],
       ...props,
+      classes: style[props.element],
     });
+
+    // this.setChildren([new StartScreen({ parent: this })]);
   }
 }

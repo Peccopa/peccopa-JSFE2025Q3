@@ -11,6 +11,7 @@ module.exports = function buildLoaders({ mode }) {
       {
         loader: 'css-loader',
         options: {
+          esModule: false,                // <- добавлено
           modules: {
             localIdentName: isDev ? '[path][local]' : '[hash:base64:8]',
           },
