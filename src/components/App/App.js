@@ -1,5 +1,5 @@
 import appStore from '@/core/appStore';
-// import { dispatch } from '@/core/dispatcher';
+import { dispatch } from '@/core/dispatcher';
 import BaseComponent from '@/core/BaseComponent';
 import StartScreen from '@/components/StartScreen/StartScreen';
 import GameScreen from '../GameScreen/GameScreen';
@@ -22,33 +22,28 @@ export default class App extends BaseComponent {
       this.handleShowGameScreen,
       this.handleShowSettingsScreen,
       this.handleShowResultsScreen,
-      // this.handleVisibilityChange,
-      // this.handleStartNewGame,
+      this.handleKeyPress,
     ]);
+
+    document.addEventListener('keyup', this.handleKeyPress);
   }
 
-  // showApp() {
-  //   dispatch({ type: 'visible_true' });
-  // }
-
-  // hideApp() {
-  //   dispatch({ type: 'visible_false' });
-  // }
-
-  handleVisibilityChange = (state) => {
-    if (state.visible) {
-      this.show();
-    } else {
-      this.hide();
+  handleKeyPress = (event) => {
+    if (event.key === 'Escape') {
+      const { screen } = appStore.getState();
+      if (screen !== 'START') {
+        dispatch({ type: 'screen_START' }, event);
+      }
     }
   };
 
   handleShowStartScreen = ({ screen }, event) => {
-    if (screen === 'START' && !event) {
-      const startScreen = new StartScreen({ parent: this });
-      this.children.length
-        ? this.switchScreen([startScreen])
-        : this.setChildren([startScreen]);
+    const startScreen = new StartScreen({ parent: this });
+    if (!this.children.length) {
+      this.setChildren([startScreen]);
+      startScreen.show();
+    } else if (screen === 'START' && event?.key === 'Escape') {
+      this.switchScreen(startScreen);
     }
   };
 

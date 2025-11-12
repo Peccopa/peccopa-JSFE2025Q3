@@ -10,7 +10,7 @@ export default class startScreen extends BaseComponent {
     super({
       ...props,
       element: 'div',
-      classes: [styles.screen],
+      classes: [styles.screen, 'hidden'],
     });
 
     this.unsubscribes = appStore.subscribe([this.handleChangeGameMode]);

@@ -9,8 +9,8 @@ export function appReducer(state, action) {
     //   return { ...state, visible: true }; // возвращает новый объект состояния в диспетчер
     // case 'visible_false':
     //   return { ...state, visible: false };
-    case 'screen_MENU':
-      return { ...state, screen: 'MENU' };
+    case 'screen_START':
+      return { ...state, screen: 'START' };
     case 'screen_GAME':
       return { ...state, screen: 'GAME' };
     case 'screen_SETTINGS':
