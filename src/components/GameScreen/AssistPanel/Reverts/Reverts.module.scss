@@ -1,0 +1,23 @@
+@use '@/styles/variables' as *;
+
+.reverts {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.3s ease-in-out;
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 1.5px rgb(0 0 0 / 10%);
+  }
+
+  .count {
+    background-color: $color-light;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
+    }
+  }
+}

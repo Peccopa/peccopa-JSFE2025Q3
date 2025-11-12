@@ -1,5 +1,9 @@
 import BaseComponent from '@/core/BaseComponent';
 import styles from './GameScreen.module';
+import AssistPanel from './AssistPanel/AssistPanel';
+import ControlPanel from './ControlPanel/ControlPanel';
+import InfoPanel from './InfoPanel/InfoPanel';
+import GameGrid from './GameGrid/GameGrid';
 
 export default class GameScreen extends BaseComponent {
   constructor(parent) {
@@ -9,6 +13,15 @@ export default class GameScreen extends BaseComponent {
       parent,
     });
 
-    // this.setChildren([new StartScreen({ parent: this })]);
+    this.render();
+  }
+
+  render() {
+    this.setChildren([
+      new InfoPanel({ parent: this }),
+      new ControlPanel({ parent: this }),
+      new AssistPanel({ parent: this }),
+      new GameGrid({ parent: this }),
+    ]);
   }
 }

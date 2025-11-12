@@ -38,30 +38,46 @@ export default class App extends BaseComponent {
   };
 
   handleShowStartScreen = ({ screen }, event) => {
+    if (screen !== 'START') return;
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([startScreen]);
       startScreen.show();
-    } else if (screen === 'START' && event?.key === 'Escape') {
+    } else if (event?.key === 'Escape') {
       this.switchScreen(startScreen);
     }
   };
 
   handleShowGameScreen = ({ screen }) => {
-    if (screen === 'GAME') {
-      this.switchScreen(new GameScreen({ parent: this }));
+    if (screen !== 'GAME') return;
+    const gameScreen = new GameScreen({ parent: this });
+    if (!this.children.length) {
+      this.setChildren([gameScreen]);
+      gameScreen.show();
+    } else {
+      this.switchScreen(gameScreen);
     }
   };
 
   handleShowSettingsScreen = ({ screen }) => {
-    if (screen === 'SETTINGS') {
-      this.switchScreen(new SettingsScreen({ parent: this }));
+    if (screen !== 'SETTINGS') return;
+    const settingsScreen = new SettingsScreen({ parent: this });
+    if (!this.children.length) {
+      this.setChildren([settingsScreen]);
+      settingsScreen.show();
+    } else {
+      this.switchScreen(settingsScreen);
     }
   };
 
   handleShowResultsScreen = ({ screen }) => {
-    if (screen === 'RESULTS') {
-      this.switchScreen(new ResultsScreen({ parent: this }));
+    if (screen !== 'RESULTS') return;
+    const resultsScreen = new ResultsScreen({ parent: this });
+    if (!this.children.length) {
+      this.setChildren([resultsScreen]);
+      resultsScreen.show();
+    } else {
+      this.switchScreen(resultsScreen);
     }
   };
 

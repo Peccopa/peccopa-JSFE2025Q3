@@ -1,3 +1,7 @@
-.app {
-  display: block;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 40rem;
 }

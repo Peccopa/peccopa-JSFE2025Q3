@@ -1,4 +1,6 @@
-$font-main: 'Roboto', verdana, sans-serif;
+@import 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap';
+
+$font-main: 'Cinzel', 'Roboto', verdana, sans-serif;
 $text-main: 16px;
 $color-dark: #000;
 $color-light: #fff;

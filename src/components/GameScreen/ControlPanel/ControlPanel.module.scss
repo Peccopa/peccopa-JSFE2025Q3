@@ -1,0 +1,37 @@
+@use '@/styles/variables' as *;
+
+.panel {
+  display: flex;
+  gap: 1rem;
+
+  div {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 10rem;
+    padding: 0.2rem 0.3rem;
+    border: 1px solid $color-shadow-3;
+    font-weight: bold;
+    background: $color-shadow-1;
+    transition: all 0.2s ease-in-out;
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 1.5px rgb(0 0 0 / 10%);
+    }
+
+    @media (width <= $bigmob-width) {
+      min-width: auto;
+      font-size: 1.4rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: translateY(-1px);
+        background-color: $color-shadow-2;
+        box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
+      }
+    }
+  }
+}

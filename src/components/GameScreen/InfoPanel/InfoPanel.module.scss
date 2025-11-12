@@ -1,0 +1,19 @@
+@use '@/styles/variables' as *;
+
+.panel {
+  display: flex;
+  gap: 1rem;
+
+  div {
+    transform: translateY(-1px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 10rem;
+    padding: 0.2rem 0.3rem;
+    border: 1px solid $color-shadow-3;
+    font-weight: bold;
+    background-color: $color-shadow-2;
+    box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
+  }
+}
