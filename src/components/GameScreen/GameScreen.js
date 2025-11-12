@@ -4,6 +4,7 @@ import AssistPanel from './AssistPanel/AssistPanel';
 import ControlPanel from './ControlPanel/ControlPanel';
 import InfoPanel from './InfoPanel/InfoPanel';
 import GameGrid from './GameGrid/GameGrid';
+import Back from '../Back/Back';
 
 export default class GameScreen extends BaseComponent {
   constructor(parent) {
@@ -22,6 +23,7 @@ export default class GameScreen extends BaseComponent {
       new ControlPanel({ parent: this }),
       new AssistPanel({ parent: this }),
       new GameGrid({ parent: this }),
+      new Back({ parent: this }),
     ]);
   }
 }
