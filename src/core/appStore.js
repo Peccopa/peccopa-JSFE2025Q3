@@ -1,7 +1,9 @@
 import Store from './Store';
 
 const initial = {
-  visible: false,
+  gameMode: 'CLASSIC',
+  screen: 'START',
+  hasSave: false,
 };
 
 const appStore = new Store(initial);

@@ -1,6 +1,9 @@
 import BaseComponent from '@/core/BaseComponent';
 import Title from '../Title/Title';
 import styles from './StartScreen.module';
+import appStore from '../../core/appStore';
+import { dispatch } from '../../core/dispatcher';
+import { constants } from '../../constants/gameConstants';
 
 export default class startScreen extends BaseComponent {
   constructor(props) {
@@ -10,6 +13,7 @@ export default class startScreen extends BaseComponent {
       classes: [styles.screen],
     });
 
+    this.unsubscribes = appStore.subscribe([this.handleChangeGameMode]);
     this.setChildren(this.render());
   }
 
@@ -52,37 +56,65 @@ export default class startScreen extends BaseComponent {
       element: 'h2',
       content: `NEW GAME`,
       parent: container,
-      listeners: { click: () => console.log(this) },
+      listeners: {
+        click: (event) => dispatch({ type: `screen_GAME` }, event),
+      },
     });
 
     const resume = new Title({
       element: 'h2',
       content: `CONTINUE`,
       parent: container,
-      listeners: { click: () => console.log(this) },
+      classes: appStore.getState().hasSave ? '' : styles.disabled,
+      listeners: {
+        click: (event) => dispatch({ type: `screen_GAME` }, event),
+      },
     });
 
     const settings = new Title({
       element: 'h2',
       content: `SETTINGS`,
       parent: container,
-      listeners: { click: () => console.log(this) },
+      listeners: {
+        click: (event) => dispatch({ type: `screen_SETTINGS` }, event),
+      },
     });
 
     const results = new Title({
       element: 'h2',
       content: `RESULTS`,
       parent: container,
-      listeners: { click: () => console.log(this) },
+      classes: appStore.getState().hasResults ? '' : styles.disabled,
+      listeners: {
+        click: (event) => dispatch({ type: `screen_RESULTS` }, event),
+      },
     });
 
     const mode = new Title({
       element: 'h2',
-      content: `CLASSIC`,
+      content: appStore.getState().gameMode,
       parent: container,
-      listeners: { click: () => console.log(this) },
+      listeners: {
+        click: (event) => {
+          const modes = constants.modes;
+          let currentMode = appStore.getState().gameMode;
+          const nextMode =
+            modes[(modes.indexOf(currentMode) + 1) % modes.length];
+          dispatch({ type: `gameMode_${nextMode}` }, event);
+        },
+      },
     });
 
     return container.setChildren([start, resume, mode, settings, results]);
+  }
+
+  handleChangeGameMode = ({ gameMode }, event) => {
+    if (!event) return;
+    const content = event.target.textContent;
+    if (constants.modes.includes(content)) event.target.textContent = gameMode;
+  };
+
+  onUnmount() {
+    this.unsubscribe?.forEach((u) => u());
   }
 }

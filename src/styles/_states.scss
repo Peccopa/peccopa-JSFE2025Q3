@@ -1,15 +1,16 @@
 .hidden {
+  pointer-events: none;
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity 0.6s ease-in-out,
-    visibility 0s linear 0.6s;
+    opacity 0.3s ease-in-out,
+    visibility 0s linear 0.3s;
 }
 
 .visible {
   visibility: visible;
   opacity: 1;
   transition:
-    opacity 0.6s ease-in-out,
+    opacity 0.3s ease-in-out,
     visibility 0s linear 0s;
 }

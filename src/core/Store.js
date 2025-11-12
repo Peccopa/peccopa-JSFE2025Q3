@@ -10,26 +10,27 @@ export default class Store {
     return { ...this.#state };
   }
 
-  setState(partialState) {
+  setState(partialState, event) {
     this.#state = { ...this.#state, ...partialState };
-    this.#notify(); // после изменения состояния (после setState)
+    this.#notify(event); // после изменения состояния (после setState)
   }
 
-  subscribe(listener) {
+  subscribe(listeners) {
     // а это мы добавляем колбэки
-    if (typeof listener !== 'function')
-      throw new Error('Listener must be a function');
-    this.#listeners.add(listener); // в пачки с колбэками
-    listener(this.getState()); // первый вызов после добавления с текущисм состоянием, инициализация так сказать
-    return () => this.#listeners.delete(listener); // возвращает выражение (ключ) для дальнейшей работы с "отпиской"
+    return listeners.map((listener) => {
+      this.#listeners.add(listener);
+      listener(this.getState()); // первый вызов после добавления с текущисм состоянием, инициализация так сказать
+      return () => this.#listeners.delete(listener); // возвращает выражение (ключ) для дальнейшей работы с "отпиской"
+    });
+    // в пачки с колбэками
   }
 
-  #notify() {
+  #notify(event) {
     // типа оповещение попыщикофф
     [...this.#listeners].forEach((callback) => {
       //пробрасываем изменённое состояние по всем слушателям
       try {
-        callback(this.getState()); // вызываем коллбэк с новым состоянмк
+        callback(this.getState(), event); // вызываем коллбэк с новым состоянмк
       } catch (err) {
         throw new Error(err); // бросаемся ошибками
       }

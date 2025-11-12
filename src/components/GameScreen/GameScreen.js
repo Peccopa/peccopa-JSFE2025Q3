@@ -1,11 +1,11 @@
 import BaseComponent from '@/core/BaseComponent';
-import { gameScreen } from './App.module';
+import styles from './GameScreen.module';
 
 export default class GameScreen extends BaseComponent {
   constructor(parent) {
     super({
       element: 'div',
-      classes: [gameScreen],
+      classes: [styles.screen, 'hidden'],
       parent,
     });
 
