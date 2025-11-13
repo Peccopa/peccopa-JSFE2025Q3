@@ -5,7 +5,7 @@
   cursor: pointer;
   margin-top: 4rem;
   font-weight: bold;
-  color: $color-dark;
+  color: var(--color-dark);
   transition: all 0.3s ease-in-out;
 
   @media (hover: hover) and (pointer: fine) {

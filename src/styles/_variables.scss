@@ -32,9 +32,9 @@ $mobile-width: 380px;
 
 // === Тёмная тема ===
 [data-theme='dark'] {
-  --color-dark: #fff;
-  --color-light: #000;
-  --color-shadow-1: #2a2c2f;
-  --color-shadow-2: #1f2124;
-  --color-shadow-3: #101113;
+  --color-dark: #c9d1d9; // основной текст
+  --color-light: #0d1117; // фон
+  --color-shadow-1: #161b22; // легкие тени / карты
+  --color-shadow-2: #21262d; // более тёмные панели
+  --color-shadow-3: #30363d; // акценты, границы
 }

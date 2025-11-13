@@ -19,8 +19,11 @@ body {
   overflow-x: hidden;
   font-family: $font-main;
   font-size: $text-main;
-  color: $color-dark;
-  background-color: $color-light;
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 a {

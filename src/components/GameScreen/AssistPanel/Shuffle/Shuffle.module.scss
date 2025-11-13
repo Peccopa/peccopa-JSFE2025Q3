@@ -15,7 +15,7 @@
     // transform: translateY(1rem) rotate(-6deg);
     transform: rotate(-6deg);
     width: 2.2rem;
-    background-color: $color-light;
+    background-color: var(--color-light);
   }
 
   @media (hover: hover) and (pointer: fine) {
