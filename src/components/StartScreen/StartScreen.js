@@ -4,6 +4,7 @@ import styles from './StartScreen.module';
 import appStore from '../../core/appStore';
 import { dispatch } from '../../core/dispatcher';
 import { constants } from '../../constants/gameConstants';
+// import createGrid from '../../utils/createGrid';
 
 export default class startScreen extends BaseComponent {
   constructor(props) {
@@ -60,6 +61,8 @@ export default class startScreen extends BaseComponent {
         click: (event) => {
           dispatch({ type: `timer_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `screen_GAME`, from: 'NewGameBtn', event });
+          // console.log(grid);
+          // appStore.setState({grid});
         },
       },
     });
@@ -102,6 +105,8 @@ export default class startScreen extends BaseComponent {
       parent: container,
       listeners: {
         click: (event) => {
+          console.log(appStore.getState());
+
           const modes = constants.modes;
           let currentMode = appStore.getState().gameMode;
           const nextMode =

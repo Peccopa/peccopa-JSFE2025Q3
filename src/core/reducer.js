@@ -1,5 +1,7 @@
 export function appReducer(state, signal) {
   const { type } = signal;
+
+  // Смена экрана
   if (type.startsWith('screen_')) {
     return {
       ...state,
@@ -9,12 +11,16 @@ export function appReducer(state, signal) {
   }
 
   switch (type) {
+    // Смена режима игры — теперь также обнуляем грид
     case 'gameMode_CLASSIC':
-      return { ...state, gameMode: 'CLASSIC' };
     case 'gameMode_RANDOM':
-      return { ...state, gameMode: 'RANDOM' };
     case 'gameMode_CHAOTIC':
-      return { ...state, gameMode: 'CHAOTIC' };
+      return {
+        ...state,
+        gameMode: type.split('_')[1], // 'CLASSIC', 'RANDOM', 'CHAOTIC'
+        grid: [], // сброс грида при смене режима
+      };
+
     case 'timer_TICK':
       return { ...state, time: state.time + 1 };
     case 'timer_RESET':
@@ -23,6 +29,8 @@ export function appReducer(state, signal) {
       return { ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' };
     case 'theme_TOGGLE':
       return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
+    case 'grid_UPDATE':
+      return { ...state, grid: [...signal.grid] };
     default:
       return state;
   }

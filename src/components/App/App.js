@@ -38,7 +38,7 @@ export default class App extends BaseComponent {
   };
 
   handleShowStartScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer'];
+    const blockedSenders = ['Timer', 'Grid'];
     if (screen !== 'START' || blockedSenders.includes(from)) return;
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
@@ -50,9 +50,10 @@ export default class App extends BaseComponent {
   };
 
   handleShowGameScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer'];
+    const blockedSenders = ['Timer', 'Grid'];
     if (screen !== 'GAME' || blockedSenders.includes(from)) return;
     const gameScreen = new GameScreen({ parent: this });
+
     if (!this.children.length) {
       this.setChildren([gameScreen]);
       gameScreen.show();

@@ -8,6 +8,9 @@ const initial = {
   time: 0,
   sound: 'ON',
   theme: 'LIGHT',
+
+  grid: [],
+  score: 0,
 };
 
 const appStore = new Store(initial);
