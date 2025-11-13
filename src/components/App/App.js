@@ -38,18 +38,21 @@ export default class App extends BaseComponent {
   };
 
   handleShowStartScreen = ({ screen }, event) => {
-    if (screen !== 'START') return;
+    if (screen !== 'START' || event === 'timer') return;
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([startScreen]);
       startScreen.show();
-    } else if (event?.key === 'Escape') {
+    } else if (
+      event?.key === 'Escape' ||
+      event?.target.dataset.btn === 'back-btn'
+    ) {
       this.switchScreen(startScreen);
     }
   };
 
-  handleShowGameScreen = ({ screen }) => {
-    if (screen !== 'GAME') return;
+  handleShowGameScreen = ({ screen }, event) => {
+    if (screen !== 'GAME' || event === 'timer') return;
     const gameScreen = new GameScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([gameScreen]);
@@ -59,8 +62,8 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowSettingsScreen = ({ screen }) => {
-    if (screen !== 'SETTINGS') return;
+  handleShowSettingsScreen = ({ screen }, event) => {
+    if (screen !== 'SETTINGS' || event === 'timer') return;
     const settingsScreen = new SettingsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([settingsScreen]);
@@ -70,8 +73,8 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowResultsScreen = ({ screen }) => {
-    if (screen !== 'RESULTS') return;
+  handleShowResultsScreen = ({ screen }, event) => {
+    if (screen !== 'RESULTS' || event === 'timer') return;
     const resultsScreen = new ResultsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([resultsScreen]);
@@ -103,6 +106,6 @@ export default class App extends BaseComponent {
   }
 
   onUnmount() {
-    this.unsubscribe?.forEach((u) => u());
+    this.unsubscribes?.forEach((u) => u());
   }
 }

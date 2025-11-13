@@ -1,5 +1,6 @@
 import BaseComponent from '@/core/BaseComponent';
 import styles from './SettingsScreen.module';
+import Back from '../Back/Back';
 
 export default class SettingsScreen extends BaseComponent {
   constructor(parent) {
@@ -9,6 +10,10 @@ export default class SettingsScreen extends BaseComponent {
       parent,
     });
 
-    // this.setChildren([new StartScreen({ parent: this })]);
+    this.render();
+  }
+
+  render() {
+    this.setChildren([new Back({ parent: this })]);
   }
 }

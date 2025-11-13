@@ -57,7 +57,10 @@ export default class startScreen extends BaseComponent {
       content: `NEW GAME`,
       parent: container,
       listeners: {
-        click: (event) => dispatch({ type: `screen_GAME` }, event),
+        click: (event) => {
+          dispatch({ type: `timer_RESET` }, event);
+          dispatch({ type: `screen_GAME` }, event);
+        },
       },
     });
 

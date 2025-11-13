@@ -13,7 +13,7 @@ export default class Hints extends BaseComponent {
     this.count = this.setChildren([
       new BaseComponent({
         element: 'div',
-        content: '5',
+        content: '5+',
         classes: styles.count,
         parent: this,
       }),

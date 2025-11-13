@@ -13,7 +13,7 @@ export default class Reverts extends BaseComponent {
     this.count = this.setChildren([
       new BaseComponent({
         element: 'div',
-        content: '5',
+        content: '1',
         classes: styles.count,
         parent: this,
       }),

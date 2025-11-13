@@ -1,7 +1,9 @@
 @use '@/styles/variables' as *;
 
 .back {
+  // align-self: flex-start;
   cursor: pointer;
+  margin-top: 4rem;
   font-weight: bold;
   color: $color-dark;
   transition: all 0.3s ease-in-out;

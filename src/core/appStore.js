@@ -2,9 +2,10 @@ import Store from './Store';
 
 const initial = {
   gameMode: 'CLASSIC',
-  // screen: 'START',
   screen: 'GAME',
+  prevScreen: 'START',
   hasSave: false,
+  time: 0,
 };
 
 const appStore = new Store(initial);

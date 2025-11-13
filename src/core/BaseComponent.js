@@ -182,13 +182,19 @@ export default class BaseComponent {
   onUnmount() {}
 
   remove() {
-    this.onUnmount();
+    this.onUnmount?.(); // вызов до удаления element
     this.removeListeners();
 
+    // сначала убираем подписки на Store
+    if (Array.isArray(this.unsubscribes)) {
+      this.unsubscribes.forEach((u) => typeof u === 'function' && u());
+      this.unsubscribes = null;
+    }
+
+    // теперь можно удалять DOM и детей
     if (this.#element?.parentNode) {
       this.#element.parentNode.removeChild(this.#element);
     }
-
     this.#children.forEach((child) => child.remove());
     this.#children = [];
 

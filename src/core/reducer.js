@@ -1,28 +1,24 @@
 export function appReducer(state, action) {
-  // console.log(state, action);
+  if (action.type.startsWith('screen_')) {
+    return {
+      ...state,
+      prevScreen: state.screen,
+      screen: action.type.split('_').at(-1),
+    };
+  }
 
-  // получает текущее глобальное состояние и действие из диспктчера
-  switch (
-    action.type // выбор действия из списка
-  ) {
-    // case 'visible_true':
-    //   return { ...state, visible: true }; // возвращает новый объект состояния в диспетчер
-    // case 'visible_false':
-    //   return { ...state, visible: false };
-    case 'screen_START':
-      return { ...state, screen: 'START' };
-    case 'screen_GAME':
-      return { ...state, screen: 'GAME' };
-    case 'screen_SETTINGS':
-      return { ...state, screen: 'SETTINGS' };
-    case 'screen_RESULTS':
-      return { ...state, screen: 'RESULTS' };
+  switch (action.type) {
     case 'gameMode_CLASSIC':
       return { ...state, gameMode: 'CLASSIC' };
     case 'gameMode_RANDOM':
       return { ...state, gameMode: 'RANDOM' };
     case 'gameMode_CHAOTIC':
       return { ...state, gameMode: 'CHAOTIC' };
+    case 'timer_TICK':
+      return { ...state, time: state.time + 1 };
+    case 'timer_RESET':
+      return { ...state, time: 0 };
+
     default:
       return state;
   }
