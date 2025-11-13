@@ -5,7 +5,7 @@
   flex-direction: column;
   gap: 3rem;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
 
   // width: 100%;
   min-width: 36rem;
@@ -18,5 +18,23 @@
   @media (width <= $bigmob-width) {
     gap: 1rem;
     padding: 1rem;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  h2,
+  a {
+    cursor: pointer;
+    min-width: 18.2rem;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        opacity: 0.75;
+      }
+    }
   }
 }

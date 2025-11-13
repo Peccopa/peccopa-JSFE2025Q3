@@ -10,7 +10,7 @@ export default class Store {
     return { ...this.#state };
   }
 
-  setState(partialState, signal) {
+  setState(partialState, signal = {}) {
     this.#state = { ...this.#state, ...partialState };
     this.#notify(signal); // после изменения состояния (после setState)
   }

@@ -37,22 +37,21 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowStartScreen = ({ screen }, { from, event }) => {
-    if (screen !== 'START' || from === 'Timer') return;
+  handleShowStartScreen = ({ screen }, { from } = {}) => {
+    const blockedSenders = ['Timer'];
+    if (screen !== 'START' || blockedSenders.includes(from)) return;
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([startScreen]);
       startScreen.show();
-    } else if (
-      event?.key === 'Escape' ||
-      event?.target.dataset.btn === 'back-btn'
-    ) {
+    } else if (from === 'Escape' || from === 'Back') {
       this.switchScreen(startScreen);
     }
   };
 
-  handleShowGameScreen = ({ screen }, { from }) => {
-    if (screen !== 'GAME' || from === 'Timer') return;
+  handleShowGameScreen = ({ screen }, { from } = {}) => {
+    const blockedSenders = ['Timer'];
+    if (screen !== 'GAME' || blockedSenders.includes(from)) return;
     const gameScreen = new GameScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([gameScreen]);
@@ -62,8 +61,9 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowSettingsScreen = ({ screen }, { from }) => {
-    if (screen !== 'SETTINGS' || from === 'Timer') return;
+  handleShowSettingsScreen = ({ screen }, { from } = {}) => {
+    const blockedSenders = ['Timer', 'SettingsSound', 'SettingsTheme'];
+    if (screen !== 'SETTINGS' || blockedSenders.includes(from)) return;
     const settingsScreen = new SettingsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([settingsScreen]);
@@ -73,9 +73,12 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowResultsScreen = ({ screen }, { from }) => {
-    if (screen !== 'RESULTS' || from === 'Timer') return;
+  handleShowResultsScreen = ({ screen }, { from } = {}) => {
+    const blockedSenders = ['Timer'];
+    if (screen !== 'RESULTS' || blockedSenders.includes(from)) return;
+
     const resultsScreen = new ResultsScreen({ parent: this });
+
     if (!this.children.length) {
       this.setChildren([resultsScreen]);
       resultsScreen.show();

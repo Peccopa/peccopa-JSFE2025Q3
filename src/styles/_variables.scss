@@ -1,17 +1,40 @@
 @import 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap';
 
+// === Основные переменные ===
 $font-main: 'Cinzel', 'Roboto', verdana, sans-serif;
 $text-main: 16px;
+
+// === Цвета по умолчанию (light theme) ===
 $color-dark: #000;
 $color-light: #fff;
-$color-brand-d: #002878;
-$color-brand-l: #0154b2;
 $color-shadow-1: #eff0f1;
 $color-shadow-2: #c9ced1;
 $color-shadow-3: #52545c;
+
+// === Точки брейкпоинтов ===
 $dsktop-width: 1280px;
 $bigtab-width: 960px;
 $tablet-width: 768px;
 $bigmob-width: 640px;
 $midmob-width: 480px;
 $mobile-width: 380px;
+
+// === CSS-переменные для темы ===
+:root {
+  --font-main: #{$font-main};
+  --text-main: #{$text-main}px;
+  --color-dark: #{$color-dark};
+  --color-light: #{$color-light};
+  --color-shadow-1: #{$color-shadow-1};
+  --color-shadow-2: #{$color-shadow-2};
+  --color-shadow-3: #{$color-shadow-3};
+}
+
+// === Тёмная тема ===
+[data-theme='dark'] {
+  --color-dark: #fff;
+  --color-light: #000;
+  --color-shadow-1: #2a2c2f;
+  --color-shadow-2: #1f2124;
+  --color-shadow-3: #101113;
+}

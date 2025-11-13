@@ -6,6 +6,8 @@ const initial = {
   prevScreen: 'START',
   hasSave: false,
   time: 0,
+  sound: 'ON',
+  theme: 'LIGHT',
 };
 
 const appStore = new Store(initial);

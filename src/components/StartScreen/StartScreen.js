@@ -125,6 +125,6 @@ export default class startScreen extends BaseComponent {
   };
 
   onUnmount() {
-    this.unsubscribe?.forEach((u) => u());
+    this.unsubscribes?.forEach((u) => u());
   }
 }

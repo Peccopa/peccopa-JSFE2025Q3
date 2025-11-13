@@ -19,7 +19,10 @@ export function appReducer(state, signal) {
       return { ...state, time: state.time + 1 };
     case 'timer_RESET':
       return { ...state, time: 0 };
-
+    case 'sound_TOGGLE':
+      return { ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' };
+    case 'theme_TOGGLE':
+      return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
     default:
       return state;
   }
