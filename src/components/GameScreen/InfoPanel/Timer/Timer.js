@@ -15,7 +15,6 @@ export default class Timer extends BaseComponent {
     this.unsubscribes = appStore.subscribe([this.handleStoreUpdate]);
 
     const { time = 0, screen } = appStore.getState();
-    console.log('--------------------------------------');
     this.updateDisplay(time);
     if (screen === 'GAME') this.startTimer();
   }
@@ -39,8 +38,8 @@ export default class Timer extends BaseComponent {
 
   startTimer() {
     this.stopTimer();
-    this.timer = setInterval(() => {
-      dispatch({ type: 'timer_TICK' }, 'timer');
+    this.timer = setInterval((event) => {
+      dispatch({ type: 'timer_TICK', from: 'Timer', event });
     }, 1000);
   }
 

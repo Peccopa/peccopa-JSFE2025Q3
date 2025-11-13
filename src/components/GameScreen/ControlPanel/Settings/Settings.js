@@ -10,7 +10,8 @@ export default class Settings extends BaseComponent {
       content: 'Settings',
       attributes: { 'data-btn': 'back-btn' },
       listeners: {
-        click: (event) => dispatch({ type: `screen_SETTINGS` }, event),
+        click: (event) =>
+          dispatch({ type: `screen_SETTINGS`, from: 'IngameSettings', event }),
       },
       parent,
     });

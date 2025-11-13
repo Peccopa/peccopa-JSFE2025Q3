@@ -32,13 +32,13 @@ export default class App extends BaseComponent {
     if (event.key === 'Escape') {
       const { screen } = appStore.getState();
       if (screen !== 'START') {
-        dispatch({ type: 'screen_START' }, event);
+        dispatch({ type: 'screen_START', from: 'Escape', event });
       }
     }
   };
 
-  handleShowStartScreen = ({ screen }, event) => {
-    if (screen !== 'START' || event === 'timer') return;
+  handleShowStartScreen = ({ screen }, { from, event }) => {
+    if (screen !== 'START' || from === 'Timer') return;
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([startScreen]);
@@ -51,8 +51,8 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowGameScreen = ({ screen }, event) => {
-    if (screen !== 'GAME' || event === 'timer') return;
+  handleShowGameScreen = ({ screen }, { from }) => {
+    if (screen !== 'GAME' || from === 'Timer') return;
     const gameScreen = new GameScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([gameScreen]);
@@ -62,8 +62,8 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowSettingsScreen = ({ screen }, event) => {
-    if (screen !== 'SETTINGS' || event === 'timer') return;
+  handleShowSettingsScreen = ({ screen }, { from }) => {
+    if (screen !== 'SETTINGS' || from === 'Timer') return;
     const settingsScreen = new SettingsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([settingsScreen]);
@@ -73,8 +73,8 @@ export default class App extends BaseComponent {
     }
   };
 
-  handleShowResultsScreen = ({ screen }, event) => {
-    if (screen !== 'RESULTS' || event === 'timer') return;
+  handleShowResultsScreen = ({ screen }, { from }) => {
+    if (screen !== 'RESULTS' || from === 'Timer') return;
     const resultsScreen = new ResultsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([resultsScreen]);

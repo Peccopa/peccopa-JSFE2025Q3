@@ -1,13 +1,14 @@
-export function appReducer(state, action) {
-  if (action.type.startsWith('screen_')) {
+export function appReducer(state, signal) {
+  const { type } = signal;
+  if (type.startsWith('screen_')) {
     return {
       ...state,
       prevScreen: state.screen,
-      screen: action.type.split('_').at(-1),
+      screen: type.split('_').at(-1),
     };
   }
 
-  switch (action.type) {
+  switch (type) {
     case 'gameMode_CLASSIC':
       return { ...state, gameMode: 'CLASSIC' };
     case 'gameMode_RANDOM':

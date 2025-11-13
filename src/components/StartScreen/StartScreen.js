@@ -58,8 +58,8 @@ export default class startScreen extends BaseComponent {
       parent: container,
       listeners: {
         click: (event) => {
-          dispatch({ type: `timer_RESET` }, event);
-          dispatch({ type: `screen_GAME` }, event);
+          dispatch({ type: `timer_RESET`, from: 'NewGameBtn', event });
+          dispatch({ type: `screen_GAME`, from: 'NewGameBtn', event });
         },
       },
     });
@@ -70,7 +70,8 @@ export default class startScreen extends BaseComponent {
       parent: container,
       classes: appStore.getState().hasSave ? '' : styles.disabled,
       listeners: {
-        click: (event) => dispatch({ type: `screen_GAME` }, event),
+        click: (event) =>
+          dispatch({ type: `screen_GAME`, from: 'ContinueBtn', event }),
       },
     });
 
@@ -79,7 +80,8 @@ export default class startScreen extends BaseComponent {
       content: `SETTINGS`,
       parent: container,
       listeners: {
-        click: (event) => dispatch({ type: `screen_SETTINGS` }, event),
+        click: (event) =>
+          dispatch({ type: `screen_SETTINGS`, from: 'SettingsBtn', event }),
       },
     });
 
@@ -89,7 +91,8 @@ export default class startScreen extends BaseComponent {
       parent: container,
       classes: appStore.getState().hasResults ? '' : styles.disabled,
       listeners: {
-        click: (event) => dispatch({ type: `screen_RESULTS` }, event),
+        click: (event) =>
+          dispatch({ type: `screen_RESULTS`, from: 'ResultsBtn', event }),
       },
     });
 
@@ -103,7 +106,11 @@ export default class startScreen extends BaseComponent {
           let currentMode = appStore.getState().gameMode;
           const nextMode =
             modes[(modes.indexOf(currentMode) + 1) % modes.length];
-          dispatch({ type: `gameMode_${nextMode}` }, event);
+          dispatch({
+            type: `gameMode_${nextMode}`,
+            from: 'GameModeBtn',
+            event,
+          });
         },
       },
     });
@@ -111,7 +118,7 @@ export default class startScreen extends BaseComponent {
     return container.setChildren([start, resume, mode, settings, results]);
   }
 
-  handleChangeGameMode = ({ gameMode }, event) => {
+  handleChangeGameMode = ({ gameMode }, { event }) => {
     if (!event) return;
     const content = event.target.textContent;
     if (constants.modes.includes(content)) event.target.textContent = gameMode;

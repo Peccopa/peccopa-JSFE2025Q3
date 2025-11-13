@@ -13,10 +13,11 @@ export default class Back extends BaseComponent {
       listeners: {
         click: (event) => {
           const prevScreen = appStore.getState().prevScreen;
-          dispatch(
-            { type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}` },
-            event
-          );
+          dispatch({
+            type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
+            from: 'Back',
+            event,
+          });
         },
       },
       parent,

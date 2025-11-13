@@ -11,6 +11,9 @@
   }
 
   .count {
+    transform: rotate(3deg);
+    aspect-ratio: 1 / 1;
+    width: 2.8rem;
     background-color: $color-light;
   }
 

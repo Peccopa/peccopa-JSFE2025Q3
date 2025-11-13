@@ -10,27 +10,28 @@ export default class Store {
     return { ...this.#state };
   }
 
-  setState(partialState, event) {
+  setState(partialState, signal) {
     this.#state = { ...this.#state, ...partialState };
-    this.#notify(event); // после изменения состояния (после setState)
+    this.#notify(signal); // после изменения состояния (после setState)
   }
 
   subscribe(listeners) {
     // а это мы добавляем колбэки
     return listeners.map((listener) => {
+      const signal = {};
       this.#listeners.add(listener);
-      listener(this.getState()); // первый вызов после добавления с текущисм состоянием, инициализация так сказать
+      listener(this.getState(), signal); // первый вызов после добавления с текущисм состоянием, инициализация так сказать
       return () => this.#listeners.delete(listener); // возвращает выражение (ключ) для дальнейшей работы с "отпиской"
     });
     // в пачки с колбэками
   }
 
-  #notify(event) {
+  #notify(signal) {
     // типа оповещение попыщикофф
-    [...this.#listeners].forEach((callback) => {
+    [...this.#listeners].forEach((listener) => {
       //пробрасываем изменённое состояние по всем слушателям
       try {
-        callback(this.getState(), event); // вызываем коллбэк с новым состоянмк
+        listener(this.getState(), signal); // вызываем коллбэк с новым состоянмк
       } catch (err) {
         throw new Error(err); // бросаемся ошибками
       }
