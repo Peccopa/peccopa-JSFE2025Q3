@@ -35,10 +35,12 @@ export default class GameGrid extends BaseComponent {
 
   renderGrid(grid) {
     this.setChildren(
-      grid.map(({ value, id }) => {
+      grid.map(({ value, id, selected }) => {
         const cell = new Cell({ parent: this });
+        if (selected) cell.setClasses(['selected']);
         cell.setContent(value);
         cell.setId(id);
+
         cell.element.dataset.id = id;
         return cell;
       })
@@ -53,6 +55,23 @@ export default class GameGrid extends BaseComponent {
 
   handleCellClick = (state, { from }) => {
     if (from !== 'Grid') return;
+    const { grid } = state;
+
+    this.children.forEach((cell, i) => {
+      cell.setContent(grid[i].value);
+
+      if (!grid[i].active) {
+        cell.setClasses('inactive');
+      } else {
+        cell.removeClasses('inactive');
+      }
+
+      if (grid[i].selected) {
+        cell.setClasses('selected');
+      } else {
+        cell.removeClasses('selected');
+      }
+    });
   };
 
   onUnmount() {

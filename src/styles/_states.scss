@@ -20,3 +20,8 @@
   background-color: var(--color-shadow-2);
   box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
 }
+
+.inactive {
+  pointer-events: none;
+  background-color: var(--color-shadow-2);
+}

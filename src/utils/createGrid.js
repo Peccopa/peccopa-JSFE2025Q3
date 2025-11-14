@@ -12,5 +12,5 @@ export default function createGrid() {
     CHAOTIC: Array.from({ length: 27 }, () => getRandomInt(1, 9)),
   }[gameMode];
 
-  return arr.map((value, id) => ({ id, value, selected: false }));
+  return arr.map((value, id) => ({ id, value, selected: false, active: true }));
 }

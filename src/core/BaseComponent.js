@@ -72,6 +72,13 @@ export default class BaseComponent {
     return this;
   }
 
+  toggleClasses(classes) {
+    this.#normalizeArray(classes).forEach((cls) => {
+      this.#element?.classList.toggle(cls);
+    });
+    return this;
+  }
+
   // === ATTRIBUTES ===
   setAttributes(attributes) {
     if (!attributes) return this;
@@ -198,7 +205,7 @@ export default class BaseComponent {
     this.#children.forEach((child) => child.remove());
     this.#children = [];
 
-    if (this.#parent) {
+    if (this.#parent?.children) {
       const index = this.#parent.children.indexOf(this);
       if (index !== -1) this.#parent.children.splice(index, 1);
     }
