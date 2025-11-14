@@ -53,30 +53,44 @@ export default class startScreen extends BaseComponent {
       classes: styles.container,
     });
 
-    const start = new Title({
+    this.resumeGame = new Title({
+      element: 'h2',
+      content: `RESUME`,
+      parent: container,
+      classes: appStore.getState().time ? [] : styles.disabled,
+      listeners: {
+        click: (event) => {
+          dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn', event });
+        },
+      },
+    });
+
+    const newGame = new Title({
       element: 'h2',
       content: `NEW GAME`,
       parent: container,
       listeners: {
         click: (event) => {
+          dispatch({ type: `grid_RESET`, from: 'NewGameBtnReset', event });
+          dispatch({ type: `score_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `timer_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `screen_GAME`, from: 'NewGameBtn', event });
         },
       },
     });
 
-    const resume = new Title({
+    const continueGame = new Title({
       element: 'h2',
       content: `CONTINUE`,
       parent: container,
-      classes: appStore.getState().hasSave ? '' : styles.disabled,
+      classes: appStore.getState().hasSave ? [] : styles.disabled,
       listeners: {
         click: (event) =>
           dispatch({ type: `screen_GAME`, from: 'ContinueBtn', event }),
       },
     });
 
-    const settings = new Title({
+    const gameSettings = new Title({
       element: 'h2',
       content: `SETTINGS`,
       parent: container,
@@ -86,18 +100,18 @@ export default class startScreen extends BaseComponent {
       },
     });
 
-    const results = new Title({
+    const gameResults = new Title({
       element: 'h2',
       content: `RESULTS`,
       parent: container,
-      classes: appStore.getState().hasResults ? '' : styles.disabled,
+      classes: appStore.getState().hasResults ? [] : styles.disabled,
       listeners: {
         click: (event) =>
           dispatch({ type: `screen_RESULTS`, from: 'ResultsBtn', event }),
       },
     });
 
-    const mode = new Title({
+    const gameMode = new Title({
       element: 'h2',
       content: appStore.getState().gameMode,
       parent: container,
@@ -107,6 +121,9 @@ export default class startScreen extends BaseComponent {
           let currentMode = appStore.getState().gameMode;
           const nextMode =
             modes[(modes.indexOf(currentMode) + 1) % modes.length];
+          dispatch({ type: `grid_RESET`, from: 'GameModeBtn', event });
+          dispatch({ type: `score_RESET`, from: 'GameModeBtn', event });
+          dispatch({ type: `timer_RESET`, from: 'GameModeBtn', event });
           dispatch({
             type: `gameMode_${nextMode}`,
             from: 'GameModeBtn',
@@ -116,13 +133,28 @@ export default class startScreen extends BaseComponent {
       },
     });
 
-    return container.setChildren([start, resume, mode, settings, results]);
+    return container.setChildren([
+      this.resumeGame,
+      newGame,
+      continueGame,
+      gameMode,
+      gameSettings,
+      gameResults,
+    ]);
   }
 
-  handleChangeGameMode = ({ gameMode }, { event }) => {
+  handleChangeGameMode = ({ gameMode }, { from, event }) => {
     if (!event) return;
-    const content = event.target.textContent;
-    if (constants.modes.includes(content)) event.target.textContent = gameMode;
+    if (!from === 'GameModeBtn') {
+      return;
+    } else {
+      const content = event.target.textContent;
+      if (constants.modes.includes(content))
+        event.target.textContent = gameMode;
+      this.resumeGame.setClasses(
+        appStore.getState().time ? [] : styles.disabled
+      );
+    }
   };
 
   onUnmount() {

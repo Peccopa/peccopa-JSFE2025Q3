@@ -2,7 +2,7 @@ import Store from './Store';
 
 const initial = {
   gameMode: 'CLASSIC',
-  screen: 'GAME',
+  screen: 'START',
   prevScreen: 'START',
   hasSave: false,
   time: 0,
