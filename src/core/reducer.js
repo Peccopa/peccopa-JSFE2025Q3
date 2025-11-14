@@ -31,6 +31,8 @@ export function appReducer(state, signal) {
       return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
     case 'grid_UPDATE':
       return { ...state, grid: [...signal.grid] };
+    case 'update_GAMESTATE':
+      return structuredClone(signal.newState);
     default:
       return state;
   }

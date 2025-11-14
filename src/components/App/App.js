@@ -38,8 +38,9 @@ export default class App extends BaseComponent {
   };
 
   handleShowStartScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer', 'Grid'];
+    const blockedSenders = ['Timer', 'Grid', 'GameModeBtn'];
     if (screen !== 'START' || blockedSenders.includes(from)) return;
+    console.log('ShowStartScreen');
     const startScreen = new StartScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([startScreen]);
@@ -52,8 +53,8 @@ export default class App extends BaseComponent {
   handleShowGameScreen = ({ screen }, { from } = {}) => {
     const blockedSenders = ['Timer', 'Grid'];
     if (screen !== 'GAME' || blockedSenders.includes(from)) return;
+    console.log('ShowGameScreen');
     const gameScreen = new GameScreen({ parent: this });
-
     if (!this.children.length) {
       this.setChildren([gameScreen]);
       gameScreen.show();
@@ -65,6 +66,7 @@ export default class App extends BaseComponent {
   handleShowSettingsScreen = ({ screen }, { from } = {}) => {
     const blockedSenders = ['Timer', 'SettingsSound', 'SettingsTheme'];
     if (screen !== 'SETTINGS' || blockedSenders.includes(from)) return;
+    console.log('ShowSettingsScreen');
     const settingsScreen = new SettingsScreen({ parent: this });
     if (!this.children.length) {
       this.setChildren([settingsScreen]);
@@ -77,9 +79,8 @@ export default class App extends BaseComponent {
   handleShowResultsScreen = ({ screen }, { from } = {}) => {
     const blockedSenders = ['Timer'];
     if (screen !== 'RESULTS' || blockedSenders.includes(from)) return;
-
+    console.log('ShowResultsScreen');
     const resultsScreen = new ResultsScreen({ parent: this });
-
     if (!this.children.length) {
       this.setChildren([resultsScreen]);
       resultsScreen.show();

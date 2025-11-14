@@ -1,40 +1,36 @@
 export default class Store {
-  #state; // это будет наше глобальное хранилище
-  #listeners = new Set(); // уникальные функции, которые уведомляются об изменении state
+  #state;
+  #listeners = new Set();
 
   constructor(initialState = {}) {
-    this.#state = { ...initialState };
+    this.#state = structuredClone(initialState);
   }
 
   getState() {
-    return { ...this.#state };
+    return structuredClone(this.#state);
   }
 
   setState(partialState, signal = {}) {
-    this.#state = { ...this.#state, ...partialState };
-    this.#notify(signal); // после изменения состояния (после setState)
+    this.#state = { ...this.#state, ...structuredClone(partialState) };
+    this.#notify(signal);
   }
 
   subscribe(listeners) {
-    // а это мы добавляем колбэки
     return listeners.map((listener) => {
       const signal = {};
       this.#listeners.add(listener);
-      listener(this.getState(), signal); // первый вызов после добавления с текущисм состоянием, инициализация так сказать
-      return () => this.#listeners.delete(listener); // возвращает выражение (ключ) для дальнейшей работы с "отпиской"
+      listener(this.getState(), signal);
+      return () => this.#listeners.delete(listener);
     });
-    // в пачки с колбэками
   }
 
   #notify(signal) {
-    // типа оповещение попыщикофф
-    [...this.#listeners].forEach((listener) => {
-      //пробрасываем изменённое состояние по всем слушателям
+    for (const listener of this.#listeners) {
       try {
-        listener(this.getState(), signal); // вызываем коллбэк с новым состоянмк
+        listener(this.getState(), signal);
       } catch (err) {
-        throw new Error(err); // бросаемся ошибками
+        throw new Error(err);
       }
-    });
+    }
   }
 }
