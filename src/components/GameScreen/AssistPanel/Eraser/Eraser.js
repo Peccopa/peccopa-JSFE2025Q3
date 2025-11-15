@@ -25,6 +25,10 @@ export default class Eraser extends BaseComponent {
       })),
     ]);
 
+    const count =
+      appStore.getState().eraserLimit - appStore.getState().eraserUsed;
+    if (count == 0) this.setClasses('inactive-dark');
+
     this.unsubscribes = appStore.subscribe([this.handleUpdateEraseCount]);
   }
 
@@ -39,10 +43,10 @@ export default class Eraser extends BaseComponent {
 
     // включаем визуально
     this.activateEraser();
-    dispatch({
-      type: 'ERASER_USE',
-      from: 'Eraser',
-    });
+    // dispatch({
+    //   type: 'ERASER_USE',
+    //   from: 'Eraser',
+    // });
   }
 
   activateEraser() {
@@ -87,9 +91,11 @@ export default class Eraser extends BaseComponent {
     // счётчик берём из store
     const countComponent = this.count;
     if (countComponent) {
-      countComponent.setContent(
-        appStore.getState().eraserLimit - appStore.getState().eraserUsed
-      );
+      const count =
+        appStore.getState().eraserLimit - appStore.getState().eraserUsed;
+      if (count == 0) this.setClasses('inactive-dark');
+
+      countComponent.setContent(count);
     }
   };
 

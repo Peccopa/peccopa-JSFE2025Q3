@@ -149,6 +149,11 @@ export default class GameGrid extends BaseComponent {
     cellInGrid.active = false;
 
     dispatch({
+      type: 'ERASER_USE',
+      from: 'Eraser',
+    });
+
+    dispatch({
       type: 'grid_UPDATE',
       from: 'Grid',
       action: 'UpdateEraseCount',

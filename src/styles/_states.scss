@@ -58,3 +58,8 @@
   pointer-events: none;
   background-color: var(--color-shadow-2);
 }
+
+.inactive-dark {
+  pointer-events: none;
+  background-color: var(--color-shadow-3) !important;
+}

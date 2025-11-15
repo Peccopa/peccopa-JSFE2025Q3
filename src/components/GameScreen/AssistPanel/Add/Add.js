@@ -26,6 +26,10 @@ export default class Add extends BaseComponent {
       }),
     ]);
 
+    const count =
+      appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
+    if (count == 0) this.setClasses('inactive-dark');
+
     this.unsubscribes = appStore.subscribe([this.handleUpdateAddNumsLimit]);
   }
 
@@ -36,6 +40,9 @@ export default class Add extends BaseComponent {
         ? appStore.getState().addNumsUsed + 1
         : appStore.getState().addNumsUsed + 0;
     dispatch({ type: 'grid_UPDATE', from: 'Add', grid, addNumsUsed });
+    const count =
+      appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
+    if (count == 0) this.setClasses('inactive-dark');
   }
 
   addNumbers() {
