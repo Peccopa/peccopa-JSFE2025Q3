@@ -31,6 +31,8 @@ export function appReducer(state, signal) {
       return { ...state, score: 0 };
     case 'addNums_RESET':
       return { ...state, addNumsUsed: 0 };
+    case 'eraser_RESET':
+      return { ...state, eraserUsed: 0 };
     case 'grid_RESET':
       return { ...state, grid: [] };
     case 'sound_TOGGLE':

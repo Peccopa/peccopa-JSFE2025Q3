@@ -39,6 +39,10 @@ export default class Eraser extends BaseComponent {
 
     // включаем визуально
     this.activateEraser();
+    dispatch({
+      type: 'ERASER_USE',
+      from: 'Eraser',
+    });
   }
 
   activateEraser() {
@@ -54,29 +58,31 @@ export default class Eraser extends BaseComponent {
     dispatch({ type: 'eraser_TOGGLE', from: 'Eraser' });
   }
 
-  deactivateEraser() {
-    if (!this.root) return;
-    const grid = this.root.findChild('GameGrid');
-    if (!grid) return;
-    grid.children.forEach((e) => e.removeClasses('eraser-mode-all'));
+  // deactivateEraser() {
+  //   if (!this.root) return;
+  //   const grid = this.root.findChild('GameGrid');
+  //   if (!grid) return;
+  //   grid.children.forEach((e) => e.removeClasses('eraser-mode-all'));
 
-    this.root.removeClasses('eraser-mode-none');
-    this.removeClasses('selected-hint');
-    this.removeClasses('eraser-mode-all');
-  }
+  //   this.root.removeClasses('eraser-mode-none');
+  //   this.removeClasses('selected-hint');
+  //   this.removeClasses('eraser-mode-all');
+  // }
 
-  handleUpdateEraseCount = (state, { action }) => {
+  handleUpdateEraseCount = (state, { from, action }) => {
     if (action !== 'UpdateEraseCount') return;
+    console.log(from);
+
     if (!this.root) return;
 
     if (state.eraser === 'ON') this.activateEraser();
     else this.deactivateEraser();
 
     // уведомляем редюсер, что использовали ластик
-    dispatch({
-      type: 'ERASER_USE',
-      from: 'Eraser',
-    });
+    // dispatch({
+    //   type: 'ERASER_USE',
+    //   from: 'Eraser',
+    // });
 
     // счётчик берём из store
     const countComponent = this.count;

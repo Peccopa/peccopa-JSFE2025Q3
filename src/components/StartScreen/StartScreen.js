@@ -75,6 +75,7 @@ export default class startScreen extends BaseComponent {
           dispatch({ type: `grid_RESET`, from: 'NewGameBtnReset', event });
           dispatch({ type: `score_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `timer_RESET`, from: 'NewGameBtn', event });
+          dispatch({ type: `eraser_RESET`, from: 'NewGameBtn' });
           dispatch({ type: `addNums_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `screen_GAME`, from: 'NewGameBtn', event });
         },
@@ -147,7 +148,8 @@ export default class startScreen extends BaseComponent {
 
   handleChangeGameMode = ({ gameMode }, { from, event }) => {
     if (!event) return;
-    if (!from === 'GameModeBtn') {
+    if (from !== 'GameModeBtn') {
+      // if (!from === 'GameModeBtn') {
       return;
     } else {
       const content = event.target.textContent;
