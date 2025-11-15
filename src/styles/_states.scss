@@ -21,6 +21,10 @@
   box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
 }
 
+.blocked {
+  pointer-events: none;
+}
+
 .inactive {
   pointer-events: none;
   background-color: var(--color-shadow-2);

@@ -21,7 +21,11 @@ export default class GameGrid extends BaseComponent {
       },
     });
 
-    this.unsubscribes = appStore.subscribe([this.handleCellClick]);
+    this.unsubscribes = appStore.subscribe([
+      this.handleCellClick,
+      this.handleAddCellsInGrid,
+    ]);
+
     this.getGrid();
   }
 
@@ -40,11 +44,11 @@ export default class GameGrid extends BaseComponent {
         if (selected) cell.setClasses(['selected']);
         cell.setContent(value);
         cell.setId(id);
-
         cell.element.dataset.id = id;
         return cell;
       })
     );
+    // dispatch({ type: 'grid_UPDATE', from: 'Grid', grid });
   }
 
   checkUserClick(event) {
@@ -54,10 +58,20 @@ export default class GameGrid extends BaseComponent {
   }
 
   handleCellClick = (state, { from }) => {
+    // const test = {...structuredClone(state)}
+    // console.log(test);
+
     if (from !== 'Grid') return;
+    console.log(from);
+
     const { grid } = state;
+    if (!grid || grid.length === 0) return; // <--- защита от пустого грида
+    // this.remove();
+    // this.renderGrid(grid);
 
     this.children.forEach((cell, i) => {
+      const data = grid[i];
+      if (!data) return; // <--- защита
       cell.setContent(grid[i].value);
 
       if (!grid[i].active) {
@@ -72,6 +86,44 @@ export default class GameGrid extends BaseComponent {
         cell.removeClasses('selected');
       }
     });
+  };
+
+  handleAddCellsInGrid = (_, { from, grid }) => {
+    if (from !== 'Add') return;
+
+    this.root.setClasses('blocked');
+    const newIndexes = grid
+      .map((e, i) => (!this.children[i] ? i : null))
+      .filter((i) => i !== null);
+
+    if (newIndexes.length === 0) {
+      this.root.removeClasses('blocked');
+      return;
+    }
+
+    const addNext = () => {
+      const i = newIndexes.shift();
+      if (i === undefined) {
+        this.root.removeClasses('blocked');
+        return;
+      }
+
+      const data = grid[i];
+      if (!data) {
+        this.root.removeClasses('blocked');
+        return;
+      }
+      const cell = new Cell({ parent: this });
+      cell.setContent(data.value);
+      cell.setId(data.id);
+      cell.element.dataset.id = data.id;
+
+      this.setChildren([cell]);
+
+      setTimeout(addNext, 10);
+    };
+
+    addNext();
   };
 
   onUnmount() {

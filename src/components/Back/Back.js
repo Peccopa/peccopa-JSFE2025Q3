@@ -22,6 +22,5 @@ export default class Back extends BaseComponent {
       },
       parent,
     });
-    // console.log(appStore.getState());
   }
 }

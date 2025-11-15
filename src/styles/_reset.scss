@@ -13,9 +13,12 @@
 html {
   scroll-behavior: smooth;
   font-size: 10px;
+
+  // height: 100%;
 }
 
 body {
+  // height: 100%;
   overflow-x: hidden;
   font-family: $font-main;
   font-size: $text-main;

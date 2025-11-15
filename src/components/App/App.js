@@ -14,7 +14,7 @@ export default class App extends BaseComponent {
       ...props,
       element: 'div',
       classes: [styles.app, 'hidden'],
-      parent,
+      // parent,
     });
 
     this.unsubscribes = appStore.subscribe([
@@ -49,7 +49,6 @@ export default class App extends BaseComponent {
 
     console.log('ShowStartScreen');
     const startScreen = new StartScreen({ parent: this });
-    console.log(from);
     if (!this.children.length) {
       this.setChildren([startScreen]);
       startScreen.show();
@@ -59,7 +58,7 @@ export default class App extends BaseComponent {
   };
 
   handleShowGameScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer', 'Grid', 'NewGameBtnReset'];
+    const blockedSenders = ['Timer', 'Grid', 'NewGameBtnReset', 'Add'];
     if (screen !== 'GAME' || blockedSenders.includes(from)) return;
     console.log('ShowGameScreen');
 

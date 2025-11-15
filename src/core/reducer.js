@@ -3,11 +3,14 @@ export function appReducer(state, signal) {
 
   // Смена экрана
   if (type.startsWith('screen_')) {
-    return {
+    const newState = {
       ...state,
       prevScreen: state.screen,
       screen: type.split('_').at(-1),
     };
+    console.log(newState);
+
+    return newState;
   }
 
   switch (type) {
@@ -27,14 +30,22 @@ export function appReducer(state, signal) {
       return { ...state, time: 0 };
     case 'score_RESET':
       return { ...state, score: 0 };
+    case 'addNums_RESET':
+      return { ...state, addNumsUsed: 0 };
     case 'grid_RESET':
       return { ...state, grid: [] };
     case 'sound_TOGGLE':
       return { ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' };
     case 'theme_TOGGLE':
       return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
+    // case 'grid_UPDATE':
+    //   return { ...state, grid: [...signal.grid] };
     case 'grid_UPDATE':
-      return { ...state, grid: [...signal.grid] };
+      return {
+        ...state,
+        grid: [...signal.grid],
+        addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
+      };
     case 'update_GAMESTATE':
       return structuredClone(signal.newState);
     default:

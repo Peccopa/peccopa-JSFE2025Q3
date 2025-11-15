@@ -11,6 +11,9 @@ const initial = {
 
   grid: [],
   score: 0,
+
+  addNumsLimit: 10,
+  addNumsUsed: 0,
 };
 
 const appStore = new Store(initial);
