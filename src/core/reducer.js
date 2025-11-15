@@ -8,7 +8,6 @@ export function appReducer(state, signal) {
       prevScreen: state.screen,
       screen: type.split('_').at(-1),
     };
-    console.log(newState);
 
     return newState;
   }
@@ -36,10 +35,10 @@ export function appReducer(state, signal) {
       return { ...state, grid: [] };
     case 'sound_TOGGLE':
       return { ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' };
+    case 'eraser_TOGGLE':
+      return { ...state, eraser: state.eraser === 'ON' ? 'OFF' : 'ON' };
     case 'theme_TOGGLE':
       return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
-    // case 'grid_UPDATE':
-    //   return { ...state, grid: [...signal.grid] };
     case 'grid_UPDATE':
       return {
         ...state,
@@ -48,6 +47,13 @@ export function appReducer(state, signal) {
       };
     case 'update_GAMESTATE':
       return structuredClone(signal.newState);
+    case 'ERASER_USE':
+      if (state.eraserUsed >= state.eraserLimit) return state; // лимит достигнут
+      return {
+        ...state,
+        eraserUsed: state.eraserUsed + 1,
+      };
+
     default:
       return state;
   }

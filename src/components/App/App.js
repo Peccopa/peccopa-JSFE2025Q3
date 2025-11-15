@@ -58,7 +58,13 @@ export default class App extends BaseComponent {
   };
 
   handleShowGameScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer', 'Grid', 'NewGameBtnReset', 'Add'];
+    const blockedSenders = [
+      'Timer',
+      'Grid',
+      'NewGameBtnReset',
+      'Add',
+      'Eraser',
+    ];
     if (screen !== 'GAME' || blockedSenders.includes(from)) return;
     console.log('ShowGameScreen');
 

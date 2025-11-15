@@ -21,6 +21,35 @@
   box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
 }
 
+.selected-hint {
+  transform: translateY(-1px);
+  background-color: var(--color-light) !important;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 75%);
+}
+
+.eraser-mode {
+  cursor: crosshair;
+}
+
+.eraser-mode-none {
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+
+  // color: var(--color-shadow-3) !important;
+  // color: rgb(from var(--color-dark) r g b / 0.3) !important;
+  // cursor: crosshair !important;
+}
+
+.eraser-mode-all {
+  pointer-events: all;
+
+  // cursor: url('http://www.rw-designer.com/cursor-extern.php?id=72976'), auto;
+  cursor: cell;
+  transition: all 0.3s ease-in-out;
+
+  // color: var(--color-dark) !important;
+}
+
 .blocked {
   pointer-events: none;
 }

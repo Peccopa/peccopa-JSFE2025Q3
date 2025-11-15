@@ -7,8 +7,11 @@ import successSound from '../assets/sounds/success.mp3';
 export default function gameLogic(event, appStoreCopy) {
   const state = appStoreCopy;
   const cell = event.target;
-  const cellId = cell.dataset.id;
-  const cellState = state.grid.find((e) => cellId == e.id);
+  const cellId = cell?.dataset?.id;
+  if (cellId == null) return state;
+
+  const cellState = state.grid.find((e) => String(cellId) === String(e.id));
+  if (!cellState) return state;
 
   checkSelection(state, cell, cellState);
 
@@ -54,69 +57,33 @@ function checkMatches(state, cell, cellState) {
 
   const firstIndex = state.grid.indexOf(firstCellState);
   const secondIndex = state.grid.indexOf(secondCellState);
+
+  // Защита: если кто-то кликает по пустой клетке — отменяем
+  if (firstCellState.value === '' || secondCellState.value === '') {
+    firstCellState.selected = false;
+    secondCellState.selected = false;
+    return;
+  }
+
   const firstValue = firstCellState.value;
   const secondValue = secondCellState.value;
 
   const cols = 9; // ширина грида
-  // const rows = Math.ceil(state.grid.length / cols);
 
-  // Проверка валидности соединения
+  // Быстрая проверка соседства (горизонталь/вертикаль/граница строк)
   const isAdjacent =
-    Math.abs(firstIndex - secondIndex) === 1 || // горизонталь
+    Math.abs(firstIndex - secondIndex) === 1 || // горизонталь (включая last->first next row, потому что diff=1 покрывает это)
     Math.abs(firstIndex - secondIndex) === cols; // вертикаль
 
-  // Проверка пустых клеток между
-  const isSameRow =
-    Math.floor(firstIndex / cols) === Math.floor(secondIndex / cols);
-  const isSameCol = firstIndex % cols === secondIndex % cols;
+  // Проверяем наличие пути через пустые клетки (включая переходы через границу строк)
+  const pathClear =
+    isAdjacent || isPathClear(state.grid, firstIndex, secondIndex, cols);
 
-  let pathClear = false;
-
-  if (isAdjacent) {
-    pathClear = true;
-  } else if (isSameRow) {
-    // горизонтальная проверка пустых клеток между
-    const start = Math.min(firstIndex, secondIndex) + 1;
-    const end = Math.max(firstIndex, secondIndex);
-    pathClear = state.grid.slice(start, end).every((c) => c.value === null);
-  } else if (isSameCol) {
-    // вертикальная проверка пустых клеток между
-    const startRow =
-      Math.min(Math.floor(firstIndex / cols), Math.floor(secondIndex / cols)) +
-      1;
-    const endRow = Math.max(
-      Math.floor(firstIndex / cols),
-      Math.floor(secondIndex / cols)
-    );
-    const col = firstIndex % cols;
-    pathClear = true;
-    for (let r = startRow; r < endRow; r++) {
-      const idx = r * cols + col;
-      if (state.grid[idx]?.value !== null) {
-        pathClear = false;
-        break;
-      }
-    }
-  } else {
-    // проверка перехода через границу строк
-    const firstRow = Math.floor(firstIndex / cols);
-    const secondRow = Math.floor(secondIndex / cols);
-    if (
-      secondRow - firstRow === 1 &&
-      firstIndex % cols === cols - 1 &&
-      secondIndex % cols === 0
-    ) {
-      pathClear = true;
-    }
-  }
-
-  // Проверка соответствия значений
+  // Проверка соответствия значений...
   const isValidPair =
-    firstValue === secondValue || // одинаковые
+    firstValue === secondValue || // одинаковые ===
     firstValue + secondValue === 10 || // сумма 10
     (firstValue === 5 && secondValue === 5); // двойная пятёрка бонус
-
-  // ===================================================================
 
   if (pathClear && isValidPair) {
     // Убираем числа из грида
@@ -137,16 +104,82 @@ function checkMatches(state, cell, cellState) {
     }
 
     if (state.sound === 'ON') {
-      const audio = new Audio(successSound); // импорт successSound
+      const audio = new Audio(successSound);
       audio.play().catch(() => {});
     }
   } else {
-    // Невалидная пара — снимаем выделение через небольшой timeout
+    // Невалидная пара — снимаем выделение
     firstCellState.selected = false;
     secondCellState.selected = false;
     if (state.sound === 'ON') {
-      const audio = new Audio(deselectSound); // импорт errorSound
+      const audio = new Audio(deselectSound);
       audio.play().catch(() => {});
     }
   }
+}
+
+/**
+ * Проверяет, существует ли путь по 4-направлениям между startIdx и endIdx,
+ * проходящий только через пустые клетки (value === '').
+ * Разрешает переход через границу строк: последний столбец -> первый следующей строки.
+ *
+ * @param {Array} grid - массив клеток { id, value, ... }
+ * @param {number} startIdx
+ * @param {number} endIdx
+ * @param {number} cols - ширина грида (кол-во колонок)
+ * @returns {boolean}
+ */
+function isPathClear(grid, startIdx, endIdx, cols) {
+  if (startIdx === endIdx) return true;
+
+  const n = grid.length;
+  const visited = new Array(n).fill(false);
+  const queue = [startIdx];
+  visited[startIdx] = true;
+
+  while (queue.length) {
+    const idx = queue.shift();
+
+    // собрать соседей (4 направления)
+    const neighbors = [];
+
+    // left
+    if (idx % cols !== 0) neighbors.push(idx - 1);
+    // right
+    if (idx % cols !== cols - 1) neighbors.push(idx + 1);
+    // up
+    if (idx - cols >= 0) neighbors.push(idx - cols);
+    // down
+    if (idx + cols < n) neighbors.push(idx + cols);
+
+    // переход через границу строк (last -> first next row) и обратно (first -> last prev row)
+    // правило: разрешено соединение последней ячейки строки с первой в следующей строке
+    if (idx % cols === cols - 1 && idx + 1 < n) {
+      neighbors.push(idx + 1);
+    }
+    if (idx % cols === 0 && idx - 1 >= 0) {
+      neighbors.push(idx - 1);
+    }
+
+    for (const nb of neighbors) {
+      if (nb < 0 || nb >= n) continue;
+      if (visited[nb]) continue;
+
+      // нам разрешено пройти через пустую клетку (value === '').
+      // Но нужно позволить добраться и до конечной непустой клетки (endIdx).
+      const isEmpty =
+        grid[nb]?.value === '' ||
+        grid[nb]?.value === null ||
+        grid[nb] === undefined;
+      const isEnd = nb === endIdx;
+
+      if (isEnd || isEmpty) {
+        if (nb === endIdx) return true; // нашли путь до цели
+        visited[nb] = true;
+        queue.push(nb);
+      }
+    }
+  }
+
+  return false;
 }

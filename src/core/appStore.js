@@ -14,6 +14,10 @@ const initial = {
 
   addNumsLimit: 10,
   addNumsUsed: 0,
+
+  eraser: 'OFF',
+  eraserLimit: 5,
+  eraserUsed: 0,
 };
 
 const appStore = new Store(initial);

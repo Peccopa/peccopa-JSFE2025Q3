@@ -5,18 +5,23 @@ import Cell from './Cell/Cell';
 import createGrid from '../../../utils/createGrid';
 import appStore from '../../../core/appStore';
 import gameLogic from '../../../utils/gameLogic';
+import eraseSound from '@/assets/sounds/deselect.mp3';
 
 export default class GameGrid extends BaseComponent {
   constructor(parent) {
     super({
       element: 'div',
+      // classes: ['grid'],
       classes: [styles.grid],
       parent,
       listeners: {
         click: (event) => {
-          const newState = this.checkUserClick(event);
-          dispatch({ type: 'update_GAMESTATE', from: 'Grid', newState });
-          // console.log(appStore.getState());
+          if (appStore.getState().eraser === 'OFF') {
+            const newState = this.checkUserClick(event);
+            dispatch({ type: 'update_GAMESTATE', from: 'Grid', newState });
+          } else {
+            this.handleEraserClick(event);
+          }
         },
       },
     });
@@ -62,7 +67,6 @@ export default class GameGrid extends BaseComponent {
     // console.log(test);
 
     if (from !== 'Grid') return;
-    console.log(from);
 
     const { grid } = state;
     if (!grid || grid.length === 0) return; // <--- защита от пустого грида
@@ -124,6 +128,32 @@ export default class GameGrid extends BaseComponent {
     };
 
     addNext();
+  };
+
+  handleEraserClick = (event) => {
+    const cellElement = event.target.closest('[data-id]');
+    if (!cellElement) return; // защита
+
+    const cellId = cellElement.dataset.id;
+    const grid = appStore.getState().grid;
+    const cellInGrid = grid.find((c) => String(c.id) === String(cellId));
+    if (!cellInGrid) return; // защита от null
+
+    if (appStore.getState().sound === 'ON') {
+      const audio = new Audio(eraseSound);
+      audio.play().catch(() => {});
+    }
+
+    cellInGrid.value = '';
+    cellInGrid.selected = false;
+    cellInGrid.active = false;
+
+    dispatch({
+      type: 'grid_UPDATE',
+      from: 'Grid',
+      action: 'UpdateEraseCount',
+      grid,
+    });
   };
 
   onUnmount() {
