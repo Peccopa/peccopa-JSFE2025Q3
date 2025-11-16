@@ -6,17 +6,30 @@ export default class Shuffle extends BaseComponent {
     super({
       element: 'div',
       classes: [styles.shuffle],
-      content: 'Suffle',
+      content: 'Shuffle',
       parent,
     });
 
-    this.count = this.setChildren([
-      new BaseComponent({
-        element: 'div',
-        content: '5',
-        classes: styles.count,
-        parent: this,
-      }),
-    ]);
+    this.childrenComponents = [];
+
+    // Компонент счётчика
+    const countComponent = new BaseComponent({
+      element: 'div',
+      content: '5', // если позже будет состояние — легко подключим
+      classes: styles.count,
+      parent: this,
+    });
+
+    this.childrenComponents.push(countComponent);
+    this.setChildren(this.childrenComponents);
+  }
+
+  onUnmount() {
+    // Удаляем дочерние компоненты
+    this.childrenComponents.forEach((child) => child.remove());
+    this.childrenComponents = [];
+
+    // Удаляем слушатели, если появятся
+    this.removeListeners();
   }
 }
