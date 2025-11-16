@@ -189,27 +189,37 @@ export default class BaseComponent {
   onUnmount() {}
 
   remove() {
-    this.onUnmount?.(); // вызов до удаления element
+    // 1. Удаляем слушатели
     this.removeListeners();
 
-    // сначала убираем подписки на Store
+    // 2. Снимаем подписки от Store
     if (Array.isArray(this.unsubscribes)) {
       this.unsubscribes.forEach((u) => typeof u === 'function' && u());
       this.unsubscribes = null;
     }
 
-    // теперь можно удалять DOM и детей
+    // 3. Удаляем детей ДО удаления DOM
+    const children = [...this.children]; // через публичный геттер
+    this.#children = [];
+    children.forEach((child) => child.remove());
+
+    // 4. Единственный вызов onUnmount()
+    this.onUnmount?.();
+
+    // 5. Удаляем DOM
     if (this.#element?.parentNode) {
       this.#element.parentNode.removeChild(this.#element);
     }
-    this.#children.forEach((child) => child.remove());
-    this.#children = [];
 
-    if (this.#parent?.children) {
+    // 6. Удаляем себя из родителя
+    if (this.#parent) {
       const index = this.#parent.children.indexOf(this);
-      if (index !== -1) this.#parent.children.splice(index, 1);
+      if (index !== -1) {
+        this.#parent.children.splice(index, 1);
+      }
     }
 
+    // 7. Обнуляем ссылки
     this.#parent = null;
     this.#element = null;
   }

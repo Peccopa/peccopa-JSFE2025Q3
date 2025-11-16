@@ -29,25 +29,3 @@ export default class Back extends BaseComponent {
     });
   }
 }
-
-// export default class Back extends BaseComponent {
-//   constructor(parent) {
-//     super({
-//       element: 'div',
-//       classes: [styles.back],
-//       content: '<- Back to ...',
-//       attributes: { 'data-btn': 'back-btn' },
-//       listeners: {
-//         click: (event) => {
-//           const prevScreen = appStore.getState().prevScreen;
-//           dispatch({
-//             type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
-//             from: 'Back',
-//             event,
-//           });
-//         },
-//       },
-//       parent,
-//     });
-//   }
-// }
