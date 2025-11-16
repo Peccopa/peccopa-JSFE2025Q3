@@ -19,6 +19,11 @@
 
     // font-weight: bold;
     transition: all 0.3 ease-in-out;
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 1.5px rgb(0 0 0 / 10%);
+    }
   }
 
   @media (width <= $bigmob-width) {

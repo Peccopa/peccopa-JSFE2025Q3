@@ -18,7 +18,12 @@ export default class GameGrid extends BaseComponent {
         click: (event) => {
           if (appStore.getState().eraser === 'OFF') {
             const newState = this.checkUserClick(event);
-            dispatch({ type: 'update_GAMESTATE', from: 'Grid', newState });
+            dispatch({
+              type: 'update_GAMESTATE',
+              from: 'Grid',
+              action: 'UpdateGrid',
+              newState,
+            });
           } else {
             this.handleEraserClick(event);
           }
@@ -39,7 +44,12 @@ export default class GameGrid extends BaseComponent {
       ? appStore.getState().grid
       : createGrid();
     this.renderGrid(grid);
-    dispatch({ type: 'grid_UPDATE', from: 'Grid', grid });
+    dispatch({
+      type: 'grid_UPDATE',
+      from: 'Grid',
+      action: 'OneUpdateGrid',
+      grid,
+    });
   }
 
   renderGrid(grid) {

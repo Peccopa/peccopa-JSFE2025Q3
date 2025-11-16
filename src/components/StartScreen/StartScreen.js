@@ -60,7 +60,6 @@ export default class startScreen extends BaseComponent {
       classes: appStore.getState().time ? [] : styles.disabled,
       listeners: {
         click: (event) => {
-          console.log(appStore.getState());
           dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn', event });
         },
       },
