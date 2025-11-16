@@ -4,15 +4,23 @@ export function countPairs(grid) {
   const usedIndices = new Set();
 
   for (let i = 0; i < grid.length; i++) {
-    if (usedIndices.has(i) || grid[i].value === '') continue;
+    // если i уже использован — переходим дальше
+    if (usedIndices.has(i)) continue;
 
-    const currentVal = Number(grid[i].value);
+    const val = grid[i].value;
+    if (val === '') continue;
+
+    const currentVal = Number(val);
     if (isNaN(currentVal)) continue;
 
-    // Горизонталь: ищем справа
+    let pairFound = false;
+
+    //
+    // === Горизонталь: направо ===
+    //
     for (let j = i + 1; j < i + cols && j < grid.length; j++) {
-      if (usedIndices.has(j)) continue;
-      if (grid[j].value === '') continue;
+      if (grid[j].value === '') continue; // пропускаем пустые
+      if (usedIndices.has(j)) break; // если занята — прекращаем поиск
 
       const nextVal = Number(grid[j].value);
       if (isNaN(nextVal)) break;
@@ -21,14 +29,21 @@ export function countPairs(grid) {
         pairs.push([i, j]);
         usedIndices.add(i);
         usedIndices.add(j);
+        pairFound = true;
       }
-      break; // после первой непустой ячейки останавливаем поиск
+
+      break; // после первой непустой — прерываем
     }
 
-    // Вертикаль: ищем вниз
+    // Если пара найдена по горизонтали — НЕ проверяем вертикаль
+    if (pairFound) continue;
+
+    //
+    // === Вертикаль: вниз ===
+    //
     for (let j = i + cols; j < grid.length; j += cols) {
-      if (usedIndices.has(j)) continue;
       if (grid[j].value === '') continue;
+      if (usedIndices.has(j)) break;
 
       const nextVal = Number(grid[j].value);
       if (isNaN(nextVal)) break;
@@ -37,8 +52,10 @@ export function countPairs(grid) {
         pairs.push([i, j]);
         usedIndices.add(i);
         usedIndices.add(j);
+        pairFound = true;
       }
-      break; // после первой непустой ячейки останавливаем поиск
+
+      break;
     }
   }
 

@@ -18,6 +18,9 @@ const initial = {
   eraser: 'OFF',
   eraserLimit: 5,
   eraserUsed: 0,
+
+  revertCount: 1,
+  revertGrid: [],
 };
 
 const appStore = new Store(initial);

@@ -64,6 +64,7 @@ export default class App extends BaseComponent {
       'NewGameBtnReset',
       'Add',
       'Eraser',
+      'Revert',
     ];
     if (screen !== 'GAME' || blockedSenders.includes(from)) return;
     console.log('ShowGameScreen');

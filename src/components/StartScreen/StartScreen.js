@@ -71,6 +71,7 @@ export default class startScreen extends BaseComponent {
       parent: container,
       listeners: {
         click: (event) => {
+          dispatch({ type: `revert_RESET`, from: 'NewGameBtnReset' });
           dispatch({ type: `grid_RESET`, from: 'NewGameBtnReset', event });
           dispatch({ type: `score_RESET`, from: 'NewGameBtn', event });
           dispatch({ type: `timer_RESET`, from: 'NewGameBtn', event });

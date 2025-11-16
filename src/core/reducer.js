@@ -27,6 +27,8 @@ export function appReducer(state, signal) {
       return { ...state, time: state.time + 1 };
     case 'timer_RESET':
       return { ...state, time: 0 };
+    case 'revert_RESET':
+      return { ...state, revertCount: 1 };
     case 'score_RESET':
       return { ...state, score: 0 };
     case 'addNums_RESET':
@@ -55,6 +57,8 @@ export function appReducer(state, signal) {
         ...state,
         eraserUsed: state.eraserUsed + 1,
       };
+    case 'revert_USE':
+      return { ...state, revertCount: 0 };
 
     default:
       return state;
