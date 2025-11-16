@@ -10,9 +10,13 @@ export default class Reverts extends BaseComponent {
       classes: [styles.reverts],
       content: 'Revert',
       parent,
-      listeners: {
-        click: () => this.clickRevert(),
-      },
+    });
+
+    // Биндим один раз
+    this.handleClick = this.handleClick.bind(this);
+
+    this.setListeners({
+      click: this.handleClick,
     });
 
     this.setChildren([
@@ -29,6 +33,10 @@ export default class Reverts extends BaseComponent {
     this.unsubscribes = appStore.subscribe([this.handleCheckRevert]);
   }
 
+  handleClick() {
+    this.clickRevert();
+  }
+
   clickRevert() {
     this.setClasses('inactive-dark');
     dispatch({ type: 'revert_USE', from: 'Revert', action: 'UseRevert' });
@@ -41,12 +49,7 @@ export default class Reverts extends BaseComponent {
       action === 'OneUpdateGrid' ||
       action === 'UseRevert'
     ) {
-      //   if (appStore.getState().revertCount === 0)
-      //     this.setClasses('inactive-dark');
-      //   this.count.setContent(0);
-      // } else if (appStore.getState().revertCount === 1) {
-      //   this.removeClasses('inactive-dark');
-      //   this.count.setContent(1);
+      // ...
     }
   };
 

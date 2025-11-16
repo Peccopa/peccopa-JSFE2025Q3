@@ -11,7 +11,6 @@ export default class GameGrid extends BaseComponent {
   constructor(parent) {
     super({
       element: 'div',
-      // classes: ['grid'],
       classes: [styles.grid],
       parent,
       listeners: {
@@ -24,6 +23,7 @@ export default class GameGrid extends BaseComponent {
               action: 'UpdateGrid',
               newState,
             });
+            // console.log(appStore.getState());
           } else {
             this.handleEraserClick(event);
           }
@@ -34,18 +34,41 @@ export default class GameGrid extends BaseComponent {
     this.unsubscribes = appStore.subscribe([
       this.handleCellClick,
       this.handleAddCellsInGrid,
+      this.handleUseRevert,
     ]);
 
     this.getGrid();
   }
 
+  handleUseRevert = (state, { action }) => {
+    if (action === 'UseRevert') {
+      // console.log(appStore.getState());
+      console.log('handleUseRevert');
+      [...this.children].forEach((e) => e.remove());
+      const grid = state.grid;
+      grid.forEach((c) => (c.selected = false));
+      dispatch({
+        type: 'grid_UPDATE',
+        from: 'Grid',
+        action: 'GridUpdateWithRevert',
+        grid,
+      });
+      const children = this?.children;
+      children.forEach((c, i) => {
+        if (!grid[i].active) c.setClasses('inactive');
+      });
+    }
+  };
+
   getGrid() {
-    const grid = appStore.getState().grid.length
-      ? appStore.getState().grid
-      : createGrid();
+    // const grid = appStore.getState().grid;
+    // if (grid.length)
+    const state = appStore.getState();
+    console.log('OneUpdateGrid');
+    const grid = state.grid.length ? appStore.getState().grid : createGrid();
     this.renderGrid(grid);
     dispatch({
-      type: 'grid_UPDATE',
+      type: 'grid_CREATE',
       from: 'Grid',
       action: 'OneUpdateGrid',
       grid,
@@ -80,8 +103,6 @@ export default class GameGrid extends BaseComponent {
 
     const { grid } = state;
     if (!grid || grid.length === 0) return; // <--- защита от пустого грида
-    // this.remove();
-    // this.renderGrid(grid);
 
     this.children.forEach((cell, i) => {
       const data = grid[i];
@@ -102,42 +123,46 @@ export default class GameGrid extends BaseComponent {
     });
   };
 
-  handleAddCellsInGrid = (_, { from, grid }) => {
-    if (from !== 'Add') return;
+  handleAddCellsInGrid = (_, { from, action, grid }) => {
+    if (from === 'Add' || action === 'GridUpdateWithRevert') {
+      this.root.setClasses('blocked');
+      const newIndexes = grid
+        .map((e, i) => (!this.children[i] ? i : null))
+        .filter((i) => i !== null);
 
-    this.root.setClasses('blocked');
-    const newIndexes = grid
-      .map((e, i) => (!this.children[i] ? i : null))
-      .filter((i) => i !== null);
+      if (newIndexes.length === 0) {
+        this.root.removeClasses('blocked');
+        return;
+      }
 
-    if (newIndexes.length === 0) {
-      this.root.removeClasses('blocked');
-      return;
+      const addNext = () => {
+        const i = newIndexes.shift();
+        if (i === undefined) {
+          this.root.removeClasses('blocked');
+          return;
+        }
+
+        const data = grid[i];
+        if (!data) {
+          this.root.removeClasses('blocked');
+          return;
+        }
+        const cell = new Cell({ parent: this });
+        cell.setContent(data.value);
+        cell.setId(data.id);
+        cell.element.dataset.id = data.id;
+
+        this.setChildren([cell]);
+
+        if (action !== 'GridUpdateWithRevert') {
+          setTimeout(addNext, 10);
+        } else {
+          addNext();
+        }
+      };
+
+      addNext();
     }
-
-    const addNext = () => {
-      const i = newIndexes.shift();
-      if (i === undefined) {
-        this.root.removeClasses('blocked');
-        return;
-      }
-
-      const data = grid[i];
-      if (!data) {
-        this.root.removeClasses('blocked');
-        return;
-      }
-      const cell = new Cell({ parent: this });
-      cell.setContent(data.value);
-      cell.setId(data.id);
-      cell.element.dataset.id = data.id;
-
-      this.setChildren([cell]);
-
-      setTimeout(addNext, 10);
-    };
-
-    addNext();
   };
 
   handleEraserClick = (event) => {
@@ -173,5 +198,6 @@ export default class GameGrid extends BaseComponent {
 
   onUnmount() {
     this.unsubscribes?.forEach((u) => u());
+    this.unsubscribes = null;
   }
 }

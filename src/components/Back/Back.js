@@ -10,17 +10,44 @@ export default class Back extends BaseComponent {
       classes: [styles.back],
       content: '<- Back to ...',
       attributes: { 'data-btn': 'back-btn' },
-      listeners: {
-        click: (event) => {
-          const prevScreen = appStore.getState().prevScreen;
-          dispatch({
-            type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
-            from: 'Back',
-            event,
-          });
-        },
-      },
       parent,
+    });
+
+    this.handleClick = this.handleClick.bind(this);
+
+    this.setListeners({
+      click: this.handleClick,
+    });
+  }
+
+  handleClick(event) {
+    const prevScreen = appStore.getState().prevScreen;
+    dispatch({
+      type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
+      from: 'Back',
+      event,
     });
   }
 }
+
+// export default class Back extends BaseComponent {
+//   constructor(parent) {
+//     super({
+//       element: 'div',
+//       classes: [styles.back],
+//       content: '<- Back to ...',
+//       attributes: { 'data-btn': 'back-btn' },
+//       listeners: {
+//         click: (event) => {
+//           const prevScreen = appStore.getState().prevScreen;
+//           dispatch({
+//             type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
+//             from: 'Back',
+//             event,
+//           });
+//         },
+//       },
+//       parent,
+//     });
+//   }
+// }

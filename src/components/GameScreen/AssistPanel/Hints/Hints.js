@@ -33,7 +33,7 @@ export default class Hints extends BaseComponent {
     ) {
       const grid = appStore.getState().grid;
       const pairs = countPairs(grid);
-      console.log(pairs); // оставить для проверяющих
+      // console.log(pairs); // оставить для проверяющих
       if (!pairs) return;
       const hints = pairs.length > 5 ? '5+' : pairs.length;
       this.count.setContent(hints);

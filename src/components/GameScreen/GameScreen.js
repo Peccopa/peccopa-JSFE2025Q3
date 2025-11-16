@@ -18,6 +18,9 @@ export default class GameScreen extends BaseComponent {
   }
 
   render() {
+    this.children.forEach((child) => child.remove());
+    this.children.length = 0;
+
     this.setChildren([
       new InfoPanel({ parent: this }),
       new ControlPanel({ parent: this }),
@@ -25,5 +28,10 @@ export default class GameScreen extends BaseComponent {
       new GameGrid({ parent: this }),
       new Back({ parent: this }),
     ]);
+  }
+
+  onUnmount() {
+    this.unsubscribes?.forEach((u) => u());
+    this.unsubscribes = null;
   }
 }
