@@ -12,41 +12,61 @@ export function countPairs(grid) {
 
   const n = grid.length;
 
-  for (let i = 0; i < n; i++) {
-    const vI = normalize(grid[i].value);
-    if (vI == null) continue;
+  function pathClear(i1, i2) {
+    if (i1 === i2) return false;
 
-    const row = Math.floor(i / COLS);
-    const rowEnd = row * COLS + (COLS - 1);
+    const r1 = Math.floor(i1 / COLS);
+    const r2 = Math.floor(i2 / COLS);
+    const c1 = i1 % COLS;
+    const c2 = i2 % COLS;
 
-    //
-    // ▶ Горизонталь вправо: ищем *все* возможные пары
-    //
-    for (let j = i + 1; j <= rowEnd && j < n; j++) {
-      const vJ = normalize(grid[j].value);
-      if (vJ == null) continue; // пропускаем пустые, путь не блокируется
-
-      // проверяем пару
-      if (vI === vJ || vI + vJ === 10) {
-        allPairs.push([i, j]);
-      }
-
-      // так как это первая непустая справа — горизонтальный поиск на этом заканчивается
-      break;
+    if (r1 === r2) {
+      // same row
+      const start = Math.min(i1, i2) + 1;
+      const end = Math.max(i1, i2);
+      return grid.slice(start, end).every((c) => c.value === '');
     }
 
-    //
-    // ▶ Вертикаль вниз: ищем *все* возможные пары
-    //
-    for (let j = i + COLS; j < n; j += COLS) {
-      const vJ = normalize(grid[j].value);
-      if (vJ == null) continue;
+    if (c1 === c2) {
+      // same column
+      const startRow = Math.min(r1, r2) + 1;
+      const endRow = Math.max(r1, r2);
+      for (let r = startRow; r < endRow; r++) {
+        const idx = r * COLS + c1;
+        if (grid[idx]?.value !== '') return false;
+      }
+      return true;
+    }
 
-      if (vI === vJ || vI + vJ === 10) {
+    // adjacent rows: wrap case
+    if (Math.abs(r1 - r2) === 1) {
+      const top = Math.min(i1, i2);
+      const bottom = Math.max(i1, i2);
+
+      const topRowEnd = Math.floor(top / COLS) * COLS + (COLS - 1);
+      const bottomRowStart = Math.floor(bottom / COLS) * COLS;
+
+      const part1 = grid.slice(top + 1, topRowEnd + 1);
+      const part2 = grid.slice(bottomRowStart, bottom);
+      return [...part1, ...part2].every((c) => c.value === '');
+    }
+
+    return false;
+  }
+
+  for (let i = 0; i < n; i++) {
+    const vi = normalize(grid[i].value);
+    if (vi == null) continue;
+
+    for (let j = i + 1; j < n; j++) {
+      const vj = normalize(grid[j].value);
+      if (vj == null) continue;
+
+      if (!pathClear(i, j)) continue;
+
+      if (vi === vj || vi + vj === 10) {
         allPairs.push([i, j]);
       }
-
-      break; // первая непустая — и останов
     }
   }
 

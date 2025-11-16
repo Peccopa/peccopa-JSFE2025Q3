@@ -28,7 +28,7 @@ export function appReducer(state, signal) {
     case 'timer_RESET':
       return { ...state, time: 0 };
     case 'revert_RESET':
-      return { ...state, revertCount: 1, revertGrid: [] };
+      return { ...state, revertCount: 1, revertGrid: [], revertScore: 0 };
     case 'score_RESET':
       return { ...state, score: 0 };
     case 'addNums_RESET':
@@ -57,12 +57,20 @@ export function appReducer(state, signal) {
         addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
         revertCount: 1,
       };
-    case 'update_GAMESTATE':
+    case 'update_GAMESTATE': {
+      const prevScore = state?.score ?? 0;
+      const newScore = signal?.newState?.score ?? 0;
+
       return {
         ...structuredClone(signal.newState),
-        revertGrid: [...state.grid],
-        revertScore: state.score,
+        revertGrid:
+          prevScore < newScore
+            ? [...state.grid]
+            : [...(state.revertGrid || [])],
+        revertScore: prevScore,
       };
+    }
+
     case 'ERASER_USE':
       if (state.eraserUsed >= state.eraserLimit) return state; // лимит достигнут
       return {

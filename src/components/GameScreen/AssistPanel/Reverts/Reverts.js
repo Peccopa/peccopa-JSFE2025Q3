@@ -55,7 +55,7 @@ export default class Reverts extends BaseComponent {
       if (
         state.revertGrid.length &&
         state.revertCount &&
-        state.score > state.revertScore
+        state.score >= state.revertScore
       ) {
         this.removeClasses('inactive-dark');
         this.count.setContent(1);
