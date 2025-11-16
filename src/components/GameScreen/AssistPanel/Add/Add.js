@@ -11,38 +11,51 @@ export default class Add extends BaseComponent {
       content: 'Add',
       parent,
       id: 'add',
-      listeners: {
-        click: () => this.renewGrid(),
-      },
     });
 
-    this.count = this.setChildren([
-      new BaseComponent({
-        element: 'div',
-        content:
-          appStore.getState().addNumsLimit - appStore.getState().addNumsUsed,
-        classes: styles.count,
-        parent: this,
-      }),
-    ]);
+    this.childrenComponents = [];
 
+    // Создаем дочерний элемент для отображения количества
+    const countComponent = new BaseComponent({
+      element: 'div',
+      content:
+        appStore.getState().addNumsLimit - appStore.getState().addNumsUsed,
+      classes: styles.count,
+      parent: this,
+    });
+
+    this.childrenComponents.push(countComponent);
+
+    this.setChildren(this.childrenComponents);
+
+    // Состояние "неактивно", если лимит исчерпан
     const count =
       appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
-    if (count == 0) this.setClasses('inactive-dark');
+    if (count === 0) this.setClasses('inactive-dark');
 
+    // Подписка на обновления store
     this.unsubscribes = appStore.subscribe([this.handleUpdateAddNumsLimit]);
+
+    // Навешиваем клик один раз
+    this.setListeners({ click: () => this.renewGrid() });
   }
 
   renewGrid() {
     const grid = this.addNumbers();
+
     const addNumsUsed =
       appStore.getState().addNumsLimit - appStore.getState().addNumsUsed > 0
         ? appStore.getState().addNumsUsed + 1
-        : appStore.getState().addNumsUsed + 0;
+        : appStore.getState().addNumsUsed;
+
     dispatch({ type: 'grid_UPDATE', from: 'Add', grid, addNumsUsed });
+
     const count =
       appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
-    if (count == 0) this.setClasses('inactive-dark');
+    if (count === 0) this.setClasses('inactive-dark');
+
+    // Обновляем отображение счетчика
+    this.childrenComponents[0].setContent(count);
   }
 
   addNumbers() {
@@ -50,9 +63,8 @@ export default class Add extends BaseComponent {
 
     const MAX_ROWS = 50;
     const ROW_SIZE = 9;
-    const MAX_CELLS = MAX_ROWS * ROW_SIZE; // === 450 ===
+    const MAX_CELLS = MAX_ROWS * ROW_SIZE;
 
-    // Берём только активные/оставшиеся числа (value > 0)
     const remainingValues = grid.filter((c) => c.value).map((c) => c.value);
 
     let addValues;
@@ -61,34 +73,26 @@ export default class Add extends BaseComponent {
       case 'CLASSIC':
         addValues = remainingValues.slice();
         break;
-
       case 'RANDOM':
         addValues = this.shuffle(remainingValues);
         break;
-
       case 'CHAOTIC':
         addValues = remainingValues.map(() => this.randomDigit());
         break;
-
       default:
         return grid;
     }
 
-    // Создаём новые объекты ячеек
     const additions = addValues.map((value) => ({
-      id: 0, // временно, переназначим ниже
+      id: 0,
       value,
       selected: false,
       active: true,
     }));
 
-    // Склеиваем старые и новые
     const combined = grid.concat(additions);
-
-    // Ограничиваем максимумом 450 ячеек
     const limited = combined.slice(0, MAX_CELLS);
 
-    // Переназначаем id
     const newGrid = limited.map((cell, i) => ({
       ...cell,
       id: i,
@@ -107,12 +111,24 @@ export default class Add extends BaseComponent {
 
   handleUpdateAddNumsLimit = (_, { from }) => {
     if (from !== 'Add') return;
-    this.children[0].setContent(
-      appStore.getState().addNumsLimit - appStore.getState().addNumsUsed
-    );
+    const count =
+      appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
+    this.childrenComponents[0].setContent(count);
+
+    if (count === 0) this.setClasses('inactive-dark');
+    else this.removeClasses('inactive-dark');
   };
 
   onUnmount() {
+    // Удаляем дочерние компоненты
+    this.childrenComponents.forEach((child) => child.remove());
+    this.childrenComponents = [];
+
+    // Отписка от store
     this.unsubscribes?.forEach((u) => u());
+    this.unsubscribes = null;
+
+    // Удаляем слушатели клика
+    this.removeListeners();
   }
 }
