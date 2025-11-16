@@ -12,15 +12,19 @@ export default class Hints extends BaseComponent {
       parent,
     });
 
-    this.setChildren([
-      (this.count = new BaseComponent({
-        element: 'div',
-        content: appStore.getState().hints,
-        classes: styles.count,
-        parent: this,
-      })),
-    ]);
+    this.childrenComponents = [];
 
+    // Дочерний компонент для счетчика
+    const countComponent = new BaseComponent({
+      element: 'div',
+      content: appStore.getState().hints,
+      classes: styles.count,
+      parent: this,
+    });
+    this.childrenComponents.push(countComponent);
+    this.setChildren(this.childrenComponents);
+
+    // Подписка на store
     this.unsubscribes = appStore.subscribe([this.handleUpdateHintsCount]);
   }
 
@@ -33,15 +37,24 @@ export default class Hints extends BaseComponent {
     ) {
       const grid = appStore.getState().grid;
       const pairs = countPairs(grid);
-      // console.log(pairs); // оставить для проверяющих
       if (!pairs) return;
+
       const hints = pairs.length > 5 ? '5+' : pairs.length;
-      this.count.setContent(hints);
+      const countComponent = this.childrenComponents[0];
+      countComponent?.setContent(hints);
     }
   };
 
   onUnmount() {
+    // Удаляем дочерние компоненты
+    this.childrenComponents.forEach((child) => child.remove());
+    this.childrenComponents = [];
+
+    // Отписка от store
     this.unsubscribes?.forEach((u) => u());
     this.unsubscribes = null;
+
+    // Удаляем слушатели, если они были
+    this.removeListeners();
   }
 }
