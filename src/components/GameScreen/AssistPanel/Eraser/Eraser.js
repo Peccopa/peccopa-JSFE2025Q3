@@ -10,97 +10,88 @@ export default class Eraser extends BaseComponent {
       classes: [styles.eraser],
       content: 'Eraser',
       parent,
-      listeners: {
-        click: () => this.tryActivateEraser(),
-      },
     });
 
-    this.setChildren([
-      (this.count = new BaseComponent({
-        element: 'div',
-        content:
-          appStore.getState().eraserLimit - appStore.getState().eraserUsed,
-        classes: styles.count,
-        parent: this,
-      })),
-    ]);
+    this.childrenComponents = [];
+
+    // Дочерний компонент для счетчика
+    const countComponent = new BaseComponent({
+      element: 'div',
+      content: appStore.getState().eraserLimit - appStore.getState().eraserUsed,
+      classes: styles.count,
+      parent: this,
+    });
+    this.childrenComponents.push(countComponent);
+    this.setChildren(this.childrenComponents);
 
     const count =
       appStore.getState().eraserLimit - appStore.getState().eraserUsed;
-    if (count == 0) this.setClasses('inactive-dark');
+    if (count === 0) this.setClasses('inactive-dark');
 
+    // Подписка на store
     this.unsubscribes = appStore.subscribe([this.handleUpdateEraseCount]);
+
+    // Навешиваем клик один раз
+    this.setListeners({ click: () => this.tryActivateEraser() });
   }
 
   tryActivateEraser() {
     const state = appStore.getState();
 
-    // проверка лимита
     if (state.eraserUsed >= state.eraserLimit) {
       console.warn('Ластик больше не доступен');
       return;
     }
 
-    // включаем визуально
     this.activateEraser();
-    // dispatch({
-    //   type: 'ERASER_USE',
-    //   from: 'Eraser',
-    // });
   }
 
   activateEraser() {
     if (!this.root) return;
+
     this.root.toggleClasses('eraser-mode-none');
     this.toggleClasses('selected-hint');
     this.toggleClasses('eraser-mode-all');
 
     const grid = this.root.findChild('GameGrid');
-    if (!grid) return;
-    grid.children.forEach((e) => e.toggleClasses('eraser-mode-all'));
+    if (grid) {
+      grid.children.forEach((e) => e.toggleClasses('eraser-mode-all'));
+    }
 
     dispatch({ type: 'eraser_TOGGLE', from: 'Eraser' });
   }
 
-  // deactivateEraser() {
-  //   if (!this.root) return;
-  //   const grid = this.root.findChild('GameGrid');
-  //   if (!grid) return;
-  //   grid.children.forEach((e) => e.removeClasses('eraser-mode-all'));
-
-  //   this.root.removeClasses('eraser-mode-none');
-  //   this.removeClasses('selected-hint');
-  //   this.removeClasses('eraser-mode-all');
-  // }
-
-  handleUpdateEraseCount = (state, { from, action }) => {
+  handleUpdateEraseCount = (state, { action }) => {
     if (action !== 'UpdateEraseCount') return;
-    console.log(from);
 
     if (!this.root) return;
 
-    if (state.eraser === 'ON') this.activateEraser();
-    else this.deactivateEraser();
-
-    // уведомляем редюсер, что использовали ластик
-    // dispatch({
-    //   type: 'ERASER_USE',
-    //   from: 'Eraser',
-    // });
-
-    // счётчик берём из store
-    const countComponent = this.count;
+    // Обновляем счетчик
+    const countComponent = this.childrenComponents[0];
     if (countComponent) {
       const count =
         appStore.getState().eraserLimit - appStore.getState().eraserUsed;
-      if (count == 0) this.setClasses('inactive-dark');
+      if (count === 0) this.setClasses('inactive-dark');
+      else this.removeClasses('inactive-dark');
 
       countComponent.setContent(count);
     }
+
+    // Можно включить/выключить визуально
+    if (state.eraser === 'ON') this.activateEraser();
+    else this.deactivateEraser?.();
   };
 
   onUnmount() {
+    // Удаляем дочерние компоненты
+    this.childrenComponents.forEach((child) => child.remove());
+    this.childrenComponents = [];
+
+    // Отписка от store
     this.unsubscribes?.forEach((u) => u());
     this.unsubscribes = null;
+
+    // Удаляем слушатели клика
+    this.removeListeners();
   }
 }
