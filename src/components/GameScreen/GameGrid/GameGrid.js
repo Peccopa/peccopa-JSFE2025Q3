@@ -42,7 +42,7 @@ export default class GameGrid extends BaseComponent {
 
   handleUseRevert = (state, { action }) => {
     if (action === 'UseRevert') {
-      // console.log(appStore.getState());
+      console.log(appStore.getState());
       console.log('handleUseRevert');
       [...this.children].forEach((e) => e.remove());
       const grid = state.grid;

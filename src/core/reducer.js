@@ -46,7 +46,7 @@ export function appReducer(state, signal) {
     case 'grid_CREATE':
       return {
         ...state,
-        revertGrid: [...signal.grid],
+        // revertGrid: [...signal.grid],
         grid: [...signal.grid],
         addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
       };
@@ -55,11 +55,13 @@ export function appReducer(state, signal) {
         ...state,
         grid: [...signal.grid],
         addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
+        revertCount: 1,
       };
     case 'update_GAMESTATE':
       return {
         ...structuredClone(signal.newState),
         revertGrid: [...state.grid],
+        revertScore: state.score,
       };
     case 'ERASER_USE':
       if (state.eraserUsed >= state.eraserLimit) return state; // лимит достигнут
@@ -68,7 +70,12 @@ export function appReducer(state, signal) {
         eraserUsed: state.eraserUsed + 1,
       };
     case 'revert_USE':
-      return { ...state, revertCount: 0, grid: [...state.revertGrid] };
+      return {
+        ...state,
+        revertCount: 0,
+        grid: [...state.revertGrid],
+        score: state.revertScore,
+      };
 
     default:
       return state;

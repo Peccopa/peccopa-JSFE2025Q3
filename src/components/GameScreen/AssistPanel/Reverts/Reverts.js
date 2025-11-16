@@ -28,7 +28,9 @@ export default class Reverts extends BaseComponent {
       })),
     ]);
 
-    if (appStore.getState().revertCount === 0) this.setClasses('inactive-dark');
+    const state = appStore.getState();
+    if (!state.revertGrid.length || !state.revertCount)
+      this.setClasses('inactive-dark');
 
     this.unsubscribes = appStore.subscribe([this.handleCheckRevert]);
   }
@@ -40,7 +42,7 @@ export default class Reverts extends BaseComponent {
   clickRevert() {
     this.setClasses('inactive-dark');
     dispatch({ type: 'revert_USE', from: 'Revert', action: 'UseRevert' });
-    this.count.setContent(appStore.getState().revertCount);
+    this.count.setContent(0);
   }
 
   handleCheckRevert = (_, { action }) => {
@@ -49,7 +51,18 @@ export default class Reverts extends BaseComponent {
       action === 'OneUpdateGrid' ||
       action === 'UseRevert'
     ) {
-      // ...
+      const state = appStore.getState();
+      if (
+        state.revertGrid.length &&
+        state.revertCount &&
+        state.score > state.revertScore
+      ) {
+        this.removeClasses('inactive-dark');
+        this.count.setContent(1);
+      } else {
+        this.count.setContent(0);
+        this.setClasses('inactive-dark');
+      }
     }
   };
 

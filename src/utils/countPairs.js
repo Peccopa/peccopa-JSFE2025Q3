@@ -1,63 +1,56 @@
+import appStore from '../core/appStore';
+
 export function countPairs(grid) {
-  const cols = 9;
-  const pairs = [];
-  const usedIndices = new Set();
+  const COLS = 9;
+  const allPairs = [];
 
-  for (let i = 0; i < grid.length; i++) {
-    // если i уже использован — переходим дальше
-    if (usedIndices.has(i)) continue;
+  const normalize = (v) => {
+    if (v === '' || v === null || v === undefined) return null;
+    const num = Number(v);
+    return Number.isFinite(num) ? num : null;
+  };
 
-    const val = grid[i].value;
-    if (val === '') continue;
+  const n = grid.length;
 
-    const currentVal = Number(val);
-    if (isNaN(currentVal)) continue;
+  for (let i = 0; i < n; i++) {
+    const vI = normalize(grid[i].value);
+    if (vI == null) continue;
 
-    let pairFound = false;
+    const row = Math.floor(i / COLS);
+    const rowEnd = row * COLS + (COLS - 1);
 
     //
-    // === Горизонталь: направо ===
+    // ▶ Горизонталь вправо: ищем *все* возможные пары
     //
-    for (let j = i + 1; j < i + cols && j < grid.length; j++) {
-      if (grid[j].value === '') continue; // пропускаем пустые
-      if (usedIndices.has(j)) break; // если занята — прекращаем поиск
+    for (let j = i + 1; j <= rowEnd && j < n; j++) {
+      const vJ = normalize(grid[j].value);
+      if (vJ == null) continue; // пропускаем пустые, путь не блокируется
 
-      const nextVal = Number(grid[j].value);
-      if (isNaN(nextVal)) break;
-
-      if (currentVal === nextVal || currentVal + nextVal === 10) {
-        pairs.push([i, j]);
-        usedIndices.add(i);
-        usedIndices.add(j);
-        pairFound = true;
+      // проверяем пару
+      if (vI === vJ || vI + vJ === 10) {
+        allPairs.push([i, j]);
       }
 
-      break; // после первой непустой — прерываем
+      // так как это первая непустая справа — горизонтальный поиск на этом заканчивается
+      break;
     }
 
-    // Если пара найдена по горизонтали — НЕ проверяем вертикаль
-    if (pairFound) continue;
-
     //
-    // === Вертикаль: вниз ===
+    // ▶ Вертикаль вниз: ищем *все* возможные пары
     //
-    for (let j = i + cols; j < grid.length; j += cols) {
-      if (grid[j].value === '') continue;
-      if (usedIndices.has(j)) break;
+    for (let j = i + COLS; j < n; j += COLS) {
+      const vJ = normalize(grid[j].value);
+      if (vJ == null) continue;
 
-      const nextVal = Number(grid[j].value);
-      if (isNaN(nextVal)) break;
-
-      if (currentVal === nextVal || currentVal + nextVal === 10) {
-        pairs.push([i, j]);
-        usedIndices.add(i);
-        usedIndices.add(j);
-        pairFound = true;
+      if (vI === vJ || vI + vJ === 10) {
+        allPairs.push([i, j]);
       }
 
-      break;
+      break; // первая непустая — и останов
     }
   }
 
-  return pairs;
+  console.log(appStore.getState().grid);
+  console.log(allPairs);
+  return allPairs;
 }

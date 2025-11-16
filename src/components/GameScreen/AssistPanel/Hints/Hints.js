@@ -33,7 +33,8 @@ export default class Hints extends BaseComponent {
       action === 'UpdateGrid' ||
       action === 'UpdateEraseCount' ||
       action === 'OneUpdateGrid' ||
-      from === 'Add'
+      from === 'Add' ||
+      from === 'Revert'
     ) {
       const grid = appStore.getState().grid;
       const pairs = countPairs(grid);

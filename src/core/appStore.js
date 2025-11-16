@@ -11,6 +11,7 @@ const initial = {
 
   grid: [],
   score: 0,
+  prevScore: 0,
 
   addNumsLimit: 10,
   addNumsUsed: 0,
@@ -21,6 +22,7 @@ const initial = {
 
   revertCount: 1,
   revertGrid: [],
+  revertScore: 0,
 };
 
 const appStore = new Store(initial);
