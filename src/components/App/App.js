@@ -1,10 +1,12 @@
 import appStore from '@/core/appStore';
 import { dispatch } from '@/core/dispatcher';
 import BaseComponent from '@/core/BaseComponent';
+
 import StartScreen from '@/components/StartScreen/StartScreen';
 import GameScreen from '../GameScreen/GameScreen';
 import SettingsScreen from '../SettingsScreen/SettingsScreen';
 import ResultsScreen from '../ResultsScreen/ResultsScreen';
+
 import styles from './App.module';
 import '@/styles/global';
 
@@ -14,20 +16,32 @@ export default class App extends BaseComponent {
       ...props,
       element: 'div',
       classes: [styles.app, 'hidden'],
-      // parent,
     });
+
+    this.activeScreen = null;
 
     this.unsubscribes = appStore.subscribe([
       this.handleShowStartScreen,
       this.handleShowGameScreen,
       this.handleShowSettingsScreen,
       this.handleShowResultsScreen,
-      this.handleKeyPress,
     ]);
+  }
 
+  onMount() {
     document.addEventListener('keyup', this.handleKeyPress);
   }
 
+  onUnmount() {
+    document.removeEventListener('keyup', this.handleKeyPress);
+
+    this.unsubscribes?.forEach((u) => u());
+    this.unsubscribes = null;
+  }
+
+  // ----------------------
+  // ESC KEY HANDLER
+  // ----------------------
   handleKeyPress = (event) => {
     if (event.key === 'Escape') {
       const { screen } = appStore.getState();
@@ -37,28 +51,56 @@ export default class App extends BaseComponent {
     }
   };
 
+  // ----------------------
+  // SCREEN SWITCH LOGIC
+  // ----------------------
+  showScreen(ScreenClass) {
+    const newScreen = new ScreenClass({ parent: this });
+
+    if (!this.activeScreen) {
+      this.setChildren([newScreen]);
+      this.activeScreen = newScreen;
+      newScreen.show();
+      return;
+    }
+
+    const oldScreen = this.activeScreen;
+    this.activeScreen = newScreen;
+
+    oldScreen.hide();
+
+    const element = oldScreen.element;
+    const onEnd = (e) => {
+      if (e.target === element && e.propertyName === 'opacity') {
+        element.removeEventListener('transitionend', onEnd);
+        oldScreen.remove();
+        this.setChildren([newScreen]);
+        requestAnimationFrame(() => newScreen.show());
+      }
+    };
+
+    element.addEventListener('transitionend', onEnd);
+  }
+
+  // ----------------------
+  // STATE WATCHERS
+  // ----------------------
+
   handleShowStartScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = [
+    const blocked = [
       'Timer',
       'Grid',
       'GameModeBtn',
       'NewGameBtn',
       'NewGameBtnReset',
     ];
-    if (screen !== 'START' || blockedSenders.includes(from)) return;
+    if (screen !== 'START' || blocked.includes(from)) return;
 
-    console.log('ShowStartScreen');
-    const startScreen = new StartScreen({ parent: this });
-    if (!this.children.length) {
-      this.setChildren([startScreen]);
-      startScreen.show();
-    } else if (from === 'Escape' || from === 'Back') {
-      this.switchScreen(startScreen);
-    }
+    this.showScreen(StartScreen);
   };
 
   handleShowGameScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = [
+    const blocked = [
       'Timer',
       'Grid',
       'NewGameBtnReset',
@@ -66,67 +108,21 @@ export default class App extends BaseComponent {
       'Eraser',
       'Revert',
     ];
-    if (screen !== 'GAME' || blockedSenders.includes(from)) return;
-    console.log('ShowGameScreen');
+    if (screen !== 'GAME' || blocked.includes(from)) return;
 
-    if (!this.children.length) {
-      const gameScreen = new GameScreen({ parcent: this });
-      this.setChildren([gameScreen]);
-      gameScreen.show();
-    } else {
-      const gameScreen = new GameScreen({ parent: this });
-      this.switchScreen(gameScreen);
-    }
+    this.showScreen(GameScreen);
   };
 
   handleShowSettingsScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer', 'SettingsSound', 'SettingsTheme'];
-    if (screen !== 'SETTINGS' || blockedSenders.includes(from)) return;
-    console.log('ShowSettingsScreen');
-    const settingsScreen = new SettingsScreen({ parent: this });
-    if (!this.children.length) {
-      this.setChildren([settingsScreen]);
-      settingsScreen.show();
-    } else {
-      this.switchScreen(settingsScreen);
-    }
+    const blocked = ['Timer', 'SettingsSound', 'SettingsTheme'];
+    if (screen !== 'SETTINGS' || blocked.includes(from)) return;
+
+    this.showScreen(SettingsScreen);
   };
 
   handleShowResultsScreen = ({ screen }, { from } = {}) => {
-    const blockedSenders = ['Timer'];
-    if (screen !== 'RESULTS' || blockedSenders.includes(from)) return;
-    console.log('ShowResultsScreen');
-    const resultsScreen = new ResultsScreen({ parent: this });
-    if (!this.children.length) {
-      this.setChildren([resultsScreen]);
-      resultsScreen.show();
-    } else {
-      this.switchScreen(resultsScreen);
-    }
+    if (screen !== 'RESULTS' || from === 'Timer') return;
+
+    this.showScreen(ResultsScreen);
   };
-
-  switchScreen(screen) {
-    this.children.forEach((child) => {
-      child.hide();
-      const element = child.element;
-      const onTransitionEnd = (e) => {
-        if (e.target === element && e.propertyName === 'opacity') {
-          element.removeEventListener('transitionend', onTransitionEnd);
-          child.remove();
-          requestAnimationFrame(() => {
-            this.setChildren([screen]);
-            requestAnimationFrame(() => {
-              this.children.forEach((child) => child.show());
-            });
-          });
-        }
-      };
-
-      element.addEventListener('transitionend', onTransitionEnd);
-    });
-  }
-
-  onUnmount() {
-    this.unsubscribes?.forEach((u) => u());
-  }
 }
