@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import styles from './Add.module';
 import appStore from '../../../../core/appStore';
 import { dispatch } from '../../../../core/dispatcher';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Add extends BaseComponent {
   constructor(parent) {
@@ -53,6 +54,9 @@ export default class Add extends BaseComponent {
     const count =
       appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
     if (count === 0) this.setClasses('inactive-dark');
+
+    const click = new Audio(soundPanelClick);
+    click.play();
 
     // Обновляем отображение счетчика
     this.childrenComponents[0].setContent(count);

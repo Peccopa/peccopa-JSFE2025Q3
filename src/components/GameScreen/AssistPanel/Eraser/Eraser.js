@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import styles from './Eraser.module';
 import appStore from '../../../../core/appStore';
 import { dispatch } from '../../../../core/dispatcher';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Eraser extends BaseComponent {
   constructor(parent) {
@@ -36,6 +37,9 @@ export default class Eraser extends BaseComponent {
   }
 
   tryActivateEraser() {
+    const click = new Audio(soundPanelClick);
+    click.play();
+
     const state = appStore.getState();
 
     if (state.eraserUsed >= state.eraserLimit) {

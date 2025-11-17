@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import { countPairs } from '@/utils/countPairs';
 import appStore from '@/core/appStore';
 import styles from './Hints.module';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Hints extends BaseComponent {
   constructor(parent) {
@@ -12,7 +13,12 @@ export default class Hints extends BaseComponent {
       parent,
     });
 
+    this.handleClick = this.handleClick.bind(this);
     this.childrenComponents = [];
+
+    this.setListeners({
+      click: this.handleClick,
+    });
 
     // Дочерний компонент для счетчика
     const countComponent = new BaseComponent({
@@ -26,6 +32,42 @@ export default class Hints extends BaseComponent {
 
     // Подписка на store
     this.unsubscribes = appStore.subscribe([this.handleUpdateHintsCount]);
+  }
+
+  handleClick() {
+    const click = new Audio(soundPanelClick);
+    click.play();
+
+    this.root.setClasses('blocked');
+
+    const pairs = countPairs(appStore.getState().grid);
+    const grid = this.root.findChild('GameGrid').children;
+
+    const interval = 600;
+
+    pairs.forEach((pair, index) => {
+      const [a, b] = pair;
+
+      setTimeout(() => {
+        grid[a].setClasses('selected');
+        grid[b].setClasses('selected');
+      }, index * interval);
+
+      setTimeout(
+        () => {
+          grid[a].removeClasses('selected');
+          grid[b].removeClasses('selected');
+        },
+        index * interval + interval * 0.8
+      );
+    });
+
+    // ----------- СНИМАЕМ БЛОК ПОСЛЕ ПОСЛЕДНЕЙ ПАРЫ ----------------
+    const totalTime = (pairs.length - 1) * interval + interval * 0.8;
+
+    setTimeout(() => {
+      this.root.removeClasses('blocked');
+    }, totalTime);
   }
 
   handleUpdateHintsCount = (_, { action, from }) => {

@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import styles from './Reverts.module';
 import appStore from '@/core/appStore';
 import { dispatch } from '@/core/dispatcher';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Reverts extends BaseComponent {
   constructor(parent) {
@@ -36,6 +37,8 @@ export default class Reverts extends BaseComponent {
   }
 
   handleClick() {
+    const click = new Audio(soundPanelClick);
+    click.play();
     this.clickRevert();
   }
 

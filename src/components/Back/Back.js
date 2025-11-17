@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import styles from './Back.module';
 import { dispatch } from '../../core/dispatcher';
 import appStore from '../../core/appStore';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Back extends BaseComponent {
   constructor(parent) {
@@ -21,6 +22,9 @@ export default class Back extends BaseComponent {
   }
 
   handleClick(event) {
+    const click = new Audio(soundPanelClick);
+    click.play();
+
     const prevScreen = appStore.getState().prevScreen;
     dispatch({
       type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,

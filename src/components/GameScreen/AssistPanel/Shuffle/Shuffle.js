@@ -2,6 +2,7 @@ import BaseComponent from '@/core/BaseComponent';
 import styles from './Shuffle.module';
 import appStore from '@/core/appStore';
 import { dispatch } from '@/core/dispatcher';
+import soundPanelClick from '@/assets/sounds/panel-click.mp3';
 
 export default class Shuffle extends BaseComponent {
   constructor(parent) {
@@ -33,11 +34,13 @@ export default class Shuffle extends BaseComponent {
 
     // если счетчик 0 — помечаем неактивным
     if (appStore.getState().shuffleCount === 0) {
-      this.setClasses('inactive');
+      this.setClasses('inactive-dark');
     }
   }
 
   handleClick() {
+    const click = new Audio(soundPanelClick);
+    click.play();
     // защита от многокликов
     if (appStore.getState().shuffleCount === 0) return;
 
@@ -48,9 +51,7 @@ export default class Shuffle extends BaseComponent {
     const count = appStore.getState().shuffleCount;
     this.count.setContent(count);
 
-    if (count === 0) {
-      this.setClasses('inactive-dark');
-    }
+    if (count === 0) this.setClasses('inactive-dark');
   }
 
   onUnmount() {
