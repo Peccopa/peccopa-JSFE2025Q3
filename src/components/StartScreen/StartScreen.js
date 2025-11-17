@@ -4,6 +4,7 @@ import styles from './StartScreen.module';
 import appStore from '../../core/appStore';
 import { dispatch } from '../../core/dispatcher';
 import { constants } from '../../constants/gameConstants';
+import soundMenuClick from '@/assets/sounds/panel-click.mp3';
 
 export default class StartScreen extends BaseComponent {
   constructor(props) {
@@ -140,10 +141,18 @@ export default class StartScreen extends BaseComponent {
 
   // --- HANDLERS ---
   onResumeClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn', event });
   };
 
   onNewGameClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     dispatch({ type: `shuffle_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `revert_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `grid_RESET`, from: 'NewGameBtnReset', event });
@@ -155,18 +164,34 @@ export default class StartScreen extends BaseComponent {
   };
 
   onContinueClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     dispatch({ type: `screen_GAME`, from: 'ContinueBtn', event });
   };
 
   onSettingsClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     dispatch({ type: `screen_SETTINGS`, from: 'SettingsBtn', event });
   };
 
   onResultsClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     dispatch({ type: `screen_RESULTS`, from: 'ResultsBtn', event });
   };
 
   onChangeModeClick = (event) => {
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundMenuClick);
+      click.play();
+    }
     const modes = constants.modes;
     const currentMode = appStore.getState().gameMode;
     const nextMode = modes[(modes.indexOf(currentMode) + 1) % modes.length];

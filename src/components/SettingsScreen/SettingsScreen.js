@@ -4,6 +4,7 @@ import { dispatch } from '../../core/dispatcher';
 import styles from './SettingsScreen.module';
 import Back from '../Back/Back';
 import appStore from '../../core/appStore';
+import soundMenuClick from '@/assets/sounds/panel-click.mp3';
 
 export default class SettingsScreen extends BaseComponent {
   constructor(parent) {
@@ -33,12 +34,17 @@ export default class SettingsScreen extends BaseComponent {
       content: `SOUND: ${appStore.getState().sound}`,
       parent: container,
       listeners: {
-        click: (event) =>
+        click: (event) => {
           dispatch({
             type: `sound_TOGGLE`,
             from: 'SettingsSound',
             event,
-          }),
+          });
+          if (appStore.getState().sound === 'ON') {
+            const click = new Audio(soundMenuClick);
+            click.play();
+          }
+        },
       },
     });
 
@@ -47,12 +53,17 @@ export default class SettingsScreen extends BaseComponent {
       content: `THEME: ${appStore.getState().theme}`,
       parent: container,
       listeners: {
-        click: (event) =>
+        click: (event) => {
+          if (appStore.getState().sound === 'ON') {
+            const click = new Audio(soundMenuClick);
+            click.play();
+          }
           dispatch({
             type: `theme_TOGGLE`,
             from: 'SettingsTheme',
             event,
-          }),
+          });
+        },
       },
     });
 
