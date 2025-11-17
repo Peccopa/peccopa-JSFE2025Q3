@@ -17,8 +17,8 @@
     transition: all 0.2s ease-in-out;
 
     &:active {
-      transform: translateY(0);
-      box-shadow: 0 1px 1.5px rgb(0 0 0 / 10%);
+      transform: translateY(0) !important;
+      box-shadow: 0 1px 1.5px rgb(0 0 0 / 10%) !important;
     }
 
     @media (width <= $bigmob-width) {

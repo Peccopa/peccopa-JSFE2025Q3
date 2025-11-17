@@ -87,7 +87,10 @@ export default class StartScreen extends BaseComponent {
     const continueGame = new Title({
       element: 'h2',
       content: `CONTINUE`,
-      classes: appStore.getState().hasSave ? [] : styles.disabled,
+      classes:
+        Object.keys(appStore.getState().saveGame).length === 0
+          ? styles.disabled
+          : [],
       listeners: {
         click: this.onContinueClick,
       },

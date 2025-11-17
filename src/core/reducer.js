@@ -93,6 +93,12 @@ export function appReducer(state, signal) {
         shuffleCount: state.shuffleCount - 1,
       };
 
+    case 'save_GAME':
+      return {
+        ...state,
+        saveGame: state,
+      };
+
     default:
       return state;
   }

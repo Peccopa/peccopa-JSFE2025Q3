@@ -109,6 +109,7 @@ export default class App extends BaseComponent {
       'Revert',
       'Shuffle',
       'Reset',
+      'SaveGame',
     ];
     if (screen !== 'GAME' || blocked.includes(from)) return;
 

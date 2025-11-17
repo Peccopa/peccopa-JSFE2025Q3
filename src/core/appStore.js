@@ -4,7 +4,7 @@ const initial = {
   gameMode: 'CLASSIC',
   screen: 'START',
   prevScreen: 'START',
-  hasSave: false,
+  saveGame: {},
   time: 0,
   sound: 'ON',
   theme: 'LIGHT',
