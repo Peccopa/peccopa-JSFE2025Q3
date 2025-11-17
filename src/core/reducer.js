@@ -96,7 +96,17 @@ export function appReducer(state, signal) {
     case 'save_GAME':
       return {
         ...state,
-        saveGame: state,
+        saveGame: structuredClone(state),
+        sound: state.sound,
+        theme: state.theme,
+      };
+
+    case 'continue_GAME':
+      return {
+        ...structuredClone(state.saveGame),
+        saveGame: structuredClone(state.saveGame),
+        sound: state.sound,
+        theme: state.theme,
       };
 
     default:

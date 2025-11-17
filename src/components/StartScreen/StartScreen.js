@@ -166,12 +166,14 @@ export default class StartScreen extends BaseComponent {
     dispatch({ type: `screen_GAME`, from: 'NewGameBtn', event });
   };
 
-  onContinueClick = (event) => {
+  onContinueClick = () => {
     if (appStore.getState().sound === 'ON') {
       const click = new Audio(soundMenuClick);
       click.play();
     }
-    dispatch({ type: `screen_GAME`, from: 'ContinueBtn', event });
+    dispatch({ type: `continue_GAME`, from: 'ContinueIngame' });
+    dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn' });
+    dispatch({ type: 'prevScreen_RESET', from: 'Reset', prevScreen: 'START' });
   };
 
   onSettingsClick = (event) => {
