@@ -17,7 +17,7 @@ const initial = {
   addNumsUsed: 0,
 
   eraser: 'OFF',
-  eraserLimit: 99,
+  eraserLimit: 5,
   eraserUsed: 0,
 
   revertCount: 1,

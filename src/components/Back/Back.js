@@ -28,6 +28,7 @@ export default class Back extends BaseComponent {
     }
 
     const prevScreen = appStore.getState().prevScreen;
+
     dispatch({
       type: `screen_${prevScreen === 'GAME' ? 'GAME' : 'START'}`,
       from: 'Back',

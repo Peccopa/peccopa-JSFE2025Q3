@@ -1,6 +1,5 @@
 export function appReducer(state, signal) {
   const { type } = signal;
-
   // Смена экрана
   if (type.startsWith('screen_')) {
     const newState = {
@@ -25,6 +24,8 @@ export function appReducer(state, signal) {
 
     case 'timer_TICK':
       return { ...state, time: state.time + 1 };
+    case 'prevScreen_RESET':
+      return { ...state, prevScreen: signal.prevScreen };
     case 'timer_RESET':
       return { ...state, time: 0 };
     case 'revert_RESET':
