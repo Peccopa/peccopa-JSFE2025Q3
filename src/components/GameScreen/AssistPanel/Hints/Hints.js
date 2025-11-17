@@ -35,11 +35,6 @@ export default class Hints extends BaseComponent {
   }
 
   handleClick() {
-    if (appStore.getState().sound === 'ON') {
-      const click = new Audio(soundPanelClick);
-      click.play();
-    }
-
     this.root.setClasses('blocked');
 
     const pairs = countPairs(appStore.getState().grid);
@@ -51,6 +46,10 @@ export default class Hints extends BaseComponent {
       const [a, b] = pair;
 
       setTimeout(() => {
+        if (appStore.getState().sound === 'ON') {
+          const click = new Audio(soundPanelClick);
+          click.play();
+        }
         grid[a].setClasses('selected');
         grid[b].setClasses('selected');
       }, index * interval);

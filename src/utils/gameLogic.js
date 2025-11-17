@@ -2,129 +2,103 @@ import selectSound from '../assets/sounds/select.mp3';
 import deselectSound from '../assets/sounds/deselect.mp3';
 import successSound from '../assets/sounds/success.mp3';
 
-// cellState = { id, value, selected: false, active: true }
+const COLS = 9; // ширина грида для вертикальной проверки
 
-export default function gameLogic(event, appStoreCopy) {
-  const state = appStoreCopy;
-  const cell = event.target;
-  const cellId = cell?.dataset?.id;
+export default function gameLogic(event, state) {
+  const cellEl = event.target;
+  const cellId = cellEl?.dataset?.id;
   if (cellId == null) return state;
 
-  const cellState = state.grid.find((e) => String(cellId) === String(e.id));
-  if (!cellState) return state;
+  const cell = state.grid.find((c) => String(c.id) === String(cellId));
+  if (!cell || !cell.active) return state;
 
-  handleSelection(state, cellState);
-
+  handleSelection(state, cell);
   return state;
 }
 
-function handleSelection(state, cellState) {
-  const firstSelected = state.grid.find((c) => c.selected && c !== cellState);
+function handleSelection(state, cell) {
+  const firstSelected = state.grid.find((c) => c.selected && c !== cell);
 
-  if (!firstSelected || cellState.selected) {
-    cellState.selected
-      ? deselectCell(state, cellState)
-      : selectCell(state, cellState);
+  if (!firstSelected || cell.selected) {
+    cell.selected ? deselectCell(state, cell) : selectCell(state, cell);
   } else {
-    checkPair(state, firstSelected, cellState);
+    checkPair(state, firstSelected, cell, state);
   }
 }
 
-function selectCell(state, cellState) {
-  cellState.selected = true;
+function selectCell(state, cell) {
+  cell.selected = true;
   playSound(state, selectSound);
 }
 
-function deselectCell(state, cellState) {
-  cellState.selected = false;
+function deselectCell(state, cell) {
+  cell.selected = false;
   playSound(state, deselectSound);
 }
 
 function playSound(state, soundFile) {
   if (state.sound === 'ON') {
     const audio = new Audio(soundFile);
-    audio
-      .play()
-      .catch((err) => console.error('Ошибка воспроизведения звука:', err));
+    audio.play().catch(() => {});
   }
 }
 
-function checkPair(state, firstCell, secondCell) {
-  const firstIndex = state.grid.indexOf(firstCell);
-  const secondIndex = state.grid.indexOf(secondCell);
-  const firstValue = firstCell.value;
-  const secondValue = secondCell.value;
+function checkPair(state, first, second) {
+  const firstIdx = state.grid.indexOf(first);
+  const secondIdx = state.grid.indexOf(second);
 
-  const cols = 9; // ширина грида
-
-  let pathClear = false;
-
-  if (firstIndex === secondIndex) return;
-
-  const firstRow = Math.floor(firstIndex / cols);
-  const secondRow = Math.floor(secondIndex / cols);
-
-  const firstCol = firstIndex % cols;
-  const secondCol = secondIndex % cols;
-
-  if (firstRow === secondRow) {
-    // Горизонталь: проверяем все клетки между
-    const start = Math.min(firstIndex, secondIndex) + 1;
-    const end = Math.max(firstIndex, secondIndex);
-    pathClear = state.grid.slice(start, end).every((c) => c.value === '');
-  } else if (firstCol === secondCol) {
-    // Вертикаль: проверяем все клетки между
-    const startRow = Math.min(firstRow, secondRow) + 1;
-    const endRow = Math.max(firstRow, secondRow);
-    pathClear = true;
-    for (let r = startRow; r < endRow; r++) {
-      const idx = r * cols + firstCol;
-      if (state.grid[idx]?.value !== '') {
-        pathClear = false;
-        break;
-      }
-    }
-  } else if (Math.abs(firstRow - secondRow) === 1) {
-    // Проверка перехода через границу строк (последняя клетка одной строки и первая другой)
-    const topIndex = Math.min(firstIndex, secondIndex);
-    const bottomIndex = Math.max(firstIndex, secondIndex);
-
-    const topRowEnd = Math.floor(topIndex / cols) * cols + (cols - 1);
-    const bottomRowStart = Math.floor(bottomIndex / cols) * cols;
-
-    const part1 = state.grid.slice(topIndex + 1, topRowEnd + 1);
-    const part2 = state.grid.slice(bottomRowStart, bottomIndex);
-
-    pathClear = [...part1, ...part2].every((c) => c.value === '');
+  if (!isPathClear(state.grid, firstIdx, secondIdx)) {
+    [first, second].forEach((c) => (c.selected = false));
+    playSound(state, deselectSound);
+    return;
   }
 
-  // Проверка на валидную пару
-  const isValidPair =
-    firstValue === secondValue || // одинаковые числа
-    firstValue + secondValue === 10 || // сумма 10
-    (firstValue === 5 && secondValue === 5); // двойная пятёрка бонус
+  const isPair =
+    first.value === second.value ||
+    first.value + second.value === 10 ||
+    (first.value === 5 && second.value === 5);
 
-  if (pathClear && isValidPair) {
-    // Убираем числа из грида
-    [firstCell, secondCell].forEach((c) => {
+  if (isPair) {
+    [first, second].forEach((c) => {
       c.value = '';
       c.selected = false;
       c.active = false;
     });
 
-    // Начисление очков
-    if (firstValue === 5 && secondValue === 5) {
-      state.score += 3;
-    } else if (firstValue + secondValue === 10) {
-      state.score += 2;
-    } else {
-      state.score += 1;
-    }
+    if (first.value === 5 && second.value === 5) state.score += 3;
+    else if (first.value + second.value === 10) state.score += 2;
+    else state.score += 1;
 
     playSound(state, successSound);
   } else {
-    // Невалидная пара — снимаем выделение
-    [firstCell, secondCell].forEach((c) => (c.selected = false));
+    [first, second].forEach((c) => (c.selected = false));
     playSound(state, deselectSound);
   }
+}
+
+// проверка прямого пути между индексами
+function isPathClear(grid, idxA, idxB) {
+  const minIdx = Math.min(idxA, idxB);
+  const maxIdx = Math.max(idxA, idxB);
+
+  const colA = idxA % COLS;
+  const colB = idxB % COLS;
+
+  // Горизонталь: любой индекс между min и max
+  if (colA !== colB) {
+    for (let i = minIdx + 1; i < maxIdx; i++) {
+      if (grid[i]?.value !== '') return false;
+    }
+    return true;
+  }
+
+  // Вертикаль: те же индексы по колонке
+  if (colA === colB) {
+    for (let i = minIdx + COLS; i < maxIdx; i += COLS) {
+      if (grid[i]?.value !== '') return false;
+    }
+    return true;
+  }
+
+  return false; // диагонали не считаем
 }
