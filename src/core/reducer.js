@@ -35,6 +35,8 @@ export function appReducer(state, signal) {
       return { ...state, addNumsUsed: 0 };
     case 'eraser_RESET':
       return { ...state, eraserUsed: 0 };
+    case 'shuffle_RESET':
+      return { ...state, shuffleCount: 5 };
     case 'grid_RESET':
       return { ...state, grid: [] };
     case 'sound_TOGGLE':
@@ -83,6 +85,11 @@ export function appReducer(state, signal) {
         revertCount: 0,
         grid: [...state.revertGrid],
         score: state.revertScore,
+      };
+    case 'shuffle_USE':
+      return {
+        ...state,
+        shuffleCount: state.shuffleCount - 1,
       };
 
     default:

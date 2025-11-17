@@ -1,4 +1,4 @@
-import appStore from '../core/appStore';
+// import appStore from '../core/appStore';
 
 export function countPairs(grid) {
   const COLS = 9;
@@ -70,7 +70,7 @@ export function countPairs(grid) {
     }
   }
 
-  console.log(appStore.getState().grid);
-  console.log(allPairs);
+  // console.log(appStore.getState().grid);
+  // console.log(allPairs);
   return allPairs;
 }

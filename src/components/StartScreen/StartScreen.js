@@ -144,6 +144,7 @@ export default class StartScreen extends BaseComponent {
   };
 
   onNewGameClick = (event) => {
+    dispatch({ type: `shuffle_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `revert_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `grid_RESET`, from: 'NewGameBtnReset', event });
     dispatch({ type: `score_RESET`, from: 'NewGameBtn', event });

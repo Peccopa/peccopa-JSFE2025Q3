@@ -6,6 +6,7 @@ import createGrid from '../../../utils/createGrid';
 import appStore from '../../../core/appStore';
 import gameLogic from '../../../utils/gameLogic';
 import eraseSound from '@/assets/sounds/deselect.mp3';
+import shuffleGridValues from '../../../utils/shuffleGridValues';
 
 export default class GameGrid extends BaseComponent {
   constructor(parent) {
@@ -35,14 +36,33 @@ export default class GameGrid extends BaseComponent {
       this.handleCellClick,
       this.handleAddCellsInGrid,
       this.handleUseRevert,
+      this.handleUseShuffle,
     ]);
 
     this.getGrid();
   }
 
+  handleUseShuffle = (state, { action }) => {
+    if (action === 'UseShuffle') {
+      console.log('handleUseShuffle');
+      [...this.children].forEach((e) => e.remove());
+      const grid = shuffleGridValues(state.grid);
+      grid.forEach((c) => (c.selected = false));
+      dispatch({
+        type: 'grid_UPDATE',
+        from: 'Grid',
+        action: 'GridUpdateWithShuffle',
+        grid,
+      });
+      const children = this?.children;
+      children.forEach((c, i) => {
+        if (!grid[i].active) c.setClasses('inactive');
+      });
+    }
+  };
+
   handleUseRevert = (state, { action }) => {
     if (action === 'UseRevert') {
-      console.log(appStore.getState());
       console.log('handleUseRevert');
       [...this.children].forEach((e) => e.remove());
       const grid = state.grid;
@@ -124,7 +144,11 @@ export default class GameGrid extends BaseComponent {
   };
 
   handleAddCellsInGrid = (_, { from, action, grid }) => {
-    if (from === 'Add' || action === 'GridUpdateWithRevert') {
+    if (
+      from === 'Add' ||
+      action === 'GridUpdateWithRevert' ||
+      action === 'GridUpdateWithShuffle'
+    ) {
       this.root.setClasses('blocked');
       const newIndexes = grid
         .map((e, i) => (!this.children[i] ? i : null))
@@ -154,10 +178,13 @@ export default class GameGrid extends BaseComponent {
 
         this.setChildren([cell]);
 
-        if (action !== 'GridUpdateWithRevert') {
-          setTimeout(addNext, 10);
-        } else {
+        if (
+          action === 'GridUpdateWithRevert' ||
+          action === 'GridUpdateWithShuffle'
+        ) {
           addNext();
+        } else {
+          setTimeout(addNext, 10);
         }
       };
 

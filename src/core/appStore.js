@@ -23,6 +23,8 @@ const initial = {
   revertCount: 1,
   revertGrid: [],
   revertScore: 0,
+
+  shuffleCount: 5,
 };
 
 const appStore = new Store(initial);
