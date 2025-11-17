@@ -55,8 +55,10 @@ export default class Add extends BaseComponent {
       appStore.getState().addNumsLimit - appStore.getState().addNumsUsed;
     if (count === 0) this.setClasses('inactive-dark');
 
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
 
     // Обновляем отображение счетчика
     this.childrenComponents[0].setContent(count);

@@ -35,8 +35,10 @@ export default class Hints extends BaseComponent {
   }
 
   handleClick() {
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
 
     this.root.setClasses('blocked');
 
@@ -72,6 +74,7 @@ export default class Hints extends BaseComponent {
 
   handleUpdateHintsCount = (_, { action, from }) => {
     if (
+      action === 'GridUpdateWithShuffle' ||
       action === 'UpdateGrid' ||
       action === 'UpdateEraseCount' ||
       action === 'OneUpdateGrid' ||

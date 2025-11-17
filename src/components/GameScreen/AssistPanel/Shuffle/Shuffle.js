@@ -39,8 +39,10 @@ export default class Shuffle extends BaseComponent {
   }
 
   handleClick() {
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
     // защита от многокликов
     if (appStore.getState().shuffleCount === 0) return;
 

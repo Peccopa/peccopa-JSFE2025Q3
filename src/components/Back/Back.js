@@ -22,8 +22,10 @@ export default class Back extends BaseComponent {
   }
 
   handleClick(event) {
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
 
     const prevScreen = appStore.getState().prevScreen;
     dispatch({

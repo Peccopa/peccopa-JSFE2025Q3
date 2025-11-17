@@ -37,8 +37,10 @@ export default class Eraser extends BaseComponent {
   }
 
   tryActivateEraser() {
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
 
     const state = appStore.getState();
 

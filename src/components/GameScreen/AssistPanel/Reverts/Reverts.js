@@ -37,8 +37,10 @@ export default class Reverts extends BaseComponent {
   }
 
   handleClick() {
-    const click = new Audio(soundPanelClick);
-    click.play();
+    if (appStore.getState().sound === 'ON') {
+      const click = new Audio(soundPanelClick);
+      click.play();
+    }
     this.clickRevert();
   }
 
