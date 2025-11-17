@@ -1,0 +1,827 @@
+/*!*************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/StartScreen/StartScreen.module.scss ***!
+  \*************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!***********************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/GameScreen.module.scss ***!
+  \***********************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/AssistPanel.module.scss ***!
+  \************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Add/Add.module.scss ***!
+  \********************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!**************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Eraser/Eraser.module.scss ***!
+  \**************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Hints/Hints.module.scss ***!
+  \************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Reverts/Reverts.module.scss ***!
+  \****************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Shuffle/Shuffle.module.scss ***!
+  \****************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!**************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/ControlPanel.module.scss ***!
+  \**************************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/InfoPanel/InfoPanel.module.scss ***!
+  \********************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!*******************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/GameGrid/Cell/Cell.module.scss ***!
+  \*******************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!***********************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/Back/Back.module.scss ***!
+  \***********************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!*******************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/SettingsScreen/SettingsScreen.module.scss ***!
+  \*******************************************************************************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!*****************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/styles/global.scss ***!
+  \*****************************************************************************************************************/
+@import url(https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap);
+/*!*************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/Title/Title.module.scss ***!
+  \*************************************************************************************************************************************************************/
+.src-components-Title-h1 {
+  display: block;
+}
+
+.src-components-Title-h2 {
+  display: block;
+}
+/*!*****************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/StartScreen/StartScreen.module.scss (1) ***!
+  \*****************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-StartScreen-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  width: 36rem;
+  min-height: 36rem;
+  padding: 3rem;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.45);
+}
+
+.src-components-StartScreen-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.src-components-StartScreen-container h2,
+.src-components-StartScreen-container a {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-StartScreen-container h2:hover,
+  .src-components-StartScreen-container a:hover {
+    opacity: 0.75;
+  }
+}
+
+.src-components-StartScreen-disabled {
+  pointer-events: none;
+  opacity: 0.2;
+}
+/*!***************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/GameScreen.module.scss (1) ***!
+  \***************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.45);
+}
+@media (width <= 640px) {
+  .src-components-GameScreen-screen {
+    gap: 2rem;
+    padding: 1rem;
+  }
+}
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/AssistPanel.module.scss (1) ***!
+  \****************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-panel {
+  display: flex;
+  gap: 1rem;
+}
+.src-components-GameScreen-AssistPanel-panel div {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--color-shadow-3);
+  background: var(--color-shadow-2);
+  transition: all 0.3 ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-panel div:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+@media (width <= 640px) {
+  .src-components-GameScreen-AssistPanel-panel {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+/*!************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Add/Add.module.scss (1) ***!
+  \************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-Add-add {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.1s ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-Add-add:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+.src-components-GameScreen-AssistPanel-Add-add .src-components-GameScreen-AssistPanel-Add-count {
+  transform: rotate(10deg);
+  aspect-ratio: 1/1;
+  width: 2.8rem;
+  background-color: var(--color-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-AssistPanel-Add-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!******************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Eraser/Eraser.module.scss (1) ***!
+  \******************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-Eraser-eraser {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-Eraser-eraser:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+.src-components-GameScreen-AssistPanel-Eraser-eraser .src-components-GameScreen-AssistPanel-Eraser-count {
+  transform: rotate(-5deg);
+  width: 2.2rem;
+  background-color: var(--color-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-AssistPanel-Eraser-eraser:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!****************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Hints/Hints.module.scss (1) ***!
+  \****************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-Hints-hints {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-Hints-hints:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+.src-components-GameScreen-AssistPanel-Hints-hints .src-components-GameScreen-AssistPanel-Hints-count {
+  transform: rotate(3deg);
+  aspect-ratio: 1/1;
+  width: 2.8rem;
+  background-color: var(--color-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-AssistPanel-Hints-hints:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!********************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Reverts/Reverts.module.scss (1) ***!
+  \********************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-Reverts-reverts {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-Reverts-reverts:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+.src-components-GameScreen-AssistPanel-Reverts-reverts .src-components-GameScreen-AssistPanel-Reverts-count {
+  width: 1.5rem;
+  background-color: var(--color-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-AssistPanel-Reverts-reverts:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!********************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/AssistPanel/Shuffle/Shuffle.module.scss (1) ***!
+  \********************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-AssistPanel-Shuffle-shuffle {
+  display: flex;
+  gap: 0.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.src-components-GameScreen-AssistPanel-Shuffle-shuffle:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+.src-components-GameScreen-AssistPanel-Shuffle-shuffle .src-components-GameScreen-AssistPanel-Shuffle-count {
+  transform: rotate(-6deg);
+  width: 2.2rem;
+  background-color: var(--color-light);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-AssistPanel-Shuffle-shuffle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!******************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/ControlPanel.module.scss (1) ***!
+  \******************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-ControlPanel-panel {
+  display: flex;
+  gap: 1rem;
+}
+.src-components-GameScreen-ControlPanel-panel div {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--color-shadow-3);
+  font-weight: bold;
+  background: var(--color-shadow-1);
+  transition: all 0.2s ease-in-out;
+}
+.src-components-GameScreen-ControlPanel-panel div:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1) !important;
+}
+@media (width <= 640px) {
+  .src-components-GameScreen-ControlPanel-panel div {
+    min-width: auto;
+    font-size: 1.4rem;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-ControlPanel-panel div:hover {
+    transform: translateY(-1px);
+    background-color: var(--color-shadow-2);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!*******************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/Settings/Settings.module.scss ***!
+  \*******************************************************************************************************************************************************************************************/
+.src-components-GameScreen-ControlPanel-Settings-settings {
+  display: block;
+}
+/*!*******************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/Continue/Continue.module.scss ***!
+  \*******************************************************************************************************************************************************************************************/
+.src-components-GameScreen-ControlPanel-Continue-continue {
+  display: block;
+}
+/*!*************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/Reset/Reset.module.scss ***!
+  \*************************************************************************************************************************************************************************************/
+.src-components-GameScreen-ControlPanel-Reset-reset {
+  display: block;
+}
+/*!*******************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/ControlPanel/SaveGame/SaveGame.module.scss ***!
+  \*******************************************************************************************************************************************************************************************/
+.src-components-GameScreen-ControlPanel-SaveGame-save {
+  display: block;
+}
+/*!************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/InfoPanel/InfoPanel.module.scss (1) ***!
+  \************************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-InfoPanel-panel {
+  display: flex;
+  gap: 1rem;
+}
+.src-components-GameScreen-InfoPanel-panel div {
+  transform: translateY(-1px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--color-shadow-3);
+  font-weight: bold;
+  background-color: var(--color-shadow-2);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+}
+/*!********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/InfoPanel/Mode/Mode.module.scss ***!
+  \********************************************************************************************************************************************************************************/
+.src-components-GameScreen-InfoPanel-Mode-mode {
+  display: block;
+}
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/InfoPanel/Score/Score.module.scss ***!
+  \**********************************************************************************************************************************************************************************/
+.src-components-GameScreen-InfoPanel-Score-points {
+  display: block;
+}
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/InfoPanel/Timer/Timer.module.scss ***!
+  \**********************************************************************************************************************************************************************************/
+.src-components-GameScreen-InfoPanel-Timer-timer {
+  display: block;
+}
+/*!******************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/GameGrid/GameGrid.module.scss ***!
+  \******************************************************************************************************************************************************************************/
+.src-components-GameScreen-GameGrid-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 40rem;
+}
+/*!***********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/GameScreen/GameGrid/Cell/Cell.module.scss (1) ***!
+  \***********************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-GameScreen-GameGrid-Cell-cell {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-shadow-3);
+  font-weight: bold;
+  background: var(--color-shadow-1);
+  transition: all 0.1s ease-in-out;
+}
+.src-components-GameScreen-GameGrid-Cell-cell:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-GameScreen-GameGrid-Cell-cell:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+  }
+}
+/*!***************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/Back/Back.module.scss (1) ***!
+  \***************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-Back-back {
+  cursor: pointer;
+  margin-top: 4rem;
+  font-weight: bold;
+  color: var(--color-dark);
+  transition: all 0.3s ease-in-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-Back-back:hover {
+    transform: translateY(1px);
+    opacity: 0.5;
+  }
+}
+/*!***********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/SettingsScreen/SettingsScreen.module.scss (1) ***!
+  \***********************************************************************************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+.src-components-SettingsScreen-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 36rem;
+  min-height: 36rem;
+  margin: 1rem;
+  padding: 3rem;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.45);
+}
+@media (width <= 640px) {
+  .src-components-SettingsScreen-screen {
+    gap: 1rem;
+    padding: 1rem;
+  }
+}
+
+.src-components-SettingsScreen-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.src-components-SettingsScreen-container h2,
+.src-components-SettingsScreen-container a {
+  cursor: pointer;
+  min-width: 18.2rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .src-components-SettingsScreen-container h2:hover,
+  .src-components-SettingsScreen-container a:hover {
+    opacity: 0.75;
+  }
+}
+/*!*****************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/ResultsScreen/ResultsScreen.module.scss ***!
+  \*****************************************************************************************************************************************************************************/
+.src-components-ResultsScreen-screen {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  min-height: 72rem;
+  background-color: teal;
+}
+/*!*********************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/sass-loader/dist/cjs.js!./src/components/App/App.module.scss ***!
+  \*********************************************************************************************************************************************************/
+.src-components-App-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 1rem;
+  transition: all 0.3s ease-in-out;
+}
+/*!*********************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/styles/global.scss (1) ***!
+  \*********************************************************************************************************************/
+:root {
+  --font-main: Cinzel, Roboto, verdana, sans-serif;
+  --text-main: 16pxpx;
+  --color-dark: #000;
+  --color-light: #fff;
+  --color-shadow-1: #eff0f1;
+  --color-shadow-2: #c9ced1;
+  --color-shadow-3: #52545c;
+}
+
+[data-theme=DARK] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}
+
+*,
+*::before,
+*::after {
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 10px;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: "Cinzel", "Roboto", verdana, sans-serif;
+  font-size: 16px;
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+button {
+  border: none;
+}
+
+img {
+  user-select: none;
+  display: block;
+  -webkit-user-drag: none;
+}
+
+.hidden {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s;
+}
+
+.visible {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0s;
+}
+
+.selected {
+  transform: translateY(-1px);
+  background-color: var(--color-shadow-2);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+}
+
+.selected-hint {
+  transform: translateY(-1px);
+  background-color: var(--color-light) !important;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+}
+
+.eraser-mode {
+  cursor: crosshair;
+}
+
+.eraser-mode-none {
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.eraser-mode-all {
+  pointer-events: all;
+  cursor: cell;
+  transition: all 0.3s ease-in-out;
+}
+
+.blocked {
+  pointer-events: none;
+}
+
+.inactive {
+  pointer-events: none;
+  background-color: var(--color-shadow-2);
+}
+
+.inactive-dark {
+  pointer-events: none;
+  background-color: var(--color-shadow-3) !important;
+}
+
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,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Q0U7RUFHQTtFQUNBO0FGcURGOztBRWhEQTtFQUNFO0FGbURGOztBRWhEQTtFQUNFO0VBQ0E7QUZtREY7O0FFaERBO0VBQ0U7RUFDQTtBRm1ERixDIiwic291cmNlcyI6WyJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvVGl0bGUvVGl0bGUubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL3N0eWxlcy9fdmFyaWFibGVzLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvU3RhcnRTY3JlZW4vU3RhcnRTY3JlZW4ubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvR2FtZVNjcmVlbi9HYW1lU2NyZWVuLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vQXNzaXN0UGFuZWwvQXNzaXN0UGFuZWwubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvR2FtZVNjcmVlbi9Bc3Npc3RQYW5lbC9BZGQvQWRkLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vQXNzaXN0UGFuZWwvRXJhc2VyL0VyYXNlci5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0Fzc2lzdFBhbmVsL0hpbnRzL0hpbnRzLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vQXNzaXN0UGFuZWwvUmV2ZXJ0cy9SZXZlcnRzLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vQXNzaXN0UGFuZWwvU2h1ZmZsZS9TaHVmZmxlLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vQ29udHJvbFBhbmVsL0NvbnRyb2xQYW5lbC5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0NvbnRyb2xQYW5lbC9TZXR0aW5ncy9TZXR0aW5ncy5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0NvbnRyb2xQYW5lbC9Db250aW51ZS9Db250aW51ZS5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0NvbnRyb2xQYW5lbC9SZXNldC9SZXNldC5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0NvbnRyb2xQYW5lbC9TYXZlR2FtZS9TYXZlR2FtZS5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9HYW1lU2NyZWVuL0luZm9QYW5lbC9JbmZvUGFuZWwubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvR2FtZVNjcmVlbi9JbmZvUGFuZWwvTW9kZS9Nb2RlLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vSW5mb1BhbmVsL1Njb3JlL1Njb3JlLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vSW5mb1BhbmVsL1RpbWVyL1RpbWVyLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL0dhbWVTY3JlZW4vR2FtZUdyaWQvR2FtZUdyaWQubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvR2FtZVNjcmVlbi9HYW1lR3JpZC9DZWxsL0NlbGwubW9kdWxlLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL2NvbXBvbmVudHMvQmFjay9CYWNrLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL1NldHRpbmdzU2NyZWVuL1NldHRpbmdzU2NyZWVuLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9jb21wb25lbnRzL1Jlc3VsdHNTY3JlZW4vUmVzdWx0c1NjcmVlbi5tb2R1bGUuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvY29tcG9uZW50cy9BcHAvQXBwLm1vZHVsZS5zY3NzIiwid2VicGFjazovL3BlY2NvcGEtanNmZTIwMjVxMy8uL3NyYy9zdHlsZXMvZ2xvYmFsLnNjc3MiLCJ3ZWJwYWNrOi8vcGVjY29wYS1qc2ZlMjAyNXEzLy4vc3JjL3N0eWxlcy9fcmVzZXQuc2NzcyIsIndlYnBhY2s6Ly9wZWNjb3BhLWpzZmUyMDI1cTMvLi9zcmMvc3R5bGVzL19zdGF0ZXMuc2NzcyJdLCJzb3VyY2VzQ29udGVudCI6WyIuaDEge1xuICBkaXNwbGF5OiBibG9jaztcbn1cblxuLmgyIHtcbiAgZGlzcGxheTogYmxvY2s7XG59XG4iLCJAaW1wb3J0ICdodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2NzczI/ZmFtaWx5PUNpbnplbDp3Z2h0QDQwMDs3MDAmZmFtaWx5PUxpYnJlK0Jhc2tlcnZpbGxlOndnaHRANDAwOzcwMCZkaXNwbGF5PXN3YXAnO1xuXG4vLyA9PT0g0J7RgdC90L7QstC90YvQtSDQv9C10YDQtdC80LXQvdC90YvQtSA9PT1cbiRmb250LW1haW46ICdDaW56ZWwnLCAnUm9ib3RvJywgdmVyZGFuYSwgc2Fucy1zZXJpZjtcbiR0ZXh0LW1haW46IDE2cHg7XG5cbi8vID09PSDQptCy0LXRgtCwINC/0L4g0YPQvNC+0LvRh9Cw0L3QuNGOIChsaWdodCB0aGVtZSkgPT09XG4kY29sb3ItZGFyazogIzAwMDtcbiRjb2xvci1saWdodDogI2ZmZjtcbiRjb2xvci1zaGFkb3ctMTogI2VmZjBmMTtcbiRjb2xvci1zaGFkb3ctMjogI2M5Y2VkMTtcbiRjb2xvci1zaGFkb3ctMzogIzUyNTQ1YztcblxuLy8gPT09INCi0L7Rh9C60Lgg0LHRgNC10LnQutC/0L7QuNC90YLQvtCyID09PVxuJGRza3RvcC13aWR0aDogMTI4MHB4O1xuJGJpZ3RhYi13aWR0aDogOTYwcHg7XG4kdGFibGV0LXdpZHRoOiA3NjhweDtcbiRiaWdtb2Itd2lkdGg6IDY0MHB4O1xuJG1pZG1vYi13aWR0aDogNDgwcHg7XG4kbW9iaWxlLXdpZHRoOiAzODBweDtcblxuLy8gPT09IENTUy3Qv9C10YDQtdC80LXQvdC90YvQtSDQtNC70Y8g0YLQtdC80YsgPT09XG46cm9vdCB7XG4gIC0tZm9udC1tYWluOiAjeyRmb250LW1haW59O1xuICAtLXRleHQtbWFpbjogI3skdGV4dC1tYWlufXB4O1xuICAtLWNvbG9yLWRhcms6ICN7JGNvbG9yLWRhcmt9O1xuICAtLWNvbG9yLWxpZ2h0OiAjeyRjb2xvci1saWdodH07XG4gIC0tY29sb3Itc2hhZG93LTE6ICN7JGNvbG9yLXNoYWRvdy0xfTtcbiAgLS1jb2xvci1zaGFkb3ctMjogI3skY29sb3Itc2hhZG93LTJ9O1xuICAtLWNvbG9yLXNoYWRvdy0zOiAjeyRjb2xvci1zaGFkb3ctM307XG59XG5cbi8vID09PSDQotGR0LzQvdCw0Y8g0YLQtdC80LAgPT09XG5bZGF0YS10aGVtZT0nREFSSyddIHtcbiAgLS1jb2xvci1kYXJrOiAjYzlkMWQ5OyAvLyDQvtGB0L3QvtCy0L3QvtC5INGC0LXQutGB0YJcbiAgLS1jb2xvci1saWdodDogIzBkMTExNzsgLy8g0YTQvtC9XG4gIC0tY29sb3Itc2hhZG93LTE6ICMxNjFiMjI7IC8vINC70LXQs9C60LjQtSDRgtC10L3QuCAvINC60LDRgNGC0YtcbiAgLS1jb2xvci1zaGFkb3ctMjogIzIxMjYyZDsgLy8g0LHQvtC70LXQtSDRgtGR0LzQvdGL0LUg0L/QsNC90LXQu9C4XG4gIC0tY29sb3Itc2hhZG93LTM6ICMzMDM2M2Q7IC8vINCw0LrRhtC10L3RgtGLLCDQs9GA0LDQvdC40YbRi1xufVxuIiwiQHVzZSAnLi4vLi4vc3R5bGVzL3ZhcmlhYmxlcycgYXMgKjtcblxuLnNjcmVlbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGdhcDogM3JlbTtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIHdpZHRoOiAxMDAlO1xuICB3aWR0aDogMzZyZW07XG4gIG1pbi1oZWlnaHQ6IDM2cmVtO1xuICBwYWRkaW5nOiAzcmVtO1xuICBib3JkZXI6IDAuMXJlbSBzb2xpZCB2YXIoLS1jb2xvci1kYXJrKTtcbiAgYm94LXNoYWRvdzogMCA0cHggNnB4IHJnYigwIDAgMCAvIDQ1JSk7XG59XG5cbi5jb250YWluZXIge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBnYXA6IDFyZW07XG5cbiAgaDIsXG4gIGEge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcblxuICAgIEBtZWRpYSAoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpIHtcbiAgICAgICY6aG92ZXIge1xuICAgICAgICBvcGFjaXR5OiAwLjc1O1xuICAgICAgfVxuICAgIH1cbiAgfVxufVxuXG4uZGlzYWJsZWQge1xuICBwb2ludGVyLWV2ZW50czogbm9uZTtcbiAgb3BhY2l0eTogMC4yO1xufVxuIiwiQHVzZSAnLi4vLi4vc3R5bGVzL3ZhcmlhYmxlcycgYXMgKjtcblxuLnNjcmVlbiB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGdhcDogM3JlbTtcbiAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG5cbiAgLy8gbWFyZ2luOiAxcmVtO1xuICBwYWRkaW5nOiAzcmVtO1xuICBib3JkZXI6IDAuMXJlbSBzb2xpZCB2YXIoLS1jb2xvci1kYXJrKTtcbiAgYm94LXNoYWRvdzogMCA0cHggNnB4IHJnYigwIDAgMCAvIDQ1JSk7XG5cbiAgQG1lZGlhICh3aWR0aCA8PSAkYmlnbW9iLXdpZHRoKSB7XG4gICAgZ2FwOiAycmVtO1xuICAgIHBhZGRpbmc6IDFyZW07XG4gIH1cbn1cbiIsIkB1c2UgJ0Avc3R5bGVzL3ZhcmlhYmxlcycgYXMgKjtcblxuLnBhbmVsIHtcbiAgZGlzcGxheTogZmxleDtcbiAgZ2FwOiAxcmVtO1xuXG4gIGRpdiB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGRpc3BsYXk6IGZsZXg7XG5cbiAgICAvLyBmbGV4LXdyYXA6IHdyYXA7XG4gICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjtcblxuICAgIC8vIG1pbi13aWR0aDogMTByZW07XG4gICAgcGFkZGluZzogMC4ycmVtIDAuM3JlbTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jb2xvci1zaGFkb3ctMyk7XG4gICAgYmFja2dyb3VuZDogdmFyKC0tY29sb3Itc2hhZG93LTIpO1xuXG4gICAgLy8gZm9udC13ZWlnaHQ6IGJvbGQ7XG4gICAgdHJhbnNpdGlvbjogYWxsIDAuMyBlYXNlLWluLW91dDtcblxuICAgICY6YWN0aXZlIHtcbiAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTtcbiAgICAgIGJveC1zaGFkb3c6IDAgMXB4IDEuNXB4IHJnYigwIDAgMCAvIDEwJSk7XG4gICAgfVxuICB9XG5cbiAgQG1lZGlhICh3aWR0aCA8PSAkYmlnbW9iLXdpZHRoKSB7XG4gICAgZmxleC13cmFwOiB3cmFwO1xuICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICB9XG59XG4iLCJAdXNlICdAL3N0eWxlcy92YXJpYWJsZXMnIGFzICo7XG5cbi5hZGQge1xuICBkaXNwbGF5OiBmbGV4O1xuICBnYXA6IDAuNXJlbTtcbiAgdHJhbnNpdGlvbjogYWxsIDAuMXMgZWFzZS1pbi1vdXQ7XG5cbiAgJjphY3RpdmUge1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTtcbiAgICBib3gtc2hhZG93OiAwIDFweCAxLjVweCByZ2IoMCAwIDAgLyAxMCUpO1xuICB9XG5cbiAgLmNvdW50IHtcbiAgICB0cmFuc2Zvcm06IHJvdGF0ZSgxMGRlZyk7XG4gICAgYXNwZWN0LXJhdGlvOiAxIC8gMTtcbiAgICB3aWR0aDogMi44cmVtO1xuICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLWxpZ2h0KTtcbiAgfVxuXG4gIEBtZWRpYSAoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpIHtcbiAgICAmOmhvdmVyIHtcbiAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMXB4KTtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDNweCByZ2IoMCAwIDAgLyA3NSUpO1xuICAgIH1cbiAgfVxufVxuIiwiQHVzZSAnQC9zdHlsZXMvdmFyaWFibGVzJyBhcyAqO1xuXG4uZXJhc2VyIHtcbiAgZGlzcGxheTogZmxleDtcbiAgZ2FwOiAwLjVyZW07XG4gIHRyYW5zaXRpb246IGFsbCAwLjNzIGVhc2UtaW4tb3V0O1xuXG4gICY6YWN0aXZlIHtcbiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMCk7XG4gICAgYm94LXNoYWRvdzogMCAxcHggMS41cHggcmdiKDAgMCAwIC8gMTAlKTtcbiAgfVxuXG4gIC5jb3VudCB7XG4gICAgLy8gYXNwZWN0LXJhdGlvOiAxIC8gMTtcbiAgICB0cmFuc2Zvcm06IHJvdGF0ZSgtNWRlZyk7XG4gICAgd2lkdGg6IDIuMnJlbTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1saWdodCk7XG4gIH1cblxuICBAbWVkaWEgKGhvdmVyOiBob3ZlcikgYW5kIChwb2ludGVyOiBmaW5lKSB7XG4gICAgJjpob3ZlciB7XG4gICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7XG4gICAgICBib3gtc2hhZG93OiAwIDJweCAzcHggcmdiKDAgMCAwIC8gNzUlKTtcbiAgICB9XG4gIH1cbn1cbiIsIkB1c2UgJ0Avc3R5bGVzL3ZhcmlhYmxlcycgYXMgKjtcblxuLmhpbnRzIHtcbiAgZGlzcGxheTogZmxleDtcbiAgZ2FwOiAwLjVyZW07XG4gIHRyYW5zaXRpb246IGFsbCAwLjNzIGVhc2UtaW4tb3V0O1xuXG4gICY6YWN0aXZlIHtcbiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMCk7XG4gICAgYm94LXNoYWRvdzogMCAxcHggMS41cHggcmdiKDAgMCAwIC8gMTAlKTtcbiAgfVxuXG4gIC5jb3VudCB7XG4gICAgdHJhbnNmb3JtOiByb3RhdGUoM2RlZyk7XG4gICAgYXNwZWN0LXJhdGlvOiAxIC8gMTtcbiAgICB3aWR0aDogMi44cmVtO1xuICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLWxpZ2h0KTtcbiAgfVxuXG4gIEBtZWRpYSAoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpIHtcbiAgICAmOmhvdmVyIHtcbiAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMXB4KTtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDNweCByZ2IoMCAwIDAgLyA3NSUpO1xuICAgIH1cbiAgfVxufVxuIiwiQHVzZSAnQC9zdHlsZXMvdmFyaWFibGVzJyBhcyAqO1xuXG4ucmV2ZXJ0cyB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMC41cmVtO1xuICB0cmFuc2l0aW9uOiBhbGwgMC4zcyBlYXNlLWluLW91dDtcblxuICAmOmFjdGl2ZSB7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDApO1xuICAgIGJveC1zaGFkb3c6IDAgMXB4IDEuNXB4IHJnYigwIDAgMCAvIDEwJSk7XG4gIH1cblxuICAuY291bnQge1xuICAgIHdpZHRoOiAxLjVyZW07XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tY29sb3ItbGlnaHQpO1xuXG4gICAgLy8gYXNwZWN0LXJhdGlvOiAxIC8gMTtcbiAgICAvLyB0cmFuc2Zvcm06IHJvdGF0ZSgzZGVnKTtcbiAgfVxuXG4gIEBtZWRpYSAoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpIHtcbiAgICAmOmhvdmVyIHtcbiAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMXB4KTtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDNweCByZ2IoMCAwIDAgLyA3NSUpO1xuICAgIH1cbiAgfVxufVxuIiwiQHVzZSAnQC9zdHlsZXMvdmFyaWFibGVzJyBhcyAqO1xuXG4uc2h1ZmZsZSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMC41cmVtO1xuICB0cmFuc2l0aW9uOiBhbGwgMC4zcyBlYXNlLWluLW91dDtcblxuICAmOmFjdGl2ZSB7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDApO1xuICAgIGJveC1zaGFkb3c6IDAgMXB4IDEuNXB4IHJnYigwIDAgMCAvIDEwJSk7XG4gIH1cblxuICAuY291bnQge1xuICAgIC8vIGFzcGVjdC1yYXRpbzogMSAvIDE7XG4gICAgLy8gdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFyZW0pIHJvdGF0ZSgtNmRlZyk7XG4gICAgdHJhbnNmb3JtOiByb3RhdGUoLTZkZWcpO1xuICAgIHdpZHRoOiAyLjJyZW07XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tY29sb3ItbGlnaHQpO1xuICB9XG5cbiAgQG1lZGlhIChob3ZlcjogaG92ZXIpIGFuZCAocG9pbnRlcjogZmluZSkge1xuICAgICY6aG92ZXIge1xuICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC0xcHgpO1xuICAgICAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYigwIDAgMCAvIDc1JSk7XG4gICAgfVxuICB9XG59XG4iLCJAdXNlICdAL3N0eWxlcy92YXJpYWJsZXMnIGFzICo7XG5cbi5wYW5lbCB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGdhcDogMXJlbTtcblxuICBkaXYge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgbWluLXdpZHRoOiAxMHJlbTtcbiAgICBwYWRkaW5nOiAwLjJyZW0gMC4zcmVtO1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWNvbG9yLXNoYWRvdy0zKTtcbiAgICBmb250LXdlaWdodDogYm9sZDtcbiAgICBiYWNrZ3JvdW5kOiB2YXIoLS1jb2xvci1zaGFkb3ctMSk7XG4gICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZS1pbi1vdXQ7XG5cbiAgICAmOmFjdGl2ZSB7XG4gICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMCkgIWltcG9ydGFudDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMXB4IDEuNXB4IHJnYigwIDAgMCAvIDEwJSkgIWltcG9ydGFudDtcbiAgICB9XG5cbiAgICBAbWVkaWEgKHdpZHRoIDw9ICRiaWdtb2Itd2lkdGgpIHtcbiAgICAgIG1pbi13aWR0aDogYXV0bztcbiAgICAgIGZvbnQtc2l6ZTogMS40cmVtO1xuICAgIH1cblxuICAgIEBtZWRpYSAoaG92ZXI6IGhvdmVyKSBhbmQgKHBvaW50ZXI6IGZpbmUpIHtcbiAgICAgICY6aG92ZXIge1xuICAgICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7XG4gICAgICAgIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLXNoYWRvdy0yKTtcbiAgICAgICAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYigwIDAgMCAvIDc1JSk7XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iLCIuc2V0dGluZ3Mge1xuICBkaXNwbGF5OiBibG9jaztcbn1cbiIsIi5jb250aW51ZSB7XG4gIGRpc3BsYXk6IGJsb2NrO1xufVxuIiwiLnJlc2V0IHtcbiAgZGlzcGxheTogYmxvY2s7XG59XG4iLCIuc2F2ZSB7XG4gIGRpc3BsYXk6IGJsb2NrO1xufVxuIiwiQHVzZSAnQC9zdHlsZXMvdmFyaWFibGVzJyBhcyAqO1xuXG4ucGFuZWwge1xuICBkaXNwbGF5OiBmbGV4O1xuICBnYXA6IDFyZW07XG5cbiAgZGl2IHtcbiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBhbGlnbi1pdGVtczogY2VudGVyO1xuICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgIG1pbi13aWR0aDogMTByZW07XG4gICAgcGFkZGluZzogMC4ycmVtIDAuM3JlbTtcbiAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1jb2xvci1zaGFkb3ctMyk7XG4gICAgZm9udC13ZWlnaHQ6IGJvbGQ7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tY29sb3Itc2hhZG93LTIpO1xuICAgIGJveC1zaGFkb3c6IDAgMnB4IDNweCByZ2IoMCAwIDAgLyA3NSUpO1xuICB9XG59XG4iLCIubW9kZSB7XG4gIGRpc3BsYXk6IGJsb2NrO1xufVxuIiwiLnBvaW50cyB7XG4gIGRpc3BsYXk6IGJsb2NrO1xufVxuIiwiLnRpbWVyIHtcbiAgZGlzcGxheTogYmxvY2s7XG59XG4iLCIuZ3JpZCB7XG4gIGRpc3BsYXk6IGdyaWQ7XG4gIGdyaWQtdGVtcGxhdGUtY29sdW1uczogcmVwZWF0KDksIDFmcik7XG4gIGdhcDogMC41cmVtO1xuICB3aWR0aDogMTAwJTtcbiAgbWF4LXdpZHRoOiA0MHJlbTtcbn1cbiIsIkB1c2UgJ0Avc3R5bGVzL3ZhcmlhYmxlcycgYXMgKjtcblxuLmNlbGwge1xuICBjdXJzb3I6IHBvaW50ZXI7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBhc3BlY3QtcmF0aW86IDE7XG4gIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWNvbG9yLXNoYWRvdy0zKTtcbiAgZm9udC13ZWlnaHQ6IGJvbGQ7XG4gIGJhY2tncm91bmQ6IHZhcigtLWNvbG9yLXNoYWRvdy0xKTtcbiAgdHJhbnNpdGlvbjogYWxsIDAuMXMgZWFzZS1pbi1vdXQ7XG5cbiAgJjphY3RpdmUge1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTtcbiAgICBib3gtc2hhZG93OiAwIDFweCAxLjVweCByZ2IoMCAwIDAgLyAxMCUpO1xuICB9XG5cbiAgQG1lZGlhIChob3ZlcjogaG92ZXIpIGFuZCAocG9pbnRlcjogZmluZSkge1xuICAgICY6aG92ZXIge1xuICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC0xcHgpO1xuICAgICAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYigwIDAgMCAvIDc1JSk7XG4gICAgfVxuICB9XG59XG4iLCJAdXNlICdAL3N0eWxlcy92YXJpYWJsZXMnIGFzICo7XG5cbi5iYWNrIHtcbiAgLy8gYWxpZ24tc2VsZjogZmxleC1zdGFydDtcbiAgY3Vyc29yOiBwb2ludGVyO1xuICBtYXJnaW4tdG9wOiA0cmVtO1xuICBmb250LXdlaWdodDogYm9sZDtcbiAgY29sb3I6IHZhcigtLWNvbG9yLWRhcmspO1xuICB0cmFuc2l0aW9uOiBhbGwgMC4zcyBlYXNlLWluLW91dDtcblxuICBAbWVkaWEgKGhvdmVyOiBob3ZlcikgYW5kIChwb2ludGVyOiBmaW5lKSB7XG4gICAgJjpob3ZlciB7XG4gICAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMXB4KTtcbiAgICAgIG9wYWNpdHk6IDAuNTtcbiAgICB9XG4gIH1cbn1cbiIsIkB1c2UgJy4uLy4uL3N0eWxlcy92YXJpYWJsZXMnIGFzICo7XG5cbi5zY3JlZW4ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBnYXA6IDNyZW07XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcblxuICAvLyB3aWR0aDogMTAwJTtcbiAgbWluLXdpZHRoOiAzNnJlbTtcbiAgbWluLWhlaWdodDogMzZyZW07XG4gIG1hcmdpbjogMXJlbTtcbiAgcGFkZGluZzogM3JlbTtcbiAgYm9yZGVyOiAwLjFyZW0gc29saWQgdmFyKC0tY29sb3ItZGFyayk7XG4gIGJveC1zaGFkb3c6IDAgNHB4IDZweCByZ2IoMCAwIDAgLyA0NSUpO1xuXG4gIEBtZWRpYSAod2lkdGggPD0gJGJpZ21vYi13aWR0aCkge1xuICAgIGdhcDogMXJlbTtcbiAgICBwYWRkaW5nOiAxcmVtO1xuICB9XG59XG5cbi5jb250YWluZXIge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBnYXA6IDFyZW07XG5cbiAgaDIsXG4gIGEge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBtaW4td2lkdGg6IDE4LjJyZW07XG5cbiAgICBAbWVkaWEgKGhvdmVyOiBob3ZlcikgYW5kIChwb2ludGVyOiBmaW5lKSB7XG4gICAgICAmOmhvdmVyIHtcbiAgICAgICAgb3BhY2l0eTogMC43NTtcbiAgICAgIH1cbiAgICB9XG4gIH1cbn1cbiIsIi5zY3JlZW4ge1xuICBkaXNwbGF5OiBibG9jaztcbiAgd2lkdGg6IDEwMCU7XG4gIG1heC13aWR0aDogMzZyZW07XG4gIG1pbi1oZWlnaHQ6IDcycmVtO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB0ZWFsO1xufVxuIiwiLmFwcCB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICB3aWR0aDogMTAwJTtcbiAgbWluLWhlaWdodDogMTAwdmg7XG4gIHBhZGRpbmc6IDFyZW07XG4gIHRyYW5zaXRpb246IGFsbCAwLjNzIGVhc2UtaW4tb3V0O1xufVxuIiwiQGltcG9ydCAnaHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1DaW56ZWw6d2dodEA0MDA7NzAwJmZhbWlseT1MaWJyZStCYXNrZXJ2aWxsZTp3Z2h0QDQwMDs3MDAmZGlzcGxheT1zd2FwJztcbjpyb290IHtcbiAgLS1mb250LW1haW46IENpbnplbCwgUm9ib3RvLCB2ZXJkYW5hLCBzYW5zLXNlcmlmO1xuICAtLXRleHQtbWFpbjogMTZweHB4O1xuICAtLWNvbG9yLWRhcms6ICMwMDA7XG4gIC0tY29sb3ItbGlnaHQ6ICNmZmY7XG4gIC0tY29sb3Itc2hhZG93LTE6ICNlZmYwZjE7XG4gIC0tY29sb3Itc2hhZG93LTI6ICNjOWNlZDE7XG4gIC0tY29sb3Itc2hhZG93LTM6ICM1MjU0NWM7XG59XG5cbltkYXRhLXRoZW1lPURBUktdIHtcbiAgLS1jb2xvci1kYXJrOiAjYzlkMWQ5O1xuICAtLWNvbG9yLWxpZ2h0OiAjMGQxMTE3O1xuICAtLWNvbG9yLXNoYWRvdy0xOiAjMTYxYjIyO1xuICAtLWNvbG9yLXNoYWRvdy0yOiAjMjEyNjJkO1xuICAtLWNvbG9yLXNoYWRvdy0zOiAjMzAzNjNkO1xufVxuXG4qLFxuKjo6YmVmb3JlLFxuKjo6YWZ0ZXIge1xuICB1c2VyLXNlbGVjdDogbm9uZTtcbiAgYm94LXNpemluZzogYm9yZGVyLWJveDtcbiAgbWFyZ2luOiAwO1xuICBwYWRkaW5nOiAwO1xuICAtd2Via2l0LXRhcC1oaWdobGlnaHQtY29sb3I6IHRyYW5zcGFyZW50O1xufVxuXG5odG1sIHtcbiAgc2Nyb2xsLWJlaGF2aW9yOiBzbW9vdGg7XG4gIGZvbnQtc2l6ZTogMTBweDtcbn1cblxuYm9keSB7XG4gIG92ZXJmbG93LXg6IGhpZGRlbjtcbiAgZm9udC1mYW1pbHk6IFwiQ2luemVsXCIsIFwiUm9ib3RvXCIsIHZlcmRhbmEsIHNhbnMtc2VyaWY7XG4gIGZvbnQtc2l6ZTogMTZweDtcbiAgY29sb3I6IHZhcigtLWNvbG9yLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1saWdodCk7XG4gIHRyYW5zaXRpb246IGJhY2tncm91bmQtY29sb3IgMC4zcyBlYXNlLCBjb2xvciAwLjNzIGVhc2U7XG59XG5cbmEge1xuICBjb2xvcjogaW5oZXJpdDtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xufVxuXG5saSB7XG4gIGxpc3Qtc3R5bGU6IG5vbmU7XG59XG5cbmJ1dHRvbiB7XG4gIGJvcmRlcjogbm9uZTtcbn1cblxuaW1nIHtcbiAgdXNlci1zZWxlY3Q6IG5vbmU7XG4gIGRpc3BsYXk6IGJsb2NrO1xuICAtd2Via2l0LXVzZXItZHJhZzogbm9uZTtcbn1cblxuLmhpZGRlbiB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICB2aXNpYmlsaXR5OiBoaWRkZW47XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IG9wYWNpdHkgMC4zcyBlYXNlLWluLW91dCwgdmlzaWJpbGl0eSAwcyBsaW5lYXIgMC4zcztcbn1cblxuLnZpc2libGUge1xuICB2aXNpYmlsaXR5OiB2aXNpYmxlO1xuICBvcGFjaXR5OiAxO1xuICB0cmFuc2l0aW9uOiBvcGFjaXR5IDAuM3MgZWFzZS1pbi1vdXQsIHZpc2liaWxpdHkgMHMgbGluZWFyIDBzO1xufVxuXG4uc2VsZWN0ZWQge1xuICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLXNoYWRvdy0yKTtcbiAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYmEoMCwgMCwgMCwgMC43NSk7XG59XG5cbi5zZWxlY3RlZC1oaW50IHtcbiAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC0xcHgpO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1saWdodCkgIWltcG9ydGFudDtcbiAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYmEoMCwgMCwgMCwgMC43NSk7XG59XG5cbi5lcmFzZXItbW9kZSB7XG4gIGN1cnNvcjogY3Jvc3NoYWlyO1xufVxuXG4uZXJhc2VyLW1vZGUtbm9uZSB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICB0cmFuc2l0aW9uOiBhbGwgMC4zcyBlYXNlLWluLW91dDtcbn1cblxuLmVyYXNlci1tb2RlLWFsbCB7XG4gIHBvaW50ZXItZXZlbnRzOiBhbGw7XG4gIGN1cnNvcjogY2VsbDtcbiAgdHJhbnNpdGlvbjogYWxsIDAuM3MgZWFzZS1pbi1vdXQ7XG59XG5cbi5ibG9ja2VkIHtcbiAgcG9pbnRlci1ldmVudHM6IG5vbmU7XG59XG5cbi5pbmFjdGl2ZSB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1zaGFkb3ctMik7XG59XG5cbi5pbmFjdGl2ZS1kYXJrIHtcbiAgcG9pbnRlci1ldmVudHM6IG5vbmU7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLXNoYWRvdy0zKSAhaW1wb3J0YW50O1xufSIsIkB1c2UgJy4vdmFyaWFibGVzLnNjc3MnIGFzICo7XG5cbiosXG4qOjpiZWZvcmUsXG4qOjphZnRlciB7XG4gIHVzZXItc2VsZWN0OiBub25lO1xuICBib3gtc2l6aW5nOiBib3JkZXItYm94O1xuICBtYXJnaW46IDA7XG4gIHBhZGRpbmc6IDA7XG4gIC13ZWJraXQtdGFwLWhpZ2hsaWdodC1jb2xvcjogdHJhbnNwYXJlbnQ7XG59XG5cbmh0bWwge1xuICBzY3JvbGwtYmVoYXZpb3I6IHNtb290aDtcbiAgZm9udC1zaXplOiAxMHB4O1xufVxuXG5ib2R5IHtcbiAgb3ZlcmZsb3cteDogaGlkZGVuO1xuICBmb250LWZhbWlseTogJGZvbnQtbWFpbjtcbiAgZm9udC1zaXplOiAkdGV4dC1tYWluO1xuICBjb2xvcjogdmFyKC0tY29sb3ItZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLWxpZ2h0KTtcbiAgdHJhbnNpdGlvbjpcbiAgICBiYWNrZ3JvdW5kLWNvbG9yIDAuM3MgZWFzZSxcbiAgICBjb2xvciAwLjNzIGVhc2U7XG59XG5cbmEge1xuICBjb2xvcjogaW5oZXJpdDtcbiAgdGV4dC1kZWNvcmF0aW9uOiBub25lO1xufVxuXG5saSB7XG4gIGxpc3Qtc3R5bGU6IG5vbmU7XG59XG5cbmJ1dHRvbiB7XG4gIGJvcmRlcjogbm9uZTtcbn1cblxuaW1nIHtcbiAgdXNlci1zZWxlY3Q6IG5vbmU7XG4gIGRpc3BsYXk6IGJsb2NrO1xuICAtd2Via2l0LXVzZXItZHJhZzogbm9uZTtcbn1cbiIsIi5oaWRkZW4ge1xuICBwb2ludGVyLWV2ZW50czogbm9uZTtcbiAgdmlzaWJpbGl0eTogaGlkZGVuO1xuICBvcGFjaXR5OiAwO1xuICB0cmFuc2l0aW9uOlxuICAgIG9wYWNpdHkgMC4zcyBlYXNlLWluLW91dCxcbiAgICB2aXNpYmlsaXR5IDBzIGxpbmVhciAwLjNzO1xufVxuXG4udmlzaWJsZSB7XG4gIHZpc2liaWxpdHk6IHZpc2libGU7XG4gIG9wYWNpdHk6IDE7XG4gIHRyYW5zaXRpb246XG4gICAgb3BhY2l0eSAwLjNzIGVhc2UtaW4tb3V0LFxuICAgIHZpc2liaWxpdHkgMHMgbGluZWFyIDBzO1xufVxuXG4uc2VsZWN0ZWQge1xuICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTFweCk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLXNoYWRvdy0yKTtcbiAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYigwIDAgMCAvIDc1JSk7XG59XG5cbi5zZWxlY3RlZC1oaW50IHtcbiAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC0xcHgpO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1saWdodCkgIWltcG9ydGFudDtcbiAgYm94LXNoYWRvdzogMCAycHggM3B4IHJnYigwIDAgMCAvIDc1JSk7XG59XG5cbi5lcmFzZXItbW9kZSB7XG4gIGN1cnNvcjogY3Jvc3NoYWlyO1xufVxuXG4uZXJhc2VyLW1vZGUtbm9uZSB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICB0cmFuc2l0aW9uOiBhbGwgMC4zcyBlYXNlLWluLW91dDtcblxuICAvLyBjb2xvcjogdmFyKC0tY29sb3Itc2hhZG93LTMpICFpbXBvcnRhbnQ7XG4gIC8vIGNvbG9yOiByZ2IoZnJvbSB2YXIoLS1jb2xvci1kYXJrKSByIGcgYiAvIDAuMykgIWltcG9ydGFudDtcbiAgLy8gY3Vyc29yOiBjcm9zc2hhaXIgIWltcG9ydGFudDtcbn1cblxuLmVyYXNlci1tb2RlLWFsbCB7XG4gIHBvaW50ZXItZXZlbnRzOiBhbGw7XG5cbiAgLy8gY3Vyc29yOiB1cmwoJ2h0dHA6Ly93d3cucnctZGVzaWduZXIuY29tL2N1cnNvci1leHRlcm4ucGhwP2lkPTcyOTc2JyksIGF1dG87XG4gIGN1cnNvcjogY2VsbDtcbiAgdHJhbnNpdGlvbjogYWxsIDAuM3MgZWFzZS1pbi1vdXQ7XG5cbiAgLy8gY29sb3I6IHZhcigtLWNvbG9yLWRhcmspICFpbXBvcnRhbnQ7XG59XG5cbi5ibG9ja2VkIHtcbiAgcG9pbnRlci1ldmVudHM6IG5vbmU7XG59XG5cbi5pbmFjdGl2ZSB7XG4gIHBvaW50ZXItZXZlbnRzOiBub25lO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1jb2xvci1zaGFkb3ctMik7XG59XG5cbi5pbmFjdGl2ZS1kYXJrIHtcbiAgcG9pbnRlci1ldmVudHM6IG5vbmU7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWNvbG9yLXNoYWRvdy0zKSAhaW1wb3J0YW50O1xufVxuIl0sIm5hbWVzIjpbXSwic291cmNlUm9vdCI6IiJ9*/
