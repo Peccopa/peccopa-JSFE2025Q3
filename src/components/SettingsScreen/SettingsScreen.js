@@ -83,10 +83,10 @@ export default class SettingsScreen extends BaseComponent {
     if (from === 'SettingsTheme') {
       event.target.textContent = `THEME: ${appStore.getState().theme}`;
       const current = document.documentElement.getAttribute('data-theme');
-      if (current === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'light');
+      if (current === 'DARK') {
+        document.documentElement.setAttribute('data-theme', 'LIGHT');
       } else {
-        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-theme', 'DARK');
       }
     }
   }

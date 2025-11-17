@@ -1,113 +1,132 @@
 export function appReducer(state, signal) {
+  const save = (s) => {
+    try {
+      localStorage.setItem('appStore', JSON.stringify(s));
+    } catch (e) {
+      console.warn('LS SAVE ERROR:', e);
+    }
+    return s;
+  };
+
   const { type } = signal;
-  // Смена экрана
+
+  // --- Навигация по экранам ---
   if (type.startsWith('screen_')) {
-    const newState = {
+    return save({
       ...state,
       prevScreen: state.screen,
       screen: type.split('_').at(-1),
-    };
+    });
+  }
 
-    return newState;
+  // --- Смена режима ---
+  if (type.startsWith('gameMode_')) {
+    return save({
+      ...state,
+      gameMode: type.split('_')[1],
+      grid: [],
+    });
   }
 
   switch (type) {
-    // Смена режима игры — теперь также обнуляем грид
-    case 'gameMode_CLASSIC':
-    case 'gameMode_RANDOM':
-    case 'gameMode_CHAOTIC':
-      return {
-        ...state,
-        gameMode: type.split('_')[1], // 'CLASSIC', 'RANDOM', 'CHAOTIC'
-        grid: [], // сброс грида при смене режима
-      };
-
+    // --- Таймер ---
     case 'timer_TICK':
-      return { ...state, time: state.time + 1 };
-    case 'prevScreen_RESET':
-      return { ...state, prevScreen: signal.prevScreen };
-    case 'timer_RESET':
-      return { ...state, time: 0 };
-    case 'revert_RESET':
-      return { ...state, revertCount: 1, revertGrid: [], revertScore: 0 };
-    case 'score_RESET':
-      return { ...state, score: 0 };
-    case 'addNums_RESET':
-      return { ...state, addNumsUsed: 0 };
-    case 'eraser_RESET':
-      return { ...state, eraserUsed: 0 };
-    case 'shuffle_RESET':
-      return { ...state, shuffleCount: 5 };
-    case 'grid_RESET':
-      return { ...state, grid: [] };
-    case 'sound_TOGGLE':
-      return { ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' };
-    case 'eraser_TOGGLE':
-      return { ...state, eraser: state.eraser === 'ON' ? 'OFF' : 'ON' };
-    case 'theme_TOGGLE':
-      return { ...state, theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT' };
-    case 'grid_CREATE':
-      return {
-        ...state,
-        // revertGrid: [...signal.grid],
-        grid: [...signal.grid],
-        addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
-      };
-    case 'grid_UPDATE':
-      return {
-        ...state,
-        grid: [...signal.grid],
-        addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
-        revertCount: 1,
-      };
-    case 'update_GAMESTATE': {
-      const prevScore = state?.score ?? 0;
-      const newScore = signal?.newState?.score ?? 0;
+      return save({ ...state, time: state.time + 1 });
 
-      return {
+    case 'timer_RESET':
+      return save({ ...state, time: 0 });
+
+    // --- Сбросы ---
+    case 'prevScreen_RESET':
+      return save({ ...state, prevScreen: signal.prevScreen });
+
+    case 'revert_RESET':
+      return save({ revertCount: 1, revertGrid: [], revertScore: 0, ...state });
+
+    case 'score_RESET':
+      return save({ ...state, score: 0 });
+
+    case 'addNums_RESET':
+      return save({ ...state, addNumsUsed: 0 });
+
+    case 'eraser_RESET':
+      return save({ ...state, eraserUsed: 0 });
+
+    case 'shuffle_RESET':
+      return save({ ...state, shuffleCount: 5 });
+
+    case 'grid_RESET':
+      return save({ ...state, grid: [] });
+
+    // --- Тогглы ---
+    case 'sound_TOGGLE':
+      return save({ ...state, sound: state.sound === 'ON' ? 'OFF' : 'ON' });
+
+    case 'eraser_TOGGLE':
+      return save({ ...state, eraser: state.eraser === 'ON' ? 'OFF' : 'ON' });
+
+    case 'theme_TOGGLE':
+      return save({
+        ...state,
+        theme: state.theme === 'LIGHT' ? 'DARK' : 'LIGHT',
+      });
+
+    // --- Работа с гридом ---
+    case 'grid_CREATE':
+    case 'grid_UPDATE': {
+      return save({
+        ...state,
+        grid: [...signal.grid],
+        addNumsUsed: signal.addNumsUsed ?? state.addNumsUsed,
+        revertCount: type === 'grid_UPDATE' ? 1 : state.revertCount,
+      });
+    }
+
+    // --- Основная логика игры ---
+    case 'update_GAMESTATE': {
+      const prevScore = state.score;
+      const newScore = signal.newState.score;
+
+      return save({
         ...structuredClone(signal.newState),
         revertGrid:
-          prevScore < newScore
+          newScore > prevScore
             ? [...state.grid]
             : [...(state.revertGrid || [])],
         revertScore: prevScore,
-      };
+      });
     }
 
+    // --- Инструменты ---
     case 'ERASER_USE':
-      if (state.eraserUsed >= state.eraserLimit) return state; // лимит достигнут
-      return {
-        ...state,
-        eraserUsed: state.eraserUsed + 1,
-      };
+      if (state.eraserUsed >= state.eraserLimit) return state;
+      return save({ ...state, eraserUsed: state.eraserUsed + 1 });
+
     case 'revert_USE':
-      return {
+      return save({
         ...state,
         revertCount: 0,
         grid: [...state.revertGrid],
         score: state.revertScore,
-      };
-    case 'shuffle_USE':
-      return {
-        ...state,
-        shuffleCount: state.shuffleCount - 1,
-      };
+      });
 
+    case 'shuffle_USE':
+      return save({ ...state, shuffleCount: state.shuffleCount - 1 });
+
+    // --- Сохранение игры вручную ---
     case 'save_GAME':
-      return {
+      return save({
         ...state,
         saveGame: structuredClone(state),
-        sound: state.sound,
-        theme: state.theme,
-      };
+      });
 
     case 'continue_GAME':
-      return {
+      return save({
         ...structuredClone(state.saveGame),
         saveGame: structuredClone(state.saveGame),
         sound: state.sound,
         theme: state.theme,
-      };
+      });
 
     default:
       return state;

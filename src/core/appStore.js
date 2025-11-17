@@ -27,5 +27,32 @@ const initial = {
   shuffleCount: 5,
 };
 
-const appStore = new Store(initial);
+// --- Пытаемся загрузить сохранение ---
+function loadFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem('appStore');
+    if (!raw) return null;
+
+    const data = JSON.parse(raw);
+    if (typeof data !== 'object' || data === null) return null;
+
+    return data;
+  } catch (err) {
+    console.warn('Не удалось загрузить localStorage', err);
+    return null;
+  }
+}
+
+// --- Выбираем initial ---
+const saved = loadFromLocalStorage();
+const appStore = new Store(saved || initial);
+
+// --- Выбор цветовой темы для всего приложения ---
+document.documentElement.setAttribute('data-theme', appStore.getState().theme);
+
+// --- Первичная запись ---
+if (!saved) {
+  localStorage.setItem('appStore', JSON.stringify(appStore.getState()));
+}
+
 export default appStore;
