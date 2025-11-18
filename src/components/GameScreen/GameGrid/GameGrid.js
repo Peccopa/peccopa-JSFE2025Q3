@@ -17,6 +17,9 @@ export default class GameGrid extends BaseComponent {
       listeners: {
         click: (event) => {
           if (appStore.getState().eraser === 'OFF') {
+            const cellElement = event.target.closest('[data-id]');
+            if (!cellElement) return; // защита
+
             const newState = this.checkUserClick(event);
             dispatch({
               type: 'update_GAMESTATE',

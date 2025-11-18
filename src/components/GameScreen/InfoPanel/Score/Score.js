@@ -1,6 +1,7 @@
 import BaseComponent from '@/core/BaseComponent';
 import styles from './Score.module';
 import appStore from '../../../../core/appStore';
+import { dispatch } from '../../../../core/dispatcher';
 
 export default class Score extends BaseComponent {
   constructor(parent) {
@@ -15,8 +16,13 @@ export default class Score extends BaseComponent {
   }
 
   handleCheckScore = (state, { from }) => {
+    const gameScore = appStore.getState().score;
     if (from !== 'Grid') return;
-    this.setContent(`${appStore.getState().score}/100`);
+    this.setContent(`${gameScore}/100`);
+    if (gameScore >= 100) {
+      dispatch({ type: 'gameStatus_WIN', from: 'Score', action: 'GameWin' });
+      console.log(appStore.getState().gameStatus);
+    }
   };
 
   onUnmount() {

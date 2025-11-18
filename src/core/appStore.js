@@ -25,6 +25,8 @@ const initial = {
   revertScore: 0,
 
   shuffleCount: 5,
+
+  gameStatus: 'INGAME',
 };
 
 // --- Пытаемся загрузить сохранение ---

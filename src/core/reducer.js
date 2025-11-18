@@ -46,6 +46,9 @@ export function appReducer(state, signal) {
     case 'score_RESET':
       return save({ ...state, score: 0 });
 
+    case 'gameStatus_RESET':
+      return save({ ...state, gameStatus: 'INGAME' });
+
     case 'addNums_RESET':
       return save({ ...state, addNumsUsed: 0 });
 
@@ -96,6 +99,19 @@ export function appReducer(state, signal) {
         revertScore: prevScore,
       });
     }
+    // --- Условия победы и поражения ---
+
+    case 'gameStatus_WIN':
+      return save({
+        ...state,
+        gameStatus: 'WIN',
+      });
+
+    case 'gameStatus_LOSE':
+      return save({
+        ...state,
+        gameStatus: 'LOSE',
+      });
 
     // --- Инструменты ---
     case 'ERASER_USE':

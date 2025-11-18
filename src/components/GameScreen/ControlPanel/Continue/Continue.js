@@ -8,14 +8,17 @@ export default class Continue extends BaseComponent {
   constructor(parent) {
     super({
       element: 'div',
-      classes: [styles.continue],
+      classes:
+        Object.keys(appStore.getState().saveGame).length === 0
+          ? ['inactive-dark', styles.continue]
+          : [styles.continue],
       content: 'Continue',
       parent,
     });
 
     this.handleClick = this.handleClick.bind(this);
 
-    this.childrenComponents = [];
+    this.unsubscribes = appStore.subscribe([this.handleChangeView]);
 
     this.setListeners({
       click: this.handleClick,
@@ -33,12 +36,15 @@ export default class Continue extends BaseComponent {
     dispatch({ type: 'prevScreen_RESET', from: 'Reset', prevScreen: 'START' });
   }
 
-  onUnmount() {
-    // Удаляем дочерние компоненты
-    this.childrenComponents.forEach((child) => child.remove());
-    this.childrenComponents = [];
+  handleChangeView = (state, { action }) => {
+    if (action === 'SaveGame') this.removeClasses('inactive-dark');
+  };
 
-    // Отписка слушателей
+  onUnmount() {
+    this.children.forEach((child) => child.remove());
+    this.children.length = 0;
     this.removeListeners();
+    this.unsubscribes?.forEach((u) => u());
+    this.unsubscribes = null;
   }
 }
