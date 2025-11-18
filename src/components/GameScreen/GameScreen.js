@@ -9,6 +9,7 @@ import appStore from '../../core/appStore';
 import Overlay from '../Overlay/Overlay';
 import Modal from '../Modal/Modal';
 import soundGameWin from '@/assets/sounds/bell.mp3';
+import soundGameLose from '@/assets/sounds/lose.mp3';
 
 export default class GameScreen extends BaseComponent {
   constructor(parent) {
@@ -30,17 +31,18 @@ export default class GameScreen extends BaseComponent {
     this.children.forEach((child) => child.remove());
     this.children.length = 0;
 
-    this.setChildren([
-      new InfoPanel({ parent: this }),
-      new ControlPanel({ parent: this }),
-      new AssistPanel({ parent: this }),
-      new GameGrid({ parent: this }),
-      new Back({ parent: this }),
-    ]);
+    ((this.AssistPanel = new AssistPanel(this)),
+      this.setChildren([
+        new InfoPanel(this),
+        new ControlPanel({ parent: this }),
+        this.AssistPanel,
+        new GameGrid({ parent: this }),
+        new Back({ parent: this }),
+      ]));
   }
 
   handleShowOverlay = (state, { action }) => {
-    if (action === 'GameWin') {
+    if (action === 'GameWin' || action === 'GameLose') {
       const overlay = new Overlay({ parent: this });
       this.setChildren([overlay]);
       setTimeout(() => {
@@ -50,10 +52,15 @@ export default class GameScreen extends BaseComponent {
   };
 
   handleShowModal = (state, { action }) => {
-    if (action === 'GameWin') {
+    if (action === 'GameWin' || action === 'GameLose') {
       if (appStore.getState().sound === 'ON') {
-        const click = new Audio(soundGameWin);
-        click.play();
+        const click =
+          action === 'GameWin'
+            ? new Audio(soundGameWin)
+            : new Audio(soundGameLose);
+        click.play().catch((err) => {
+          console.log('Audio blocked:', err);
+        });
       }
 
       const modal = new Modal({ parent: this });

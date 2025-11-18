@@ -16,13 +16,46 @@ export default class Score extends BaseComponent {
   }
 
   handleCheckScore = (state, { from }) => {
-    const gameScore = appStore.getState().score;
-    if (from !== 'Grid') return;
-    this.setContent(`${gameScore}/100`);
-    if (gameScore >= 100) {
-      dispatch({ type: 'gameStatus_WIN', from: 'Score', action: 'GameWin' });
-      // dispatch({ type: `timer_RESET`, from: 'Modal' });
-      console.log(appStore.getState().gameStatus);
+    if (
+      from === 'Grid' ||
+      from === 'Add' ||
+      from === 'Eraser' ||
+      from === 'Revert' ||
+      from === 'Shuffle'
+    ) {
+      const { score, grid } = appStore.getState();
+      const isAllCellsEmpty = grid.every((c) => c.value === '');
+      const isGridLength50 = grid.length >= 50 * 9;
+
+      this.setContent(`${score}/100`);
+
+      // условия победы
+      if (score >= 100 || isAllCellsEmpty) {
+        dispatch({ type: 'gameStatus_WIN', from: 'Score', action: 'GameWin' });
+      }
+
+      // условия поражения
+      if (isGridLength50) {
+        dispatch({
+          type: 'gameStatus_LOSE',
+          from: 'Score',
+          action: 'GameLose',
+        });
+      }
+
+      const ap = this.parent.parent.AssistPanel.children;
+      const arr = [ap[0], ap[1], ap[2], ap[4]];
+      const isEmpty = arr.every((e) => {
+        return parseInt(e.children[0].element.textContent) === 0;
+      });
+
+      if (isEmpty) {
+        dispatch({
+          type: 'gameStatus_LOSE',
+          from: 'Score',
+          action: 'GameLose',
+        });
+      }
     }
   };
 

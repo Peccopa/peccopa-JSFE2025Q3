@@ -45,8 +45,9 @@ export function showIntroModal() {
       font-size: 16px;
       line-height: 1.45;
     ">
-      <li> - Условия поражения</li>
-      <li> - Таблица рекордов</li>
+      <li> - Условия победы ✔</li>
+      <li> - Условия поражения ✔</li>
+      <li> - Таблица рекордов ❌</li>
     </ul>
 
     <p style="margin: 0 0 22px 0; font-size: 16px; line-height: 1.45;">

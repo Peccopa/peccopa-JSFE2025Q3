@@ -34,7 +34,7 @@ export default class Stats extends BaseComponent {
 
     const status = new BaseComponent({
       element: 'p',
-      content: `status: ${appStore.getState().gameStatus === 'WIN' ? '🏆' : 'Lose...'}`,
+      content: `status: ${appStore.getState().gameStatus === 'WIN' ? '🏆' : '❌'}`,
       parent: this,
     });
 

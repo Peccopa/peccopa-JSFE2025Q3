@@ -55,7 +55,7 @@ export default class App extends BaseComponent {
   // SCREEN SWITCH LOGIC
   // ----------------------
   showScreen(ScreenClass) {
-    const newScreen = new ScreenClass({ parent: this });
+    const newScreen = new ScreenClass(this);
 
     if (!this.activeScreen) {
       this.setChildren([newScreen]);

@@ -34,7 +34,10 @@ export default class Modal extends BaseComponent {
 
     const title = new Title({
       element: 'h2',
-      content: 'Congrats! You won!',
+      content:
+        appStore.getState().gameStatus === 'WIN'
+          ? 'Congrats! You won!'
+          : 'Ooops... You lost!',
       parent: container,
     });
 

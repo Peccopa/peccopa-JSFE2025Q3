@@ -20,6 +20,8 @@ const initial = {
   eraserLimit: 5,
   eraserUsed: 0,
 
+  hints: 0,
+
   revertCount: 1,
   revertGrid: [],
   revertScore: 0,

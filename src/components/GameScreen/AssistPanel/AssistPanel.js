@@ -11,6 +11,7 @@ export default class AssistPanel extends BaseComponent {
     super({
       element: 'div',
       classes: [styles.panel],
+      id: 'assist',
       parent,
     });
 

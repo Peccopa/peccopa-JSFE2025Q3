@@ -1,7 +1,7 @@
 import BaseComponent from '@/core/BaseComponent';
 import styles from './InfoPanel.module';
 import Mode from './Mode/Mode';
-import Points from './Score/Score';
+import Score from './Score/Score';
 import Timer from './Timer/Timer';
 
 export default class InfoPanel extends BaseComponent {
@@ -18,7 +18,7 @@ export default class InfoPanel extends BaseComponent {
   render() {
     this.setChildren([
       new Mode({ parent: this }),
-      new Points({ parent: this }),
+      new Score(this),
       new Timer({ parent: this }),
     ]);
   }
