@@ -1,0 +1,57 @@
+@use '../../styles/variables' as *;
+
+.stats {
+  display: flex;
+  flex-direction: column;
+
+  // gap: 0.5rem;
+  align-items: start;
+
+  // justify-content: center;
+  width: 100%;
+
+  // width: 36rem;
+  // min-height: 36rem;
+  padding: 2rem;
+
+  // position: fixed;
+  // z-index: 30;
+  font-size: 1.6rem;
+
+  // border: 0.1rem solid var(--color-dark);
+  // background-color: var(--color-light);
+  // box-shadow: 0 4px 6px rgb(0 0 0 / 45%);
+}
+
+// .container {
+//   width: 100%;
+//   min-height: 36rem;
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   flex-direction: column;
+//   padding: 3rem 3rem 2rem;
+//   gap: 1rem;
+//   border: 0.2rem solid var(--color-dark);
+
+//   h2 {
+//     border-bottom: 0.2rem solid var(--color-dark);
+//   }
+
+//   h3 {
+//     cursor: pointer;
+
+//     @media (hover: hover) and (pointer: fine) {
+//       &:hover {
+//         opacity: 0.75;
+//       }
+//     }
+//   }
+
+//   .menu {
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: space-between;
+//     gap: 1rem;
+//   }
+// }

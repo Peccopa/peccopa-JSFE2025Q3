@@ -156,6 +156,7 @@ export default class StartScreen extends BaseComponent {
       const click = new Audio(soundMenuClick);
       click.play();
     }
+    dispatch({ type: `steps_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `gameStatus_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `shuffle_RESET`, from: 'NewGameBtnReset' });
     dispatch({ type: `revert_RESET`, from: 'NewGameBtnReset' });

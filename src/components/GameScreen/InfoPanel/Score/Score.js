@@ -21,6 +21,7 @@ export default class Score extends BaseComponent {
     this.setContent(`${gameScore}/100`);
     if (gameScore >= 100) {
       dispatch({ type: 'gameStatus_WIN', from: 'Score', action: 'GameWin' });
+      // dispatch({ type: `timer_RESET`, from: 'Modal' });
       console.log(appStore.getState().gameStatus);
     }
   };

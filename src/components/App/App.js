@@ -113,6 +113,7 @@ export default class App extends BaseComponent {
       'ContinueIngame',
       'ContinueMenu',
       'Score',
+      'Modal',
     ];
     if (screen !== 'GAME' || blocked.includes(from)) return;
 

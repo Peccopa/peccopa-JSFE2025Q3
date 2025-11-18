@@ -29,11 +29,18 @@ export default class Continue extends BaseComponent {
     if (appStore.getState().sound === 'ON') {
       const click = new Audio(soundPanelClick);
       click.play();
+      this.parent.parent.hide();
     }
-
-    dispatch({ type: `continue_GAME`, from: 'ContinueIngame' });
-    dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn' });
-    dispatch({ type: 'prevScreen_RESET', from: 'Reset', prevScreen: 'START' });
+    setTimeout(() => {
+      dispatch({ type: `continue_GAME`, from: 'ContinueIngame' });
+      dispatch({ type: `screen_GAME`, from: 'ResumeGameBtn' });
+      dispatch({
+        type: 'prevScreen_RESET',
+        from: 'Reset',
+        prevScreen: 'START',
+      });
+      this.parent.parent.show();
+    }, 300);
   }
 
   handleChangeView = (state, { action }) => {

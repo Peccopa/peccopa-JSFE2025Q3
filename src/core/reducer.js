@@ -40,6 +40,9 @@ export function appReducer(state, signal) {
     case 'prevScreen_RESET':
       return save({ ...state, prevScreen: signal.prevScreen });
 
+    case 'steps_RESET':
+      return save({ ...state, steps: 0 });
+
     case 'revert_RESET':
       return save({ revertCount: 1, revertGrid: [], revertScore: 0, ...state });
 
@@ -97,6 +100,7 @@ export function appReducer(state, signal) {
             ? [...state.grid]
             : [...(state.revertGrid || [])],
         revertScore: prevScore,
+        steps: (state.steps += 0.5),
       });
     }
     // --- Условия победы и поражения ---

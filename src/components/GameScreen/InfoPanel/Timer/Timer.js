@@ -19,7 +19,15 @@ export default class Timer extends BaseComponent {
     if (screen === 'GAME') this.startTimer();
   }
 
-  handleStoreUpdate = (state) => {
+  handleStoreUpdate = (state, { action }) => {
+    if (
+      action === 'GameWin' ||
+      action === 'GameLose' ||
+      appStore.getState().score >= 100
+    ) {
+      this.stopTimer();
+      return;
+    }
     const { screen, time = 0 } = state;
     this.updateDisplay(time);
     if (screen === 'GAME') {

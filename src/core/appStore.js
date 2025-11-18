@@ -27,6 +27,8 @@ const initial = {
   shuffleCount: 5,
 
   gameStatus: 'INGAME',
+
+  steps: 0,
 };
 
 // --- Пытаемся загрузить сохранение ---

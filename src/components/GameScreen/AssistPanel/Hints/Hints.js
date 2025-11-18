@@ -8,7 +8,10 @@ export default class Hints extends BaseComponent {
   constructor(parent) {
     super({
       element: 'div',
-      classes: [styles.hints],
+      classes:
+        appStore.getState().hints === 0
+          ? [styles.hints, 'inactive-dark']
+          : [styles.hints],
       content: 'Hints',
       parent,
     });
@@ -86,6 +89,11 @@ export default class Hints extends BaseComponent {
 
       const hints = pairs.length > 5 ? '5+' : pairs.length;
       const countComponent = this.childrenComponents[0];
+      if (hints === 0) {
+        this.setClasses('inactive-dark');
+      } else {
+        this.removeClasses('inactive-dark');
+      }
       countComponent?.setContent(hints);
     }
   };

@@ -1,5 +1,10 @@
 import BaseComponent from '@/core/BaseComponent';
+import Title from '../Title/Title';
 import styles from './Modal.module';
+import Stats from '../Stats/Stats';
+import { dispatch } from '../../core/dispatcher';
+import soundMenuClick from '@/assets/sounds/panel-click.mp3';
+import appStore from '@/core/appStore';
 
 export default class Modal extends BaseComponent {
   constructor(parent) {
@@ -14,6 +19,96 @@ export default class Modal extends BaseComponent {
     this.setListeners({
       click: this.handleClick,
     });
+
+    this.render();
+  }
+
+  render() {
+    const container = new BaseComponent({
+      element: 'div',
+      classes: styles.container,
+      parent: this,
+    });
+
+    this.setChildren([container]);
+
+    const title = new Title({
+      element: 'h2',
+      content: 'Congrats! You won!',
+      parent: container,
+    });
+
+    const stats = new Stats({ parent: container });
+
+    const menu = new BaseComponent({
+      element: 'div',
+      classes: styles.menu,
+      parent: container,
+    });
+
+    container.setChildren([title, stats, menu]);
+
+    const toPlay = new Title({
+      element: 'h3',
+      content: 'Play Again',
+      parent: container,
+      listeners: {
+        click: () => {
+          if (appStore.getState().sound === 'ON') {
+            const click = new Audio(soundMenuClick);
+            click.play();
+          }
+          this.parent.hide();
+          setTimeout(() => {
+            dispatch({ type: `steps_RESET`, from: 'NewGameBtnReset' });
+            dispatch({ type: `gameStatus_RESET`, from: 'NewGameBtnReset' });
+            dispatch({ type: `shuffle_RESET`, from: 'Reset' });
+            dispatch({ type: `addNums_RESET`, from: 'Reset' });
+            dispatch({ type: `revert_RESET`, from: 'Reset' });
+            dispatch({ type: `score_RESET`, from: 'Reset' });
+            dispatch({ type: `timer_RESET`, from: 'Reset' });
+            dispatch({ type: `eraser_RESET`, from: 'Reset' });
+            dispatch({ type: `grid_RESET`, from: 'Reset' });
+            dispatch({ type: `screen_GAME`, from: 'NewGameBtn' });
+            dispatch({
+              type: 'prevScreen_RESET',
+              from: 'Reset',
+              prevScreen: 'START',
+            });
+          }, 300);
+        },
+      },
+    });
+
+    const toResults = new Title({
+      element: 'h3',
+      content: 'To Results',
+      parent: container,
+    });
+
+    const toMenu = new Title({
+      element: 'h3',
+      content: 'To Menu',
+      parent: container,
+      listeners: {
+        click: () => {
+          if (appStore.getState().sound === 'ON') {
+            const click = new Audio(soundMenuClick);
+            click.play();
+          }
+          dispatch({ type: `timer_RESET`, from: 'Modal' });
+          dispatch({
+            type: `screen_START`,
+            from: 'Modal',
+          });
+          setTimeout(() => {
+            this?.parent.children.forEach((c) => c.remove());
+          }, 300);
+        },
+      },
+    });
+
+    menu.setChildren([toPlay, toResults, toMenu]);
   }
 
   handleClick() {}

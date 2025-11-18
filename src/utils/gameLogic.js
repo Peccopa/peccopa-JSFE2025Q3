@@ -67,7 +67,7 @@ function checkPair(state, first, second) {
 
     if (first.value === 5 && second.value === 5) state.score += 3;
     else if (first.value + second.value === 10) state.score += 2;
-    else state.score += 1;
+    else state.score += 1; //1
 
     playSound(state, successSound);
   } else {

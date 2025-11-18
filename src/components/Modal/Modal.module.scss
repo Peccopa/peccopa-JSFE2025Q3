@@ -11,7 +11,7 @@
   width: 100%;
   width: 36rem;
   min-height: 36rem;
-  padding: 3rem;
+  padding: 1rem;
   border: 0.1rem solid var(--color-dark);
   background-color: var(--color-light);
   box-shadow: 0 4px 6px rgb(0 0 0 / 45%);
@@ -21,9 +21,18 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36rem;
+  padding: 3rem 3rem 2rem;
+  border: 0.2rem solid var(--color-dark);
 
-  h2,
-  a {
+  h2 {
+    border-bottom: 0.2rem solid var(--color-dark);
+  }
+
+  h3 {
     cursor: pointer;
 
     @media (hover: hover) and (pointer: fine) {
@@ -32,9 +41,11 @@
       }
     }
   }
-}
 
-.disabled {
-  pointer-events: none;
-  opacity: 0.2;
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: space-between;
+  }
 }

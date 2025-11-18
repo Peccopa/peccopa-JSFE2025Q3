@@ -4,7 +4,7 @@ export default class BaseComponent {
   #parent = null;
   #listeners = [];
 
-  constructor({ element, namespace, parent, ...rest }) {
+  constructor({ element = 'div', namespace, parent, ...rest }) {
     if (!element) {
       throw new Error('Provide a valid `element`.');
     }

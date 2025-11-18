@@ -22,22 +22,31 @@ export default class Reset extends BaseComponent {
     });
   }
 
-  handleClick() {
+  handleClick = () => {
     if (appStore.getState().sound === 'ON') {
       const click = new Audio(soundPanelClick);
       click.play();
     }
-
-    dispatch({ type: `shuffle_RESET`, from: 'Reset' });
-    dispatch({ type: `addNums_RESET`, from: 'Reset' });
-    dispatch({ type: `revert_RESET`, from: 'Reset' });
-    dispatch({ type: `score_RESET`, from: 'Reset' });
-    dispatch({ type: `timer_RESET`, from: 'Reset' });
-    dispatch({ type: `eraser_RESET`, from: 'Reset' });
-    dispatch({ type: `grid_RESET`, from: 'Reset' });
-    dispatch({ type: `screen_GAME`, from: 'NewGameBtn' });
-    dispatch({ type: 'prevScreen_RESET', from: 'Reset', prevScreen: 'START' });
-  }
+    this.parent.parent.hide();
+    setTimeout(() => {
+      dispatch({ type: `steps_RESET`, from: 'NewGameBtnReset' });
+      dispatch({ type: `gameStatus_RESET`, from: 'NewGameBtnReset' });
+      dispatch({ type: `shuffle_RESET`, from: 'Reset' });
+      dispatch({ type: `addNums_RESET`, from: 'Reset' });
+      dispatch({ type: `revert_RESET`, from: 'Reset' });
+      dispatch({ type: `score_RESET`, from: 'Reset' });
+      dispatch({ type: `timer_RESET`, from: 'Reset' });
+      dispatch({ type: `eraser_RESET`, from: 'Reset' });
+      dispatch({ type: `grid_RESET`, from: 'Reset' });
+      dispatch({ type: `screen_GAME`, from: 'NewGameBtn' });
+      dispatch({
+        type: 'prevScreen_RESET',
+        from: 'Reset',
+        prevScreen: 'START',
+      });
+      this.parent.parent.show();
+    }, 300);
+  };
 
   onUnmount() {
     // Удаляем дочерние компоненты
