@@ -29,6 +29,7 @@ export default class Settings extends BaseComponent {
       click.play();
     }
     dispatch({ type: `screen_SETTINGS`, from: 'IngameSettings', event });
+    console.log(appStore.getState());
   }
 
   onUnmount() {

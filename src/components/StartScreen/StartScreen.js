@@ -111,12 +111,13 @@ export default class StartScreen extends BaseComponent {
     const gameResults = new Title({
       element: 'h2',
       content: `RESULTS`,
-      classes: appStore.getState().hasResults ? [] : styles.disabled,
+      classes: appStore.getState().results.length === 0 ? styles.disabled : [],
       listeners: {
         click: this.onResultsClick,
       },
       parent: container,
     });
+    console.log(appStore.getState().results);
 
     // GAME MODE SWITCHER
     this.gameMode = new Title({

@@ -87,6 +87,26 @@ export default class Modal extends BaseComponent {
       element: 'h3',
       content: 'To Results',
       parent: container,
+      listeners: {
+        click: () => {
+          if (appStore.getState().sound === 'ON') {
+            const click = new Audio(soundMenuClick);
+            click.play();
+          }
+          dispatch({ type: `timer_RESET`, from: 'Modal' });
+          dispatch({
+            type: `screen_RESULTS`,
+            from: 'Modal',
+          });
+          console.log(appStore.getState());
+          // dispatch({
+          //   type: 'prevScreen_RESET',
+          //   from: 'Modal',
+          //   prevScreen: 'RESULTS',
+          // });
+          console.log(appStore.getState());
+        },
+      },
     });
 
     const toMenu = new Title({
@@ -104,9 +124,6 @@ export default class Modal extends BaseComponent {
             type: `screen_START`,
             from: 'Modal',
           });
-          setTimeout(() => {
-            this?.parent.children.forEach((c) => c.remove());
-          }, 300);
         },
       },
     });

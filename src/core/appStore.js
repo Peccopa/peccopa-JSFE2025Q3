@@ -31,6 +31,8 @@ const initial = {
   gameStatus: 'INGAME',
 
   steps: 0,
+
+  results: [{}],
 };
 
 // --- Пытаемся загрузить сохранение ---
