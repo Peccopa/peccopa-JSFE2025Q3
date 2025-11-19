@@ -108,12 +108,32 @@ export function appReducer(state, signal) {
     case 'gameStatus_WIN':
       return save({
         ...state,
+        results: [
+          ...state.results,
+          {
+            gameMode: state.gameMode,
+            score: state.score,
+            gameStatus: 'WIN',
+            time: state.time,
+            steps: state.steps,
+          },
+        ],
         gameStatus: 'WIN',
       });
 
     case 'gameStatus_LOSE':
       return save({
         ...state,
+        results: [
+          ...state.results,
+          {
+            gameMode: state.gameMode,
+            score: state.score,
+            gameStatus: 'LOSE',
+            time: state.time,
+            steps: state.steps,
+          },
+        ],
         gameStatus: 'LOSE',
       });
 
@@ -138,6 +158,7 @@ export function appReducer(state, signal) {
       return save({
         ...state,
         saveGame: structuredClone(state),
+        results: structuredClone(state.results),
       });
 
     case 'continue_GAME':
@@ -146,6 +167,7 @@ export function appReducer(state, signal) {
         saveGame: structuredClone(state.saveGame),
         sound: state.sound,
         theme: state.theme,
+        results: state.results,
       });
 
     default:

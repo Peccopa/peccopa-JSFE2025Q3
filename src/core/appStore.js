@@ -32,7 +32,7 @@ const initial = {
 
   steps: 0,
 
-  results: [{}],
+  results: [],
 };
 
 // --- Пытаемся загрузить сохранение ---

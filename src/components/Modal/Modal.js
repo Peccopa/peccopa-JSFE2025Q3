@@ -7,11 +7,11 @@ import soundMenuClick from '@/assets/sounds/panel-click.mp3';
 import appStore from '@/core/appStore';
 
 export default class Modal extends BaseComponent {
-  constructor(parent) {
+  constructor(props) {
     super({
       element: 'div',
       classes: [styles.modal, 'hidden'],
-      parent,
+      ...props,
     });
 
     this.handleClick = this.handleClick.bind(this);
@@ -41,7 +41,10 @@ export default class Modal extends BaseComponent {
       parent: container,
     });
 
-    const stats = new Stats({ parent: container });
+    const stats = new Stats(
+      { parent: container },
+      appStore.getState().results.at(-1)
+    );
 
     const menu = new BaseComponent({
       element: 'div',

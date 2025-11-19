@@ -1,10 +1,8 @@
 import BaseComponent from '@/core/BaseComponent';
 import styles from './ResultsScreen.module';
-// import Title from '../Title/Title';
-// import { dispatch } from '../../core/dispatcher';
 import Back from '../Back/Back';
 import appStore from '../../core/appStore';
-// import soundMenuClick from '@/assets/sounds/panel-click.mp3';
+import Stats from '../Stats/Stats';
 
 export default class ResultsScreen extends BaseComponent {
   constructor(parent) {
@@ -26,7 +24,15 @@ export default class ResultsScreen extends BaseComponent {
       classes: styles.container,
     });
 
-    this.setChildren([container.setChildren([]), new Back(this)]);
+    const children = [];
+    const results = appStore.getState().results;
+    const sorted = [...results].sort((a, b) => a.time - b.time);
+    sorted.forEach((e, i) => {
+      if (i >= 5) return;
+      children.push(new Stats({ parent: container }, e));
+    });
+
+    this.setChildren([container.setChildren(children), new Back(this)]);
   }
 
   onUnmount() {

@@ -1,14 +1,16 @@
 import BaseComponent from '@/core/BaseComponent';
-import appStore from '../../core/appStore';
+// import appStore from '../../core/appStore';
 import styles from './Stats.module';
 
 export default class Stats extends BaseComponent {
-  constructor(props) {
+  constructor(props, results) {
     super({
       element: 'div',
       classes: [styles.stats],
       ...props,
     });
+
+    this.results = results;
 
     this.handleClick = this.handleClick.bind(this);
 
@@ -22,28 +24,28 @@ export default class Stats extends BaseComponent {
   render() {
     const mode = new BaseComponent({
       element: 'p',
-      content: `mode: ${appStore.getState().gameMode}`,
+      content: `mode: ${this.results.gameMode}`,
       parent: this,
     });
 
     const score = new BaseComponent({
       element: 'p',
-      content: `score: ${appStore.getState().score}`,
+      content: `score: ${this.results.score}`,
       parent: this,
     });
 
     const status = new BaseComponent({
       element: 'p',
-      content: `status: ${appStore.getState().gameStatus === 'WIN' ? '🏆' : '❌'}`,
+      content: `status: ${this.results.gameStatus === 'WIN' ? '🏆' : '❌'}`,
       parent: this,
     });
 
-    function getTime() {
-      const seconds = appStore.getState().time;
+    const getTime = () => {
+      const seconds = this.results.time;
       const m = String(Math.floor(seconds / 60)).padStart(2, '0');
       const s = String(seconds % 60).padStart(2, '0');
       return `${m}:${s}`;
-    }
+    };
 
     const time = new BaseComponent({
       element: 'p',
@@ -53,7 +55,7 @@ export default class Stats extends BaseComponent {
 
     const steps = new BaseComponent({
       element: 'p',
-      content: `steps: ${Math.floor(appStore.getState().steps)}`,
+      content: `steps: ${Math.floor(this.results.steps)}`,
       parent: this,
     });
 
