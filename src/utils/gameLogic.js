@@ -58,16 +58,16 @@ function checkPair(state, first, second) {
     first.value + second.value === 10 ||
     (first.value === 5 && second.value === 5);
 
+  if (first.value === 5 && second.value === 5) state.score += 3;
+  else if (first.value + second.value === 10) state.score += 2;
+  else state.score += 1;
+
   if (isPair) {
     [first, second].forEach((c) => {
       c.value = '';
       c.selected = false;
       c.active = false;
     });
-
-    if (first.value === 5 && second.value === 5) state.score += 3;
-    else if (first.value + second.value === 10) state.score += 2;
-    else state.score += 1; //1
 
     playSound(state, successSound);
   } else {
