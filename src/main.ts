@@ -1,5 +1,8 @@
-import './style.scss';
+import App from './components/App/App';
 
-const title = document.createElement('h1');
-title.textContent = 'RSS Puzzle';
-document.body.append(title);
+const app = new App();
+if (app.element) document.body.append(app.element);
+
+window.addEventListener('load', () => {
+  app.show();
+});

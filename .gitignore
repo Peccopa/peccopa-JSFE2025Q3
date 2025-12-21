@@ -23,5 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# helpers
-helpers
+# tmp
+_tmp
