@@ -7,6 +7,7 @@ $text-main: 16px;
 // === COLORS ===
 $color-dark: #000;
 $color-light: #fff;
+$color-brand: #ff6347;
 $color-shadow-1: #eff0f1;
 $color-shadow-2: #c9ced1;
 $color-shadow-3: #52545c;
@@ -25,6 +26,7 @@ $mobile-width: 380px;
   --text-main: #{$text-main}px;
   --color-dark: #{$color-dark};
   --color-light: #{$color-light};
+  --color-brand: #{$color-brand};
   --color-shadow-1: #{$color-shadow-1};
   --color-shadow-2: #{$color-shadow-2};
   --color-shadow-3: #{$color-shadow-3};
@@ -34,6 +36,7 @@ $mobile-width: 380px;
 [data-theme='DARK'] {
   --color-dark: #c9d1d9;
   --color-light: #0d1117;
+  --color-brand: #ff6347;
   --color-shadow-1: #161b22;
   --color-shadow-2: #21262d;
   --color-shadow-3: #30363d;

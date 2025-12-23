@@ -19,5 +19,6 @@ export interface BaseComponentProps {
   type?: string;
   alt?: string;
   name?: string;
+  lfor?: string;
   placeholder?: string;
 }

@@ -1,0 +1,10 @@
+@use '../../styles/variables' as *;
+
+.input {
+  display: block;
+  height: 2rem;
+  &:focus {
+    border: 0px;
+    outline: 1.5px solid var(--color-brand);
+  }
+}

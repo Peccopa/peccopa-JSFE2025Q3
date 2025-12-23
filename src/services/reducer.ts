@@ -11,8 +11,8 @@ export default function reducer(state: State, signal: Signal) {
   };
 
   switch (signal.action) {
-    case 'sound_TOGGLE':
-      return save({ ...state, sound: state.sound ? 'OFF' : 'ON' });
+    case 'toggle_sound':
+      return save({ ...state, sound: !state.sound });
 
     default:
       return state;

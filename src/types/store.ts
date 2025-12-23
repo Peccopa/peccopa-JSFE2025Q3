@@ -1,4 +1,5 @@
 export type State = {
+  page: string;
   userName: string;
   userSurname: string;
   level: number;

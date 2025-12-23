@@ -2,6 +2,7 @@ import Store from '../core/Store';
 import type { State } from '../types/store';
 
 const initial: State = {
+  page: 'Login',
   userName: '',
   userSurname: '',
   level: 1,
@@ -23,7 +24,8 @@ function loadFromLocalStorage() {
 }
 
 const saved = loadFromLocalStorage();
-const appStore = new Store(saved || initial);
+// const appStore = new Store(saved || initial); // prod
+const appStore = new Store(initial); // dev
 
 if (!saved) {
   localStorage.setItem('appStore', JSON.stringify(appStore.getState()));

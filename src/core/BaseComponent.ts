@@ -14,8 +14,8 @@ export default class BaseComponent {
 
   // === CONSTRUCTOR ===
   constructor({
-    tag = 'div',
-    parent = null,
+    tag,
+    parent,
     children,
     classes,
     listeners,
@@ -28,6 +28,7 @@ export default class BaseComponent {
     type,
     alt,
     name,
+    lfor,
     placeholder,
   }: BaseComponentProps) {
     if (tag) this.createElement(tag);
@@ -44,6 +45,7 @@ export default class BaseComponent {
     if (type) this.setType(type);
     if (alt) this.setAlt(alt);
     if (name) this.setName(name);
+    if (lfor) this.setFor(lfor);
     if (placeholder) this.setPlaceholder(placeholder);
   }
 
@@ -139,6 +141,13 @@ export default class BaseComponent {
       this.#element instanceof HTMLFrameElement
     ) {
       this.#element.name = name;
+    }
+    return this;
+  }
+
+  setFor(value: string) {
+    if (this.#element instanceof HTMLLabelElement) {
+      this.#element.htmlFor = value;
     }
     return this;
   }
