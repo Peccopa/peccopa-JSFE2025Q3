@@ -30,7 +30,7 @@ export default class Button extends BaseComponent {
     this.setContent('Login');
     this.setAttributes({ disabled: true });
     this.setClasses(styles.disabled);
-    this.setListeners({ click: () => dispatch({ action: 'SWITCH_TO_RULES_PAGE' }) });
+    this.setListeners({ click: () => dispatch({ action: 'SWITCH_TO_START_PAGE' }) });
   }
 
   switchButtonState(state: State, signal: Signal) {

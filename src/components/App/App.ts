@@ -5,6 +5,7 @@ import '../../styles/global.scss';
 import appStore from '../../services/appStore';
 import Login from '../Login/Login';
 import type { Signal, State } from '../../types/store';
+import Start from '../Start/Start';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -24,7 +25,7 @@ export default class App extends BaseComponent {
 
     const pages: Record<string, () => void> = {
       Login: this.showLoginPage.bind(this),
-      Rules: this.showRulesPage.bind(this),
+      Start: this.showStartPage.bind(this),
       Game: this.showGamePage.bind(this),
     };
 
@@ -34,19 +35,17 @@ export default class App extends BaseComponent {
 
   switchPage(state: State, signal: Signal) {
     const { action } = signal;
-    if (action === 'SWITCH_TO_RULES_PAGE') this.render();
-    console.log(state);
+    if (action === 'SWITCH_TO_START_PAGE') this.render();
   }
 
   showLoginPage() {
     console.log('Login');
     this.setChildren([new Login({ parent: this })]);
-    return this;
   }
 
-  showRulesPage() {
-    console.log('Rules');
-    return this;
+  showStartPage() {
+    console.log('Start');
+    this.setChildren([new Start({ parent: this })]);
   }
 
   showGamePage() {

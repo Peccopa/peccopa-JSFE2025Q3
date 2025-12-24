@@ -12,8 +12,8 @@ export default function reducer(state: State, signal: Signal) {
       return saveToLocalStorage({ ...state, userSurname: payload });
 
     // SWITCH PAGES
-    case 'SWITCH_TO_RULES_PAGE':
-      return saveToLocalStorage({ ...state, page: 'Rules' });
+    case 'SWITCH_TO_START_PAGE':
+      return saveToLocalStorage({ ...state, page: 'Start' });
     default:
       return state;
   }

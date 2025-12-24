@@ -17,8 +17,8 @@ export type Signal =
       payload: string;
     }
   | {
-      action: 'SWITCH_TO_RULES_PAGE';
-      payload: string;
+      action: 'SWITCH_TO_START_PAGE';
+      payload?: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

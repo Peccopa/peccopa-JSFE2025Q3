@@ -24,8 +24,8 @@ function loadFromLocalStorage() {
 }
 
 const saved = loadFromLocalStorage();
-// const appStore = new Store(saved || initial); // prod
-const appStore = new Store(initial); // dev
+const appStore = new Store(saved || initial); // prod
+// const appStore = new Store(initial); // dev
 
 if (!saved) {
   localStorage.setItem('appStore', JSON.stringify(appStore.getState()));
