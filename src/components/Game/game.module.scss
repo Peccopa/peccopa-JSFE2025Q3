@@ -1,0 +1,15 @@
+@use '../../styles/variables' as *;
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  width: 36rem;
+  min-height: 36rem;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 45%);
+  padding: 2rem;
+}

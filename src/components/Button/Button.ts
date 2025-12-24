@@ -23,6 +23,13 @@ export default class Button extends BaseComponent {
   render() {
     const { page } = appStore.getState();
     if (page === 'Login') this.showLoginButton();
+    if (page === 'Start') this.showStartButton();
+  }
+
+  showStartButton() {
+    this.setType('button');
+    this.setContent('Start');
+    this.setListeners({ click: () => dispatch({ action: 'SWITCH_TO_GAME_PAGE' }) });
   }
 
   showLoginButton() {

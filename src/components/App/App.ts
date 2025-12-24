@@ -6,6 +6,7 @@ import appStore from '../../services/appStore';
 import Login from '../Login/Login';
 import type { Signal, State } from '../../types/store';
 import Start from '../Start/Start';
+import Game from '../Game/Game';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -35,7 +36,7 @@ export default class App extends BaseComponent {
 
   switchPage(state: State, signal: Signal) {
     const { action } = signal;
-    if (action === 'SWITCH_TO_START_PAGE') this.render();
+    if (action === 'SWITCH_TO_START_PAGE' || action === 'SWITCH_TO_GAME_PAGE') this.render();
   }
 
   showLoginPage() {
@@ -50,6 +51,6 @@ export default class App extends BaseComponent {
 
   showGamePage() {
     console.log('Game');
-    return this;
+    this.setChildren([new Game({ parent: this })]);
   }
 }
