@@ -242,6 +242,13 @@ export default class BaseComponent {
     return this;
   }
 
+  removeChildren() {
+    const children = [...this.#children];
+    this.#children = [];
+    children.forEach((child) => child.remove());
+    return this;
+  }
+
   // === REMOVE COMPONENT ===
   remove() {
     this.removeListeners();

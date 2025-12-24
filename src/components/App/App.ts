@@ -4,6 +4,7 @@ import styles from './app.module.scss';
 import '../../styles/global.scss';
 import appStore from '../../services/appStore';
 import Login from '../Login/Login';
+import type { Signal, State } from '../../types/store';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -13,17 +14,28 @@ export default class App extends BaseComponent {
       ...props,
     });
 
+    this.subscriptions = appStore.subscribe([(state, signal) => this.switchPage(state, signal)]);
+
     this.render();
   }
 
   render() {
+    if (this.children.length > 0) this.removeChildren();
+
     const pages: Record<string, () => void> = {
       Login: this.showLoginPage.bind(this),
       Rules: this.showRulesPage.bind(this),
       Game: this.showGamePage.bind(this),
     };
 
-    pages[appStore.getState().page]?.();
+    const currentPageName = appStore.getState().page;
+    pages[currentPageName]();
+  }
+
+  switchPage(state: State, signal: Signal) {
+    const { action } = signal;
+    if (action === 'SWITCH_TO_RULES_PAGE') this.render();
+    console.log(state);
   }
 
   showLoginPage() {

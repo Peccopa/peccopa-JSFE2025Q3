@@ -28,7 +28,7 @@ export default class Store {
     return subscribers.map((subscriber) => {
       const signal: Signal = {
         action: 'init',
-        from: 'store',
+        payload: '',
       };
       this.#listeners.add(subscriber);
       subscriber(this.getState(), signal);

@@ -2,9 +2,9 @@
 
 .input {
   display: block;
-  height: 2rem;
-  &:focus {
-    border: 0px;
-    outline: 1.5px solid var(--color-brand);
-  }
+  height: 3rem;
+}
+
+.error {
+  background: color-mix(in srgb, var(--color-brand) 25%, transparent);
 }

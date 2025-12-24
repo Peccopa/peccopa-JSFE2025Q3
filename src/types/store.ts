@@ -9,7 +9,7 @@ export type State = {
 
 export type Signal = {
   action: string;
-  from: string;
+  payload?: string;
 };
 
 export type StoreListener = (state: State, signal: Signal) => void;
