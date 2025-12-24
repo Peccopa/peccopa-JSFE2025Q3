@@ -7,9 +7,18 @@ export type State = {
   sound: boolean;
 };
 
-export type Signal = {
-  action: string;
-  payload?: string;
-};
+export type Signal =
+  | {
+      action: 'FIRST_NAME_INPUT_CHANGE';
+      payload: string;
+    }
+  | {
+      action: 'SURNAME_INPUT_CHANGE';
+      payload: string;
+    }
+  | {
+      action: 'SWITCH_TO_RULES_PAGE';
+      payload: string;
+    };
 
 export type StoreListener = (state: State, signal: Signal) => void;
