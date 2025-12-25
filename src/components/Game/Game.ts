@@ -1,6 +1,7 @@
 import type { BaseComponentProps } from '../../types/components';
 import BaseComponent from '../../core/BaseComponent';
 import styles from './game.module.scss';
+import Button from '../Button/Button';
 
 export default class Game extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -14,6 +15,7 @@ export default class Game extends BaseComponent {
   }
 
   render() {
+    this.setChildren([new Button({ parent: this })]);
     return this;
   }
 }

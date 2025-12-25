@@ -1,34 +1,31 @@
 import Store from '../core/Store';
 import type { State } from '../types/store';
 
-const initial: State = {
+const initialState: State = {
   page: 'Login',
   userName: '',
   userSurname: '',
+  logIn: false,
   level: 1,
   round: 1,
   sound: true,
 };
 
+function normalizeState(state: State): State {
+  if (state.logIn) return { ...state, page: 'Start' };
+  if (!state.logIn) return { ...state, userName: '', userSurname: '' };
+  return state;
+}
+
 function loadFromLocalStorage() {
-  try {
-    const raw = localStorage.getItem('appStore');
-    if (!raw) return null;
-    const data = JSON.parse(raw);
-    if (typeof data !== 'object' || data === null) return null;
-    return data;
-  } catch (err) {
-    console.warn("Couldn't load localStorage", err);
-    return null;
-  }
+  const data = localStorage.getItem('appStore');
+  if (!data) return null;
+  const state = JSON.parse(data);
+  return normalizeState(state);
 }
 
-const saved = loadFromLocalStorage();
-const appStore = new Store(saved || initial); // prod
-// const appStore = new Store(initial); // dev
-
-if (!saved) {
-  localStorage.setItem('appStore', JSON.stringify(appStore.getState()));
-}
+const currentState = loadFromLocalStorage() || structuredClone(initialState);
+localStorage.setItem('appStore', JSON.stringify(currentState));
+const appStore = new Store(initialState, currentState);
 
 export default appStore;

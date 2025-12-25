@@ -24,6 +24,7 @@ export default class Button extends BaseComponent {
     const { page } = appStore.getState();
     if (page === 'Login') this.showLoginButton();
     if (page === 'Start') this.showStartButton();
+    if (page === 'Game') this.showLogotButton();
   }
 
   showStartButton() {
@@ -37,7 +38,23 @@ export default class Button extends BaseComponent {
     this.setContent('Login');
     this.setAttributes({ disabled: true });
     this.setClasses(styles.disabled);
-    this.setListeners({ click: () => dispatch({ action: 'SWITCH_TO_START_PAGE' }) });
+    this.setListeners({
+      click: () => {
+        dispatch({ action: 'LOG_IN' });
+        dispatch({ action: 'SWITCH_TO_START_PAGE' });
+      },
+    });
+  }
+
+  showLogotButton() {
+    this.setType('button');
+    this.setContent('Logout');
+    this.setListeners({
+      click: () => {
+        dispatch({ action: 'LOG_OUT' });
+        dispatch({ action: 'SWITCH_TO_LOGIN_PAGE' });
+      },
+    });
   }
 
   switchButtonState(state: State, signal: Signal) {

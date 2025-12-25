@@ -34,9 +34,14 @@ export default class App extends BaseComponent {
     pages[currentPageName]();
   }
 
-  switchPage(state: State, signal: Signal) {
+  switchPage(_state: State, signal: Signal) {
     const { action } = signal;
-    if (action === 'SWITCH_TO_START_PAGE' || action === 'SWITCH_TO_GAME_PAGE') this.render();
+    if (
+      action === 'SWITCH_TO_START_PAGE' ||
+      action === 'SWITCH_TO_GAME_PAGE' ||
+      action === 'SWITCH_TO_LOGIN_PAGE'
+    )
+      this.render();
   }
 
   showLoginPage() {
