@@ -58,9 +58,7 @@ export default class Button extends BaseComponent {
   }
 
   switchButtonState(state: State, signal: Signal) {
-    const { action } = signal;
-
-    if (action === 'FIRST_NAME_INPUT_CHANGE' || action === 'SURNAME_INPUT_CHANGE') {
+    if (signal.action === 'FIRST_NAME_INPUT_CHANGE' || signal.action === 'SURNAME_INPUT_CHANGE') {
       const { userName, userSurname } = state;
       const regex = /^[A-Z][a-zA-Z-]*$/;
       const MIN_LENGTH_FIRST_NAME = 3;

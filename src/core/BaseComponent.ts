@@ -66,6 +66,10 @@ export default class BaseComponent {
     return this.#parent ? this.#parent.root : this;
   }
 
+  get content(): string {
+    return this.element?.textContent || '';
+  }
+
   // === SETTERS ===
   setContent(content: string | number | Node) {
     if (!this.#element) return this;

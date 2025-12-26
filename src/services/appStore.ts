@@ -8,6 +8,7 @@ const initialState: State = {
   logIn: false,
   level: 1,
   round: 1,
+  step: 1,
   sound: true,
 };
 

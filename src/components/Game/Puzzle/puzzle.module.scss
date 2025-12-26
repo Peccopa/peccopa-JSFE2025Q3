@@ -1,0 +1,9 @@
+@use '../../../styles/variables' as *;
+
+.puzzle {
+  display: flex;
+  // width: 100%;
+  gap: 1rem;
+  min-height: 40rem;
+  max-width: 74.8rem;
+}

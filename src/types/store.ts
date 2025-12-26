@@ -5,6 +5,7 @@ export type State = {
   logIn: boolean;
   level: number;
   round: number;
+  step: number;
   sound: boolean;
 };
 
@@ -48,6 +49,14 @@ export type Signal =
     }
   | {
       action: 'SWITCH_TO_LOGIN_PAGE';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_SOURCE_WORD';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_PUZZLE_WORD';
       payload?: string;
     };
 
