@@ -24,7 +24,7 @@ export default class Button extends BaseComponent {
     const { page } = appStore.getState();
     if (page === 'Login') this.showLoginButton();
     if (page === 'Start') this.showStartButton();
-    if (page === 'Game') this.showLogotButton();
+    if (this.id === 'logout-button') this.showLogotButton();
   }
 
   showStartButton() {

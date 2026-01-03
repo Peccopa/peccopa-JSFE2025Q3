@@ -22,3 +22,7 @@ export interface BaseComponentProps {
   lfor?: string;
   placeholder?: string;
 }
+
+export interface SourceProps extends BaseComponentProps {
+  words: string[];
+}

@@ -70,6 +70,10 @@ export default class BaseComponent {
     return this.element?.textContent || '';
   }
 
+  get id(): string {
+    return this.element?.id || '';
+  }
+
   // === SETTERS ===
   setContent(content: string | number | Node) {
     if (!this.#element) return this;

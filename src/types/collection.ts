@@ -1,14 +1,14 @@
-export interface Collection {
+export interface Level {
   rounds: Round[];
   roundsCount: number;
 }
 
 export interface Round {
-  levelData: LevelData;
-  words: Step[];
+  levelData: Data;
+  words: Row[];
 }
 
-export interface LevelData {
+export interface Data {
   id: string;
   name: string;
   author: string;
@@ -17,7 +17,7 @@ export interface LevelData {
   cutSrc: string;
 }
 
-export interface Step {
+export interface Row {
   id: number;
   word: string;
   wordTranslate: string;

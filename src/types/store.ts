@@ -5,7 +5,7 @@ export type State = {
   logIn: boolean;
   level: number;
   round: number;
-  step: number;
+  row: number;
   sound: boolean;
 };
 
@@ -53,11 +53,11 @@ export type Signal =
     }
   | {
       action: 'CLICK_ON_SOURCE_WORD';
-      payload?: string;
+      payload?: { content: string; width: number };
     }
   | {
       action: 'CLICK_ON_PUZZLE_WORD';
-      payload?: string;
+      payload?: { content: string; width: number };
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

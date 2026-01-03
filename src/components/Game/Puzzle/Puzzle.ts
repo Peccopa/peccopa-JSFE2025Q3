@@ -1,9 +1,7 @@
 import type { BaseComponentProps } from '../../../types/components';
 import BaseComponent from '../../../core/BaseComponent';
 import styles from './puzzle.module.scss';
-import appStore from '../../../services/appStore';
-import type { Signal, State } from '../../../types/store';
-import Word from '../Word/Word';
+import Row from '../Row/Row';
 
 export default class Puzzle extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -14,19 +12,27 @@ export default class Puzzle extends BaseComponent {
       ...props,
     });
 
-    this.subscriptions = appStore.subscribe([(state, signal) => this.createWord(state, signal)]);
-
     this.render();
   }
 
-  render() {
-    return this;
+  async render() {
+    this.showPuzzle();
   }
 
-  createWord(_state: State, signal: Signal) {
-    if (signal.action === 'CLICK_ON_SOURCE_WORD') {
-      const word = new Word({ parent: this, content: signal.payload });
-      this.setChildren([word]);
-    }
+  showPuzzle() {
+    this.setChildren([
+      new Row({ parent: this, id: '1' }),
+      new Row({ parent: this, id: '2' }),
+      new Row({ parent: this, id: '3' }),
+      new Row({ parent: this, id: '4' }),
+      new Row({ parent: this, id: '5' }),
+      new Row({ parent: this, id: '6' }),
+      new Row({ parent: this, id: '7' }),
+      new Row({ parent: this, id: '8' }),
+      new Row({ parent: this, id: '9' }),
+      new Row({ parent: this, id: '10' }),
+    ]);
   }
 }
+
+// this.element.style.backgroundImage = `linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),url('${url}')`;
