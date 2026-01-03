@@ -8,6 +8,8 @@ import appStore from '../../services/appStore';
 import { BASE_URL } from '../../constants/constants';
 import sendRequest from '../../utils/sendRequest';
 import Panel from './Panel/Panel';
+import type { Signal, State } from '../../types/store';
+import dispatch from '../../services/dispatcher';
 
 export default class Game extends BaseComponent {
   level: Level | undefined = undefined;
@@ -26,6 +28,11 @@ export default class Game extends BaseComponent {
       classes: styles.game,
       ...props,
     });
+
+    this.subscriptions = appStore.subscribe([
+      (state, signal) => this.checkRowWords(state, signal),
+      (state, signal) => this.continueButtonClick(state, signal),
+    ]);
 
     this.render();
   }
@@ -68,5 +75,53 @@ export default class Game extends BaseComponent {
 
   getWords() {
     this.words = this.row?.textExample.split(' ');
+  }
+
+  checkRowWords(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_ON_SOURCE_WORD') {
+      setTimeout(() => {
+        const currentRow = this.findChild('Puzzle')?.children[appStore.getState().row - 1].children;
+        const rowContent = currentRow?.map((e) => e.content.toLowerCase()).join('');
+        const sourceContent = this.words?.map((e) => e.toLowerCase()).join('');
+        if (rowContent === sourceContent) {
+          dispatch({ action: 'ROW_EQUAL_SOURCE', payload: { row: appStore.getState().row } });
+        }
+      }, 0);
+    }
+    return this;
+  }
+
+  continueButtonClick(_state: State, signal: Signal) {
+    if (signal.action !== 'CLICK_ON_CONTINUE_BUTTON') return;
+
+    if (appStore.getState().row <= 2) {
+      this.nextRow();
+    } else {
+      this.nextRound();
+    }
+  }
+
+  nextRow() {
+    dispatch({ action: 'NEXT_ROW' });
+    this.getRow();
+    this.getWords();
+    this.findChild('Source')?.remove();
+    this.setChildren([new Source({ parent: this, words: this.words ?? [] })]);
+    console.log(this.row, this.words);
+  }
+
+  nextRound() {
+    dispatch({ action: 'NEXT_ROUND' });
+    this.getRound();
+    this.getData();
+    this.getRow();
+    this.getWords();
+    this.findChild('Puzzle')?.remove();
+    this.findChild('Source')?.remove();
+    this.setChildren([
+      new Puzzle({ parent: this }),
+      new Source({ parent: this, words: this.words ?? [] }),
+    ]);
+    console.log(this.row, this.words);
   }
 }

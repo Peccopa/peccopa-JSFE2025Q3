@@ -26,6 +26,12 @@ export default function reducer(states: States, signal: Signal) {
     case 'LOG_OUT':
       return saveToLocalStorage({ ...initialState });
 
+    // CONTINUE BUTTON
+    case 'NEXT_ROW':
+      return saveToLocalStorage({ ...currentState, row: currentState.row + 1 });
+    case 'NEXT_ROUND':
+      return saveToLocalStorage({ ...currentState, row: 1, round: currentState.round + 1 });
+
     default:
       return currentState;
   }

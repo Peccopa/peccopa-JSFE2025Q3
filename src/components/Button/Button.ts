@@ -14,7 +14,8 @@ export default class Button extends BaseComponent {
     });
 
     this.subscriptions = appStore.subscribe([
-      (state, signal) => this.switchButtonState(state, signal),
+      (state, signal) => this.switchLoginButtonState(state, signal),
+      (state, signal) => this.switchContinueButtonState(state, signal),
     ]);
 
     this.render();
@@ -24,7 +25,8 @@ export default class Button extends BaseComponent {
     const { page } = appStore.getState();
     if (page === 'Login') this.showLoginButton();
     if (page === 'Start') this.showStartButton();
-    if (this.id === 'logout-button') this.showLogotButton();
+    if (this.id === 'logout-button') this.showLogoutButton();
+    if (this.id === 'continue-button') this.showContinueButton();
   }
 
   showStartButton() {
@@ -46,7 +48,7 @@ export default class Button extends BaseComponent {
     });
   }
 
-  showLogotButton() {
+  showLogoutButton() {
     this.setType('button');
     this.setContent('Logout');
     this.setListeners({
@@ -57,7 +59,28 @@ export default class Button extends BaseComponent {
     });
   }
 
-  switchButtonState(state: State, signal: Signal) {
+  showContinueButton() {
+    this.setType('button');
+    this.setContent('Continue');
+    this.setAttributes({ disabled: true });
+    this.setClasses(styles.disabled);
+    this.setListeners({
+      click: () => {
+        dispatch({ action: 'CLICK_ON_CONTINUE_BUTTON' });
+        this.setAttributes({ disabled: true });
+        this.setClasses(styles.disabled);
+      },
+    });
+  }
+
+  switchContinueButtonState(_state: State, signal: Signal) {
+    if (signal.action === 'ROW_EQUAL_SOURCE') {
+      this.removeClasses(styles.disabled);
+      this.setAttributes({ disabled: false });
+    }
+  }
+
+  switchLoginButtonState(state: State, signal: Signal) {
     if (signal.action === 'FIRST_NAME_INPUT_CHANGE' || signal.action === 'SURNAME_INPUT_CHANGE') {
       const { userName, userSurname } = state;
       const regex = /^[A-Z][a-zA-Z-]*$/;

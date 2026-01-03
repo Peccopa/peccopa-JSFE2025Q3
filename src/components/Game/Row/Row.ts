@@ -14,7 +14,10 @@ export default class Row extends BaseComponent {
       ...props,
     });
 
-    this.subscriptions = appStore.subscribe([(state, signal) => this.createWord(state, signal)]);
+    this.subscriptions = appStore.subscribe([
+      (state, signal) => this.createWord(state, signal),
+      (state, signal) => this.blockRow(state, signal),
+    ]);
 
     this.render();
   }
@@ -31,10 +34,18 @@ export default class Row extends BaseComponent {
       });
       if (word.element) {
         word.element.style.width = `${signal.payload?.width}px`;
-        console.log(word.element);
       }
 
       this.setChildren([word]);
+    }
+  }
+
+  blockRow(_state: State, signal: Signal) {
+    if (signal.action === 'ROW_EQUAL_SOURCE') {
+      const row = String(signal.payload?.row);
+      if (this.id === row) {
+        this.setClasses(styles.blocked);
+      }
     }
   }
 }

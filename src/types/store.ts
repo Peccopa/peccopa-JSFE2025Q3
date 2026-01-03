@@ -58,6 +58,22 @@ export type Signal =
   | {
       action: 'CLICK_ON_PUZZLE_WORD';
       payload?: { content: string; width: number };
+    }
+  | {
+      action: 'CLICK_ON_CONTINUE_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'ROW_EQUAL_SOURCE';
+      payload?: { row: number };
+    }
+  | {
+      action: 'NEXT_ROW';
+      payload?: { round: number };
+    }
+  | {
+      action: 'NEXT_ROUND';
+      payload?: { round: number };
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

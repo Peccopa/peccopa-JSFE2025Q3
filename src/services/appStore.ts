@@ -13,9 +13,11 @@ const initialState: State = {
 };
 
 function normalizeState(state: State): State {
-  if (state.logIn) return { ...state, page: 'Start' };
-  if (!state.logIn) return { ...state, userName: '', userSurname: '' };
-  return state;
+  const newState = { ...state, level: 1, round: 1, row: 1 };
+
+  if (newState.logIn) return { ...newState, page: 'Start' };
+  if (!newState.logIn) return { ...newState, userName: '', userSurname: '' };
+  return newState;
 }
 
 function loadFromLocalStorage() {
