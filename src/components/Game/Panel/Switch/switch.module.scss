@@ -1,0 +1,37 @@
+@use '../../../../styles/variables' as *;
+
+.switch {
+  height: 4rem;
+  grid-column: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 45%);
+  background-color: var(--color-shadow-1);
+  transition: background-color 0.2s ease-in-out;
+  font-size: 1.8rem;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-shadow-2);
+    }
+
+    &:active {
+      opacity: 0.3;
+      background-color: var(--color-shadow-2);
+      box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+    }
+  }
+}
+
+.active {
+  opacity: 0.3;
+  box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+  &:hover {
+    background-color: var(--color-shadow-1);
+  }
+}

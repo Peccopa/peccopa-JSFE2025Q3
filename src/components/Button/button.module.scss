@@ -12,6 +12,8 @@
   font-size: 1.6rem;
   font-family: $font-main;
 
+  grid-column: span 4;
+
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       background-color: var(--color-shadow-2);
@@ -27,4 +29,5 @@
 .disabled {
   pointer-events: none;
   box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+  border: 0.1rem solid var(--color-shadow-2);
 }

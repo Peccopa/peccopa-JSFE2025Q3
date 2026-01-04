@@ -3,6 +3,7 @@ import BaseComponent from '../../../core/BaseComponent';
 import styles from './panel.module.scss';
 import Button from '../../Button/Button';
 import Hint from './Hint/Hint';
+import Switch from './Switch/Switch';
 
 export default class Panel extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -21,6 +22,7 @@ export default class Panel extends BaseComponent {
       new Button({ parent: this, id: 'logout-button' }),
       new Button({ parent: this, id: 'check-button' }),
       new Button({ parent: this, id: 'continue-button' }),
+      new Switch({ parent: this }),
       new Hint({ parent: this }),
     ]);
   }

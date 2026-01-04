@@ -7,6 +7,7 @@ export type State = {
   round: number;
   row: number;
   sound: boolean;
+  hint: boolean;
 };
 
 export type States = {
@@ -82,6 +83,10 @@ export type Signal =
   | {
       action: 'GET_ROW';
       payload: string;
+    }
+  | {
+      action: 'SWITCH_TRANSLATE_HINT';
+      payload?: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

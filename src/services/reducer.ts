@@ -32,9 +32,11 @@ export default function reducer(states: States, signal: Signal) {
     case 'NEXT_ROUND':
       return saveToLocalStorage({ ...currentState, row: 1, round: currentState.round + 1 });
 
+    // SWITCHERS
+    case 'SWITCH_TRANSLATE_HINT':
+      return saveToLocalStorage({ ...currentState, hint: !currentState.hint });
+
     default:
       return currentState;
   }
 }
-
-// return save({ ...currentState, sound: !currentState.sound });

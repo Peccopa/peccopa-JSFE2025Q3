@@ -21,12 +21,16 @@ export default class Hint extends BaseComponent {
   }
 
   render() {
-    return this;
-    // this.setContent(this.parent?.parent.row.textExampleTranslate);
+    if (!appStore.getState().hint) this.setClasses(styles.hide);
   }
 
   setTranslateText(_state: State, signal: Signal) {
-    if (signal.action !== 'GET_ROW') return;
-    this.setContent(signal.payload);
+    if (signal.action === 'GET_ROW') {
+      this.setContent(signal.payload);
+    }
+    if (signal.action === 'SWITCH_TRANSLATE_HINT') {
+      if (appStore.getState().hint) this.removeClasses(styles.hide);
+      if (!appStore.getState().hint) this.setClasses(styles.hide);
+    }
   }
 }

@@ -208,6 +208,12 @@ export default class BaseComponent {
     return this;
   }
 
+  toggleClasses(classes: string[] | string, force?: boolean) {
+    const arr = Array.isArray(classes) ? classes : [classes];
+    arr.forEach((cls) => this.#element?.classList.toggle(cls, force));
+    return this;
+  }
+
   // === ATTRIBUTES ===
   setAttributes(attributes: AttributesMap) {
     if (!attributes || !this.#element) return this;

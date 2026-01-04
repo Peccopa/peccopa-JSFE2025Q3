@@ -10,6 +10,7 @@ const initialState: State = {
   round: 1,
   row: 1,
   sound: true,
+  hint: true,
 };
 
 function normalizeState(state: State): State {
