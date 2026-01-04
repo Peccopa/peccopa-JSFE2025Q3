@@ -10,6 +10,8 @@ import sendRequest from '../../utils/sendRequest';
 import Panel from './Panel/Panel';
 import type { Signal, State } from '../../types/store';
 import dispatch from '../../services/dispatcher';
+import Word from './Word/Word';
+import getPuzzleWordWidth from '../../utils/getPuzzleWidth';
 
 export default class Game extends BaseComponent {
   level: Level | undefined = undefined;
@@ -32,6 +34,7 @@ export default class Game extends BaseComponent {
     this.subscriptions = appStore.subscribe([
       (state, signal) => this.checkRowWords(state, signal),
       (state, signal) => this.continueButtonClick(state, signal),
+      (state, signal) => this.autoCompleteClick(state, signal),
     ]);
 
     this.render();
@@ -125,7 +128,7 @@ export default class Game extends BaseComponent {
     if (signal.action !== 'CLICK_ON_CONTINUE_BUTTON') return;
 
     const rows = 10;
-    if (appStore.getState().row <= rows) {
+    if (appStore.getState().row < rows) {
       this.nextRow();
     } else {
       this.nextRound();
@@ -154,5 +157,25 @@ export default class Game extends BaseComponent {
       new Source({ parent: this, words: this.words ?? [] }),
     ]);
     console.log(this.row, this.words);
+  }
+
+  autoCompleteClick(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_ON_AUTO_COMPLETE') {
+      this.findChild('Source')?.removeChildren();
+      const currentRow = this.findChild('Puzzle')?.children[appStore.getState().row - 1];
+      currentRow?.removeChildren();
+
+      if (!this.words) return;
+      const words: BaseComponent[] = this.words.map((word) => {
+        return new Word({
+          parent: this,
+          content: word,
+          attributes: { style: `width: ${getPuzzleWordWidth(this.words, word)}px` },
+        });
+      });
+      currentRow?.setChildren(words);
+      currentRow?.setClasses(styles.blocked);
+      dispatch({ action: 'ROW_EQUAL_SOURCE' });
+    }
   }
 }

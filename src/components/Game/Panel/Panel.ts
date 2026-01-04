@@ -22,6 +22,7 @@ export default class Panel extends BaseComponent {
       new Button({ parent: this, id: 'logout-button' }),
       new Button({ parent: this, id: 'check-button' }),
       new Button({ parent: this, id: 'continue-button' }),
+      new Button({ parent: this, id: 'auto-complete' }),
       new Switch({ parent: this }),
       new Hint({ parent: this }),
     ]);

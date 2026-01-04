@@ -17,6 +17,7 @@ export default class Button extends BaseComponent {
       (state, signal) => this.switchLoginButtonState(state, signal),
       (state, signal) => this.switchContinueButtonState(state, signal),
       (state, signal) => this.switchCheckButtonState(state, signal),
+      (state, signal) => this.switchAutoCompleteButtonState(state, signal),
     ]);
 
     this.render();
@@ -29,6 +30,7 @@ export default class Button extends BaseComponent {
     if (this.id === 'logout-button') this.showLogoutButton();
     if (this.id === 'continue-button') this.showContinueButton();
     if (this.id === 'check-button') this.showCheckButton();
+    if (this.id === 'auto-complete') this.showAutoCompleteButton();
   }
 
   showStartButton() {
@@ -87,6 +89,18 @@ export default class Button extends BaseComponent {
     });
   }
 
+  showAutoCompleteButton() {
+    this.setType('button');
+    this.setContent('Auto-Complete');
+    this.setListeners({
+      click: () => {
+        dispatch({ action: 'CLICK_ON_AUTO_COMPLETE' });
+        this.setClasses(styles.disabled);
+        this.setAttributes({ disabled: true });
+      },
+    });
+  }
+
   switchCheckButtonState(_state: State, signal: Signal) {
     if (
       signal.action === 'CLICK_ON_SOURCE_WORD' ||
@@ -114,6 +128,17 @@ export default class Button extends BaseComponent {
     if (signal.action === 'ROW_EQUAL_SOURCE') {
       this.removeClasses(styles.disabled);
       this.setAttributes({ disabled: false });
+    }
+  }
+
+  switchAutoCompleteButtonState(_state: State, signal: Signal) {
+    if (signal.action === 'NEXT_ROW' || signal.action === 'NEXT_ROUND') {
+      this.removeClasses(styles.disabled);
+      this.setAttributes({ disabled: false });
+    }
+    if (this.id === 'auto-complete' && signal.action === 'ROW_EQUAL_SOURCE') {
+      this.setClasses(styles.disabled);
+      this.setAttributes({ disabled: true });
     }
   }
 

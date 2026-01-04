@@ -21,4 +21,8 @@
     border: 0.1rem solid var(--color-brand-1);
     box-shadow: 0 2px 3px var(--color-brand-1);
   }
+
+  .blocked {
+    pointer-events: none;
+  }
 }

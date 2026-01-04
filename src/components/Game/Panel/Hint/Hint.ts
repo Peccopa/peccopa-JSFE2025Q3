@@ -32,5 +32,11 @@ export default class Hint extends BaseComponent {
       if (appStore.getState().hint) this.removeClasses(styles.hide);
       if (!appStore.getState().hint) this.setClasses(styles.hide);
     }
+    if (signal.action === 'ROW_EQUAL_SOURCE') {
+      this.removeClasses(styles.hide);
+    }
+    if (signal.action === 'NEXT_ROW' || signal.action === 'NEXT_ROUND') {
+      if (!appStore.getState().hint) this.setClasses(styles.hide);
+    }
   }
 }
