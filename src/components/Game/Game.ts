@@ -79,22 +79,50 @@ export default class Game extends BaseComponent {
 
   checkRowWords(_state: State, signal: Signal) {
     if (signal.action === 'CLICK_ON_SOURCE_WORD') {
-      setTimeout(() => {
+      queueMicrotask(() => {
         const currentRow = this.findChild('Puzzle')?.children[appStore.getState().row - 1].children;
         const rowContent = currentRow?.map((e) => e.content.toLowerCase()).join('');
         const sourceContent = this.words?.map((e) => e.toLowerCase()).join('');
         if (rowContent === sourceContent) {
           dispatch({ action: 'ROW_EQUAL_SOURCE', payload: { row: appStore.getState().row } });
         }
-      }, 0);
+      });
     }
-    return this;
+    if (signal.action === 'CLICK_ON_CHECK_BUTTON') {
+      queueMicrotask(() => {
+        const rowIndex = appStore.getState().row - 1;
+        const currentRow = this.findChild('Puzzle')?.children[rowIndex]?.children;
+        const sourceContentArray = this.words?.map((w) => w.toLowerCase());
+
+        if (!currentRow || !sourceContentArray) return;
+
+        currentRow.forEach((wordComponent, index) => {
+          const word = wordComponent.content?.toLowerCase();
+          const correctWord = sourceContentArray[index];
+
+          wordComponent.removeClasses([styles.match, styles.error]);
+
+          if (word === correctWord) {
+            wordComponent.setClasses(styles.match);
+            setTimeout(() => {
+              wordComponent.removeClasses(styles.match);
+            }, 1000);
+          } else {
+            wordComponent.setClasses(styles.error);
+            setTimeout(() => {
+              wordComponent.removeClasses(styles.error);
+            }, 1000);
+          }
+        });
+      });
+    }
   }
 
   continueButtonClick(_state: State, signal: Signal) {
     if (signal.action !== 'CLICK_ON_CONTINUE_BUTTON') return;
 
-    if (appStore.getState().row <= 2) {
+    const rows = 10;
+    if (appStore.getState().row <= rows) {
       this.nextRow();
     } else {
       this.nextRound();

@@ -64,6 +64,10 @@ export type Signal =
       payload?: string;
     }
   | {
+      action: 'CLICK_ON_CHECK_BUTTON';
+      payload?: string;
+    }
+  | {
       action: 'ROW_EQUAL_SOURCE';
       payload?: { row: number };
     }

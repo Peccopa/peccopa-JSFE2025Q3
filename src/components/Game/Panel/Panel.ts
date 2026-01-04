@@ -18,6 +18,7 @@ export default class Panel extends BaseComponent {
   render() {
     this.setChildren([
       new Button({ parent: this, id: 'logout-button' }),
+      new Button({ parent: this, id: 'check-button' }),
       new Button({ parent: this, id: 'continue-button' }),
     ]);
   }

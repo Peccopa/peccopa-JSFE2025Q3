@@ -16,6 +16,7 @@ export default class Button extends BaseComponent {
     this.subscriptions = appStore.subscribe([
       (state, signal) => this.switchLoginButtonState(state, signal),
       (state, signal) => this.switchContinueButtonState(state, signal),
+      (state, signal) => this.switchCheckButtonState(state, signal),
     ]);
 
     this.render();
@@ -27,6 +28,7 @@ export default class Button extends BaseComponent {
     if (page === 'Start') this.showStartButton();
     if (this.id === 'logout-button') this.showLogoutButton();
     if (this.id === 'continue-button') this.showContinueButton();
+    if (this.id === 'check-button') this.showCheckButton();
   }
 
   showStartButton() {
@@ -71,6 +73,37 @@ export default class Button extends BaseComponent {
         this.setClasses(styles.disabled);
       },
     });
+  }
+
+  showCheckButton() {
+    this.setType('button');
+    this.setContent('Check');
+    this.setAttributes({ disabled: true });
+    this.setClasses(styles.disabled);
+    this.setListeners({
+      click: () => {
+        dispatch({ action: 'CLICK_ON_CHECK_BUTTON' });
+      },
+    });
+  }
+
+  switchCheckButtonState(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_ON_SOURCE_WORD' || signal.action === 'CLICK_ON_PUZZLE_WORD') {
+      if (this.id !== 'check-button') return;
+
+      queueMicrotask(() => {
+        const source = this.root.findChild('Source');
+        const count = source?.children?.length ?? 0;
+
+        if (count === 0) {
+          this.removeClasses(styles.disabled);
+          this.setAttributes({ disabled: false });
+        } else {
+          this.setClasses(styles.disabled);
+          this.setAttributes({ disabled: true });
+        }
+      });
+    }
   }
 
   switchContinueButtonState(_state: State, signal: Signal) {
