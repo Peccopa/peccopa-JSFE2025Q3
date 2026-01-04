@@ -78,6 +78,10 @@ export type Signal =
   | {
       action: 'NEXT_ROUND';
       payload?: { round: number };
+    }
+  | {
+      action: 'GET_ROW';
+      payload: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

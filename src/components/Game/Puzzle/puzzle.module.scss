@@ -3,14 +3,12 @@
 .puzzle {
   display: flex;
   flex-direction: column;
-  // justify-content: space-between;
   align-items: center;
   width: 100%;
   gap: 1rem;
   min-height: 49rem;
   max-width: 74.8rem;
 
-  // background-size: cover;
-  // background-position: center;
-  // background-repeat: no-repeat;
+  padding: 1rem;
+  border: 0.1rem solid var(--color-shadow-3);
 }

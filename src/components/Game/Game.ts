@@ -50,6 +50,8 @@ export default class Game extends BaseComponent {
       new Puzzle({ parent: this }),
       new Source({ parent: this, words: this.words ?? [] }),
     ]);
+
+    dispatch({ action: 'GET_ROW', payload: this.row?.textExampleTranslate || '' });
   }
 
   async getCollection() {
@@ -71,6 +73,7 @@ export default class Game extends BaseComponent {
   getRow() {
     const { row } = appStore.getState();
     this.row = structuredClone(this.round?.words[row - 1]);
+    dispatch({ action: 'GET_ROW', payload: this.row?.textExampleTranslate || '' });
   }
 
   getWords() {

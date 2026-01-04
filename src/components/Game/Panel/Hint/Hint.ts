@@ -1,0 +1,32 @@
+import type { BaseComponentProps } from '../../../../types/components';
+import BaseComponent from '../../../../core/BaseComponent';
+import styles from './hint.module.scss';
+import appStore from '../../../../services/appStore';
+import type { Signal, State } from '../../../../types/store';
+
+export default class Hint extends BaseComponent {
+  constructor(props?: BaseComponentProps) {
+    super({
+      tag: 'div',
+      id: 'hint',
+      classes: styles.hint,
+      ...props,
+    });
+
+    this.subscriptions = appStore.subscribe([
+      (state, signal) => this.setTranslateText(state, signal),
+    ]);
+
+    this.render();
+  }
+
+  render() {
+    return this;
+    // this.setContent(this.parent?.parent.row.textExampleTranslate);
+  }
+
+  setTranslateText(_state: State, signal: Signal) {
+    if (signal.action !== 'GET_ROW') return;
+    this.setContent(signal.payload);
+  }
+}

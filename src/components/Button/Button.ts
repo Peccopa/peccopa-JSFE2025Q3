@@ -88,7 +88,11 @@ export default class Button extends BaseComponent {
   }
 
   switchCheckButtonState(_state: State, signal: Signal) {
-    if (signal.action === 'CLICK_ON_SOURCE_WORD' || signal.action === 'CLICK_ON_PUZZLE_WORD') {
+    if (
+      signal.action === 'CLICK_ON_SOURCE_WORD' ||
+      signal.action === 'CLICK_ON_PUZZLE_WORD' ||
+      signal.action === 'CLICK_ON_CONTINUE_BUTTON'
+    ) {
       if (this.id !== 'check-button') return;
 
       queueMicrotask(() => {
