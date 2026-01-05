@@ -15,5 +15,11 @@ module.exports = {
     'prettier/prettier': 'error',
     '@typescript-eslint/no-explicit-any': 'error',
     'no-console': 'off',
+    'import/no-extraneous-dependencies': [
+      'error',
+      {
+        devDependencies: ['vite.config.ts', '**/*.config.ts', '**/*.config.js'],
+      },
+    ],
   },
 };
