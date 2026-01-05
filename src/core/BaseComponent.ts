@@ -288,20 +288,24 @@ export default class BaseComponent {
   }
 
   // === SEARCH ===
-  findParent(className: string) {
+  findParent<T extends BaseComponent, A extends unknown[] = []>(
+    Class: new (...args: A) => T,
+  ): T | null {
     let current = this.parent;
     while (current) {
-      if (current.constructor.name === className) return current;
+      if (current instanceof Class) return current as T;
       current = current.parent;
     }
     return null;
   }
 
-  findChild(className: string): BaseComponent | null {
-    return this.#children.reduce<BaseComponent | null>((acc, child) => {
+  findChild<T extends BaseComponent, A extends unknown[] = []>(
+    Class: new (...args: A) => T,
+  ): T | null {
+    return this.#children.reduce<T | null>((acc, child) => {
       if (acc) return acc;
-      if (child.constructor.name === className) return child;
-      return child.findChild(className);
+      if (child instanceof Class) return child as T;
+      return child.findChild(Class);
     }, null);
   }
 

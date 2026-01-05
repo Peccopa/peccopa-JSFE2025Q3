@@ -61,7 +61,6 @@ export default class Game extends BaseComponent {
     const { level } = appStore.getState();
     const url = `${BASE_URL}data/wordCollectionLevel${level}.json`;
     this.level = await sendRequest(url);
-    console.log(this.level);
   }
 
   getRound() {
@@ -85,19 +84,19 @@ export default class Game extends BaseComponent {
 
   checkRowWords(_state: State, signal: Signal) {
     if (signal.action === 'CLICK_ON_SOURCE_WORD') {
-      queueMicrotask(() => {
-        const currentRow = this.findChild('Puzzle')?.children[appStore.getState().row - 1].children;
+      setTimeout(() => {
+        const currentRow = this.findChild(Puzzle)?.children[appStore.getState().row - 1].children;
         const rowContent = currentRow?.map((e) => e.content.toLowerCase()).join('');
         const sourceContent = this.words?.map((e) => e.toLowerCase()).join('');
         if (rowContent === sourceContent) {
           dispatch({ action: 'ROW_EQUAL_SOURCE', payload: { row: appStore.getState().row } });
         }
-      });
+      }, 0);
     }
     if (signal.action === 'CLICK_ON_CHECK_BUTTON') {
-      queueMicrotask(() => {
+      setTimeout(() => {
         const rowIndex = appStore.getState().row - 1;
-        const currentRow = this.findChild('Puzzle')?.children[rowIndex]?.children;
+        const currentRow = this.findChild(Puzzle)?.children[rowIndex]?.children;
         const sourceContentArray = this.words?.map((w) => w.toLowerCase());
 
         if (!currentRow || !sourceContentArray) return;
@@ -120,7 +119,7 @@ export default class Game extends BaseComponent {
             }, 1000);
           }
         });
-      });
+      }, 100);
     }
   }
 
@@ -139,9 +138,8 @@ export default class Game extends BaseComponent {
     dispatch({ action: 'NEXT_ROW' });
     this.getRow();
     this.getWords();
-    this.findChild('Source')?.remove();
+    this.findChild(Source)?.remove();
     this.setChildren([new Source({ parent: this, words: this.words ?? [] })]);
-    console.log(this.row, this.words);
   }
 
   nextRound() {
@@ -150,19 +148,18 @@ export default class Game extends BaseComponent {
     this.getData();
     this.getRow();
     this.getWords();
-    this.findChild('Puzzle')?.remove();
-    this.findChild('Source')?.remove();
+    this.findChild(Puzzle)?.remove();
+    this.findChild(Source)?.remove();
     this.setChildren([
       new Puzzle({ parent: this }),
       new Source({ parent: this, words: this.words ?? [] }),
     ]);
-    console.log(this.row, this.words);
   }
 
   autoCompleteClick(_state: State, signal: Signal) {
     if (signal.action === 'CLICK_ON_AUTO_COMPLETE') {
-      this.findChild('Source')?.removeChildren();
-      const currentRow = this.findChild('Puzzle')?.children[appStore.getState().row - 1];
+      this.findChild(Source)?.removeChildren();
+      const currentRow = this.findChild(Puzzle)?.children[appStore.getState().row - 1];
       currentRow?.removeChildren();
 
       if (!this.words) return;

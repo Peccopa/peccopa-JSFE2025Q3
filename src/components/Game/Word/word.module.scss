@@ -13,11 +13,6 @@
   padding: 1rem 0;
   text-align: center;
 
-  // flex-basis: 0;
-  // flex-grow: 1;
-  // flex-shrink: 1;
-  // min-width: 0;
-
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       background-color: var(--color-shadow-2);

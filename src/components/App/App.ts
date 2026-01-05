@@ -44,17 +44,14 @@ export default class App extends BaseComponent {
   }
 
   showLoginPage() {
-    console.log('Login');
     this.setChildren([new Login({ parent: this })]);
   }
 
   showStartPage() {
-    console.log('Start');
     this.setChildren([new Start({ parent: this })]);
   }
 
   showGamePage() {
-    console.log('Game');
     this.setChildren([new Game({ parent: this })]);
   }
 }

@@ -4,6 +4,7 @@ import styles from './button.module.scss';
 import appStore from '../../services/appStore';
 import type { Signal, State } from '../../types/store';
 import dispatch from '../../services/dispatcher';
+import Source from '../Game/Source/Source';
 
 export default class Button extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -109,8 +110,8 @@ export default class Button extends BaseComponent {
     ) {
       if (this.id !== 'check-button') return;
 
-      queueMicrotask(() => {
-        const source = this.root.findChild('Source');
+      setTimeout(() => {
+        const source = this.root.findChild(Source);
         const count = source?.children?.length ?? 0;
 
         if (count === 0) {
@@ -120,7 +121,7 @@ export default class Button extends BaseComponent {
           this.setClasses(styles.disabled);
           this.setAttributes({ disabled: true });
         }
-      });
+      }, 0);
     }
   }
 
