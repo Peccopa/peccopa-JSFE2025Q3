@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './label.module.scss';
 
 export default class Label extends BaseComponent {

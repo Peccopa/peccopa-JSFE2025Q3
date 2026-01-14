@@ -1,8 +1,8 @@
 import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './login.module.scss';
-import Title from '../Title/Title';
-import Form from '../Form/Form';
+import Title from '../title/title';
+import Form from '../form/form';
 
 export default class Login extends BaseComponent {
   constructor(props?: BaseComponentProps) {

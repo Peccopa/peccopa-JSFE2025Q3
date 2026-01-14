@@ -1,10 +1,10 @@
 import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './button.module.scss';
 import appStore from '../../services/appStore';
 import type { Signal, State } from '../../types/store';
 import dispatch from '../../services/dispatcher';
-import Source from '../Game/Source/Source';
+import Source from '../game/source/source';
 
 export default class Button extends BaseComponent {
   constructor(props?: BaseComponentProps) {

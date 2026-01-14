@@ -1,9 +1,9 @@
 import type { BaseComponentProps } from '../../../types/components';
 import type { Signal, State } from '../../../types/store';
 
-import BaseComponent from '../../../core/BaseComponent';
+import BaseComponent from '../../../core/baseComponent';
 import styles from './row.module.scss';
-import Word from '../Word/Word';
+import Word from '../word/word';
 import appStore from '../../../services/appStore';
 
 export default class Row extends BaseComponent {

@@ -1,4 +1,4 @@
 {
-  "pattern": "^(feat|chore|fix)/RSS-PZ-\\d+_.+$",
+  "pattern": "^(feat|chore|fix|refactor)/RSS-PZ-\\d+_.+$",
   "errorMessage": "Branch name must follow pattern: <type>/RSS-PZ-XX_description"
 }

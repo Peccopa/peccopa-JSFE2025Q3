@@ -1,12 +1,12 @@
-import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import type { BaseComponentProps } from '@/types/components';
+import type { Signal, State } from '@/types/store';
+import BaseComponent from '@/core/baseComponent';
+import '@/styles/global.scss';
+import appStore from '@/services/appStore';
+import Login from '@/components/login/login';
+import Start from '@/components/start/start';
+import Game from '../game/game';
 import styles from './app.module.scss';
-import '../../styles/global.scss';
-import appStore from '../../services/appStore';
-import Login from '../Login/Login';
-import type { Signal, State } from '../../types/store';
-import Start from '../Start/Start';
-import Game from '../Game/Game';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {

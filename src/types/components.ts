@@ -1,4 +1,4 @@
-import BaseComponent from '../core/BaseComponent';
+import BaseComponent from '../core/baseComponent';
 
 export type ListenersMap = Record<string, EventListener>;
 export type AttributeValue = string | number | boolean | null | undefined;

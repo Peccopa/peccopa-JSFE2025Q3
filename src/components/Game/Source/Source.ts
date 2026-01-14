@@ -1,9 +1,9 @@
 import type { SourceProps } from '../../../types/components';
 import type { Signal, State } from '../../../types/store';
 
-import BaseComponent from '../../../core/BaseComponent';
+import BaseComponent from '../../../core/baseComponent';
 import styles from './source.module.scss';
-import Word from '../Word/Word';
+import Word from '../word/word';
 import shuffleArray from '../../../utils/shuffleArray';
 import appStore from '../../../services/appStore';
 import getPuzzleWordWidth from '../../../utils/getPuzzleWidth';

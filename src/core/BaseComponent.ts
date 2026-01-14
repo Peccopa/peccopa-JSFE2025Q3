@@ -1,7 +1,6 @@
 import type { BaseComponentProps, ListenersMap, AttributesMap } from '../types/components';
 
 export default class BaseComponent {
-  // === PRIVATE FIELDS ===
   #element: HTMLElement | null = null;
 
   #parent: BaseComponent | null = null;
@@ -12,7 +11,6 @@ export default class BaseComponent {
 
   subscriptions: (() => void)[] = [];
 
-  // === CONSTRUCTOR ===
   constructor({
     tag,
     parent,
@@ -49,7 +47,6 @@ export default class BaseComponent {
     if (placeholder) this.setPlaceholder(placeholder);
   }
 
-  // === GETTERS ===
   get element(): HTMLElement | null {
     return this.#element;
   }
@@ -74,7 +71,6 @@ export default class BaseComponent {
     return this.element?.id || '';
   }
 
-  // === SETTERS ===
   setContent(content: string | number | Node) {
     if (!this.#element) return this;
 
@@ -167,7 +163,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === CREATION ===
   createElement(tag: string) {
     this.#element = document.createElement(tag);
     return this;
@@ -178,7 +173,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === LISTENERS ===
   setListeners(listeners: ListenersMap) {
     Object.entries(listeners).forEach(([event, handler]) => {
       this.#element?.addEventListener(event, handler);
@@ -195,7 +189,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === CLASSES ===
   setClasses(classes: string[] | string) {
     const arr = Array.isArray(classes) ? classes : [classes];
     this.#element?.classList.add(...arr);
@@ -214,7 +207,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === ATTRIBUTES ===
   setAttributes(attributes: AttributesMap) {
     if (!attributes || !this.#element) return this;
     Object.entries(attributes).forEach(([key, value]) => {
@@ -228,7 +220,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === CHILDREN ===
   setChildren(children: BaseComponent[]) {
     const fragment = document.createDocumentFragment();
     children.forEach((child) => {
@@ -263,7 +254,6 @@ export default class BaseComponent {
     return this;
   }
 
-  // === REMOVE COMPONENT ===
   remove() {
     this.removeListeners();
 
@@ -287,7 +277,6 @@ export default class BaseComponent {
     this.#element = null;
   }
 
-  // === SEARCH ===
   findParent<T extends BaseComponent, A extends unknown[] = []>(
     Class: new (...args: A) => T,
   ): T | null {
@@ -309,7 +298,6 @@ export default class BaseComponent {
     }, null);
   }
 
-  // === VISIBILITY ===
   show() {
     this.removeClasses('hidden');
     this.setClasses('visible');

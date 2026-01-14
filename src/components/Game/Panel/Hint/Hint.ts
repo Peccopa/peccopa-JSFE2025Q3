@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '../../../../types/components';
-import BaseComponent from '../../../../core/BaseComponent';
+import BaseComponent from '../../../../core/baseComponent';
 import styles from './hint.module.scss';
 import appStore from '../../../../services/appStore';
 import type { Signal, State } from '../../../../types/store';

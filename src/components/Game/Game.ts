@@ -1,16 +1,16 @@
 import type { BaseComponentProps } from '../../types/components';
 import type { Data, Level, Round, Row } from '../../types/collection';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './game.module.scss';
-import Puzzle from './Puzzle/Puzzle';
-import Source from './Source/Source';
+import Puzzle from './puzzle/puzzle';
+import Source from './source/source';
 import appStore from '../../services/appStore';
 import { BASE_URL } from '../../constants/constants';
 import sendRequest from '../../utils/sendRequest';
-import Panel from './Panel/Panel';
+import Panel from './panel/panel';
 import type { Signal, State } from '../../types/store';
 import dispatch from '../../services/dispatcher';
-import Word from './Word/Word';
+import Word from './word/word';
 import getPuzzleWordWidth from '../../utils/getPuzzleWidth';
 
 export default class Game extends BaseComponent {

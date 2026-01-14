@@ -1,4 +1,4 @@
-import Store from '../core/Store';
+import Store from '../core/store';
 import type { State } from '../types/store';
 
 const initialState: State = {

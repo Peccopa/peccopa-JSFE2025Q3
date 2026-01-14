@@ -1,9 +1,9 @@
 import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './field.module.scss';
 import appStore from '../../services/appStore';
-import Label from '../Label/Label';
-import Input from '../Input/Input';
+import Label from '../label/label';
+import Input from '../input/input';
 
 export default class FormField extends BaseComponent {
   constructor(props?: BaseComponentProps) {

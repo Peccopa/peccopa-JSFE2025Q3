@@ -27,7 +27,12 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitThis": true,
     "alwaysStrict": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src", "vite.config.ts"]
 }

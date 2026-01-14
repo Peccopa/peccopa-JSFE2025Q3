@@ -1,10 +1,10 @@
 import type { BaseComponentProps } from '../../types/components';
-import BaseComponent from '../../core/BaseComponent';
+import BaseComponent from '../../core/baseComponent';
 import styles from './start.module.scss';
-import Title from '../Title/Title';
-import Rules from '../Rules/Rules';
-import Greening from '../Greeting/Greening';
-import Button from '../Button/Button';
+import Title from '../title/title';
+import Rules from '../rules/rules';
+import Greening from '../greeting/greening';
+import Button from '../button/button';
 
 export default class Start extends BaseComponent {
   constructor(props?: BaseComponentProps) {

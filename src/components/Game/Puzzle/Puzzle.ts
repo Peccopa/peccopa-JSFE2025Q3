@@ -1,7 +1,7 @@
 import type { BaseComponentProps } from '../../../types/components';
-import BaseComponent from '../../../core/BaseComponent';
+import BaseComponent from '../../../core/baseComponent';
 import styles from './puzzle.module.scss';
-import Row from '../Row/Row';
+import Row from '../row/row';
 
 export default class Puzzle extends BaseComponent {
   constructor(props?: BaseComponentProps) {

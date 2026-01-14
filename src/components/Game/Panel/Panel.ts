@@ -1,9 +1,9 @@
 import type { BaseComponentProps } from '../../../types/components';
-import BaseComponent from '../../../core/BaseComponent';
+import BaseComponent from '../../../core/baseComponent';
 import styles from './panel.module.scss';
-import Button from '../../Button/Button';
-import Hint from './Hint/Hint';
-import Switch from './Switch/Switch';
+import Button from '../../button/button';
+import Hint from './hint/hint';
+import Switch from './switch/switch';
 
 export default class Panel extends BaseComponent {
   constructor(props?: BaseComponentProps) {
