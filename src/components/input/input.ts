@@ -1,3 +1,5 @@
+import UI_TEXT from '@/constants/uiText';
+import { VALIDATION_CONSTANTS } from '@/constants/constants';
 import type { BaseComponentProps } from '../../types/components';
 import BaseComponent from '../../core/baseComponent';
 import styles from './input.module.scss';
@@ -26,8 +28,8 @@ export default class Input extends BaseComponent {
     this.setName('first-name');
     this.setAttributes({
       required: '',
-      minlength: 3,
-      maxlength: 16,
+      minlength: VALIDATION_CONSTANTS.MIN_FIRST_NAME_LENGTH,
+      maxlength: VALIDATION_CONSTANTS.MAX_INPUT_LENGTH,
       autocomplete: 'given-name',
       'aria-required': true,
     });
@@ -42,8 +44,8 @@ export default class Input extends BaseComponent {
     this.setName('surname');
     this.setAttributes({
       required: '',
-      minlength: 4,
-      maxlength: 16,
+      minlength: VALIDATION_CONSTANTS.MIN_SURNAME_LENGTH,
+      maxlength: VALIDATION_CONSTANTS.MAX_INPUT_LENGTH,
       autocomplete: 'family-name',
       'aria-required': true,
     });
@@ -57,19 +59,15 @@ export default class Input extends BaseComponent {
       const { value } = this.element;
 
       this.setClasses(styles.error);
-      const regex = /^[A-Z][a-zA-Z-]*$/;
+      const regex = VALIDATION_CONSTANTS.NAME_PATTERN;
       const MIN_LENGTH = this.element.minLength;
 
       if (value === '') {
-        this.element.setCustomValidity('This field is required');
+        this.element.setCustomValidity(UI_TEXT.ERRORS.REQUIRED);
       } else if (!regex.test(value)) {
-        this.element.setCustomValidity(
-          'Must start with an uppercase letter and contain only Latin letters and hyphens',
-        );
+        this.element.setCustomValidity(UI_TEXT.ERRORS.INVALID_FORMAT);
       } else if (value.length < MIN_LENGTH) {
-        this.element.setCustomValidity(
-          `Must be at least ${MIN_LENGTH} characters long. You entered only ${value.length}.`,
-        );
+        this.element.setCustomValidity(UI_TEXT.ERRORS.MIN_LENGTH(MIN_LENGTH, value.length));
       } else {
         this.element.setCustomValidity('');
         this.removeClasses(styles.error);

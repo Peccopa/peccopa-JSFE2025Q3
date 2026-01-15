@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  width: 74.8rem;
+  min-height: 63.4rem;
+  border: 0.1rem solid var(--color-dark);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 45%);
+  padding: 1rem;
+
+  .match {
+    border: 0.1rem solid var(--color-brand-2);
+    box-shadow: 0 2px 3px var(--color-brand-2);
+  }
+
+  .error {
+    border: 0.1rem solid var(--color-brand-1);
+    box-shadow: 0 2px 3px var(--color-brand-1);
+  }
+
+  .blocked {
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,19 @@
+@use '../../../../styles/variables' as *;
+
+.hint {
+  height: 4rem;
+  grid-column: 2 / -2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 0.1rem solid var(--color-shadow-3);
+  color: var(--color-shadow-3);
+  font-style: italic;
+}
+
+.hide {
+  border: 0.1rem solid var(--color-shadow-2);
+  color: transparent;
+}

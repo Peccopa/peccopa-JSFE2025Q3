@@ -1,8 +1,9 @@
+import UI_TEXT from '@/constants/uiText';
 import Store from '../core/store';
 import type { State } from '../types/store';
 
 const initialState: State = {
-  page: 'Login',
+  page: UI_TEXT.PAGES.LOGIN,
   userName: '',
   userSurname: '',
   logIn: false,
@@ -16,7 +17,7 @@ const initialState: State = {
 function normalizeState(state: State): State {
   const newState = { ...state, level: 1, round: 1, row: 1 };
 
-  if (newState.logIn) return { ...newState, page: 'Start' };
+  if (newState.logIn) return { ...newState, page: UI_TEXT.PAGES.START };
   if (!newState.logIn) return { ...newState, userName: '', userSurname: '' };
   return newState;
 }

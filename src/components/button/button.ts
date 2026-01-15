@@ -1,3 +1,5 @@
+import { GAME_CONSTANTS, VALIDATION_CONSTANTS } from '@/constants/constants';
+import UI_TEXT from '@/constants/uiText';
 import type { BaseComponentProps } from '../../types/components';
 import BaseComponent from '../../core/baseComponent';
 import styles from './button.module.scss';
@@ -26,8 +28,8 @@ export default class Button extends BaseComponent {
 
   render() {
     const { page } = appStore.getState();
-    if (page === 'Login') this.showLoginButton();
-    if (page === 'Start') this.showStartButton();
+    if (page === UI_TEXT.PAGES.LOGIN) this.showLoginButton();
+    if (page === UI_TEXT.PAGES.START) this.showStartButton();
     if (this.id === 'logout-button') this.showLogoutButton();
     if (this.id === 'continue-button') this.showContinueButton();
     if (this.id === 'check-button') this.showCheckButton();
@@ -36,13 +38,13 @@ export default class Button extends BaseComponent {
 
   showStartButton() {
     this.setType('button');
-    this.setContent('Start');
+    this.setContent(UI_TEXT.BUTTONS.START);
     this.setListeners({ click: () => dispatch({ action: 'SWITCH_TO_GAME_PAGE' }) });
   }
 
   showLoginButton() {
     this.setType('button');
-    this.setContent('Login');
+    this.setContent(UI_TEXT.BUTTONS.LOGIN);
     this.setAttributes({ disabled: true });
     this.setClasses(styles.disabled);
     this.setListeners({
@@ -55,7 +57,7 @@ export default class Button extends BaseComponent {
 
   showLogoutButton() {
     this.setType('button');
-    this.setContent('Logout');
+    this.setContent(UI_TEXT.BUTTONS.LOGOUT);
     this.setListeners({
       click: () => {
         dispatch({ action: 'LOG_OUT' });
@@ -66,7 +68,7 @@ export default class Button extends BaseComponent {
 
   showContinueButton() {
     this.setType('button');
-    this.setContent('Continue');
+    this.setContent(UI_TEXT.BUTTONS.CONTINUE);
     this.setAttributes({ disabled: true });
     this.setClasses(styles.disabled);
     this.setListeners({
@@ -80,7 +82,7 @@ export default class Button extends BaseComponent {
 
   showCheckButton() {
     this.setType('button');
-    this.setContent('Check');
+    this.setContent(UI_TEXT.BUTTONS.CHECK);
     this.setAttributes({ disabled: true });
     this.setClasses(styles.disabled);
     this.setListeners({
@@ -92,7 +94,7 @@ export default class Button extends BaseComponent {
 
   showAutoCompleteButton() {
     this.setType('button');
-    this.setContent('Auto-Complete');
+    this.setContent(UI_TEXT.BUTTONS.AUTO_COMPLETE);
     this.setListeners({
       click: () => {
         dispatch({ action: 'CLICK_ON_AUTO_COMPLETE' });
@@ -121,7 +123,7 @@ export default class Button extends BaseComponent {
           this.setClasses(styles.disabled);
           this.setAttributes({ disabled: true });
         }
-      }, 0);
+      }, GAME_CONSTANTS.ASYNC_DELAY);
     }
   }
 
@@ -146,9 +148,9 @@ export default class Button extends BaseComponent {
   switchLoginButtonState(state: State, signal: Signal) {
     if (signal.action === 'FIRST_NAME_INPUT_CHANGE' || signal.action === 'SURNAME_INPUT_CHANGE') {
       const { userName, userSurname } = state;
-      const regex = /^[A-Z][a-zA-Z-]*$/;
-      const MIN_LENGTH_FIRST_NAME = 3;
-      const MIN_LENGTH_SURNAME = 4;
+      const regex = VALIDATION_CONSTANTS.NAME_PATTERN;
+      const MIN_LENGTH_FIRST_NAME = VALIDATION_CONSTANTS.MIN_FIRST_NAME_LENGTH;
+      const MIN_LENGTH_SURNAME = VALIDATION_CONSTANTS.MIN_SURNAME_LENGTH;
 
       if (
         userName.length >= MIN_LENGTH_FIRST_NAME &&

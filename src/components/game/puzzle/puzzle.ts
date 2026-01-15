@@ -1,3 +1,4 @@
+import { GAME_CONSTANTS } from '@/constants/constants';
 import type { BaseComponentProps } from '../../../types/components';
 import BaseComponent from '../../../core/baseComponent';
 import styles from './puzzle.module.scss';
@@ -15,22 +16,15 @@ export default class Puzzle extends BaseComponent {
     this.render();
   }
 
-  async render() {
+  render() {
     this.showPuzzle();
   }
 
   showPuzzle() {
-    this.setChildren([
-      new Row({ parent: this, id: '1' }),
-      new Row({ parent: this, id: '2' }),
-      new Row({ parent: this, id: '3' }),
-      new Row({ parent: this, id: '4' }),
-      new Row({ parent: this, id: '5' }),
-      new Row({ parent: this, id: '6' }),
-      new Row({ parent: this, id: '7' }),
-      new Row({ parent: this, id: '8' }),
-      new Row({ parent: this, id: '9' }),
-      new Row({ parent: this, id: '10' }),
-    ]);
+    const rows = Array.from(
+      { length: GAME_CONSTANTS.MAX_ROWS },
+      (_, i) => new Row({ parent: this, id: String(i + 1) }),
+    );
+    this.setChildren(rows);
   }
 }

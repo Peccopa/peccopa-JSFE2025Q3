@@ -1,3 +1,4 @@
+import UI_TEXT from '@/constants/uiText';
 import type { Signal, States } from '../types/store';
 import saveToLocalStorage from './localSrorage';
 
@@ -12,11 +13,11 @@ export default function reducer(states: States, signal: Signal) {
       return saveToLocalStorage({ ...currentState, userSurname: payload });
 
     case 'SWITCH_TO_START_PAGE':
-      return saveToLocalStorage({ ...currentState, page: 'Start' });
+      return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.START });
     case 'SWITCH_TO_GAME_PAGE':
-      return saveToLocalStorage({ ...currentState, page: 'Game' });
+      return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.GAME });
     case 'SWITCH_TO_LOGIN_PAGE':
-      return saveToLocalStorage({ ...currentState, page: 'Login' });
+      return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.LOGIN });
 
     case 'LOG_IN':
       return saveToLocalStorage({ ...currentState, logIn: true });

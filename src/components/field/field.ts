@@ -1,3 +1,4 @@
+import UI_TEXT from '@/constants/uiText';
 import type { BaseComponentProps } from '../../types/components';
 import BaseComponent from '../../core/baseComponent';
 import styles from './field.module.scss';
@@ -18,7 +19,7 @@ export default class FormField extends BaseComponent {
 
   render() {
     const { page } = appStore.getState();
-    if (page === 'Login') this.showLoginFormField();
+    if (page === UI_TEXT.PAGES.LOGIN) this.showLoginFormField();
   }
 
   showLoginFormField() {

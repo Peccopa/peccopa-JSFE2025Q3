@@ -5,7 +5,7 @@ import styles from './game.module.scss';
 import Puzzle from './puzzle/puzzle';
 import Source from './source/source';
 import appStore from '../../services/appStore';
-import { BASE_URL } from '../../constants/constants';
+import { BASE_URL, GAME_CONSTANTS } from '../../constants/constants';
 import sendRequest from '../../utils/sendRequest';
 import Panel from './panel/panel';
 import type { Signal, State } from '../../types/store';
@@ -91,7 +91,7 @@ export default class Game extends BaseComponent {
         if (rowContent === sourceContent) {
           dispatch({ action: 'ROW_EQUAL_SOURCE', payload: { row: appStore.getState().row } });
         }
-      }, 0);
+      }, GAME_CONSTANTS.ASYNC_DELAY);
     }
     if (signal.action === 'CLICK_ON_CHECK_BUTTON') {
       setTimeout(() => {
@@ -111,22 +111,22 @@ export default class Game extends BaseComponent {
             wordComponent.setClasses(styles.match);
             setTimeout(() => {
               wordComponent.removeClasses(styles.match);
-            }, 1000);
+            }, GAME_CONSTANTS.ERROR_DISPLAY_DURATION);
           } else {
             wordComponent.setClasses(styles.error);
             setTimeout(() => {
               wordComponent.removeClasses(styles.error);
-            }, 1000);
+            }, GAME_CONSTANTS.ERROR_DISPLAY_DURATION);
           }
         });
-      }, 100);
+      }, GAME_CONSTANTS.ANIMATION_DELAY);
     }
   }
 
   continueButtonClick(_state: State, signal: Signal) {
     if (signal.action !== 'CLICK_ON_CONTINUE_BUTTON') return;
 
-    const rows = 10;
+    const rows = GAME_CONSTANTS.MAX_ROWS;
     if (appStore.getState().row < rows) {
       this.nextRow();
     } else {

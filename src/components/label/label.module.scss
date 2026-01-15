@@ -1,0 +1,9 @@
+@use '../../styles/variables' as *;
+
+.label {
+  display: block;
+  height: 2rem;
+  width: 20rem;
+  font-weight: 600;
+  opacity: 0.5;
+}
