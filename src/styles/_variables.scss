@@ -1,0 +1,41 @@
+@import 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Libre+Baskerville:wght@400;700&display=swap';
+
+$font-main: 'Cinzel', 'Roboto', verdana, sans-serif;
+$text-main: 16px;
+
+$color-dark: #000;
+$color-light: #fff;
+$color-brand-1: #ff6347;
+$color-brand-2: #2ecc71;
+$color-shadow-1: #eff0f1;
+$color-shadow-2: #c9ced1;
+$color-shadow-3: #52545c;
+
+$dsktop-width: 1280px;
+$bigtab-width: 960px;
+$tablet-width: 768px;
+$bigmob-width: 640px;
+$midmob-width: 480px;
+$mobile-width: 380px;
+
+:root {
+  --font-main: #{$font-main};
+  --text-main: #{$text-main}px;
+  --color-dark: #{$color-dark};
+  --color-light: #{$color-light};
+  --color-brand-1: #{$color-brand-1};
+  --color-brand-2: #{$color-brand-2};
+  --color-shadow-1: #{$color-shadow-1};
+  --color-shadow-2: #{$color-shadow-2};
+  --color-shadow-3: #{$color-shadow-3};
+}
+
+[data-theme='DARK'] {
+  --color-dark: #c9d1d9;
+  --color-light: #0d1117;
+  --color-brand-1: #ff6347;
+  --color-brand-2: #2ecc71;
+  --color-shadow-1: #161b22;
+  --color-shadow-2: #21262d;
+  --color-shadow-3: #30363d;
+}

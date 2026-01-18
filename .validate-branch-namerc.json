@@ -1,0 +1,4 @@
+{
+  "pattern": "^(feat|chore|fix|refactor)/RSS-AR-\\d+_.+$",
+  "errorMessage": "Branch name must follow pattern: <type>/RSS-AR-XX_description"
+}
