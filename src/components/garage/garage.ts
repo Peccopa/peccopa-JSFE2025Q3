@@ -2,6 +2,7 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './garage.module.scss';
 import Header from '../header/header';
+import Footer from '../footer/footer';
 
 export default class Garage extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -15,6 +16,6 @@ export default class Garage extends BaseComponent {
   }
 
   private render() {
-    this.setChild(new Header());
+    this.setChildren([new Header(), new Footer()]);
   }
 }

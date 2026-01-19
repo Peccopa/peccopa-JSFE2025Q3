@@ -5,7 +5,7 @@ import styles from './counter.module.scss';
 export default class Counter extends BaseComponent {
   constructor(props?: BaseComponentProps) {
     super({
-      tag: 'h2',
+      tag: 'h3',
       classes: styles.counter,
       ...props,
     });

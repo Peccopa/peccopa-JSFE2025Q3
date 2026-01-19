@@ -1,8 +1,12 @@
 export type State = {
   page: string;
   counter: {
-    garageCount: number;
-    winnersCount: number;
+    garageCarsCount: number;
+    garagePagesCount: number;
+    garageCurrentPage: number;
+    winnersCarsCount: number;
+    winnersPagesCount: number;
+    winnersCurrentPage: number;
   };
 };
 
@@ -26,6 +30,14 @@ export type Signal =
     }
   | {
       action: 'CLICK_TO_WINNERS_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_NEXT_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_PREVIOUS_BUTTON';
       payload?: string;
     };
 

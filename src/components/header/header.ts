@@ -2,8 +2,8 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './header.module.scss';
 import Container from '../container/container';
-import Counter from './counter/counter';
-import Title from './title/title';
+import Counter from '../counter/counter';
+import Title from '../title/title';
 import UI_TEXT from '@/constants/uiText';
 import ButtonToGarage from '../buttons/buttonToGarage/buttonToGarage';
 import ButtonToWinners from '../buttons/buttonToWinners/buttonToWinners';
@@ -23,8 +23,8 @@ export default class Header extends BaseComponent {
   private render() {
     const { page, counter } = appStore.getState();
     const pageTitleMap = {
-      [UI_TEXT.PAGES.GARAGE]: counter.garageCount,
-      [UI_TEXT.PAGES.WINNERS]: counter.winnersCount,
+      [UI_TEXT.PAGES.GARAGE]: counter.garageCarsCount,
+      [UI_TEXT.PAGES.WINNERS]: counter.winnersCarsCount,
     };
 
     const titleText = page;

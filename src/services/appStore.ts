@@ -6,8 +6,12 @@ import { APP_CONSTANTS } from '@/constants/constants';
 const initialState: State = {
   page: UI_TEXT.PAGES.GARAGE,
   counter: {
-    garageCount: APP_CONSTANTS.GARAGE_COUNT,
-    winnersCount: APP_CONSTANTS.WINNERS_COUNT,
+    garageCarsCount: APP_CONSTANTS.GARAGE_CARS_COUNT,
+    garagePagesCount: APP_CONSTANTS.GARAGE_PAGES_COUNT,
+    garageCurrentPage: APP_CONSTANTS.GARAGE_CURRENT_PAGE,
+    winnersCarsCount: APP_CONSTANTS.WINNERS_CARS_COUNT,
+    winnersPagesCount: APP_CONSTANTS.WINNERS_PAGES_COUNT,
+    winnersCurrentPage: APP_CONSTANTS.WINNERS_CURRENT_PAGE,
   },
 };
 
