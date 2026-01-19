@@ -1,5 +1,9 @@
 export type State = {
   page: string;
+  counter: {
+    garageCount: number;
+    winnersCount: number;
+  };
 };
 
 export type States = {

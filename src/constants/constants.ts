@@ -1,3 +1,4 @@
 export const APP_CONSTANTS = {
-  MAX_PAGES: 2,
+  GARAGE_COUNT: 0,
+  WINNERS_COUNT: 0,
 };

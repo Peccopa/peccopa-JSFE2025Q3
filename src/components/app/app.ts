@@ -20,7 +20,7 @@ export default class App extends BaseComponent {
     this.render();
   }
 
-  render() {
+  private render() {
     if (this.children.length > 0) this.removeChildren();
 
     const pages: Record<string, () => void> = {
@@ -32,16 +32,16 @@ export default class App extends BaseComponent {
     pages[currentPageName]();
   }
 
-  switchPage(_state: State, signal: Signal) {
+  private switchPage(_state: State, signal: Signal) {
     if (signal.action === 'CLICK_TO_GARAGE_BUTTON' || signal.action === 'CLICK_TO_WINNERS_BUTTON')
       this.render();
   }
 
-  showGarage() {
-    this.setChildren([new Garage({ parent: this })]);
+  private showGarage() {
+    this.setChildren([new Garage()]);
   }
 
-  showWinners() {
-    this.setChildren([new Winners({ parent: this })]);
+  private showWinners() {
+    this.setChildren([new Winners()]);
   }
 }

@@ -1,9 +1,14 @@
 import UI_TEXT from '@/constants/uiText';
 import Store from '../core/store';
 import type { State } from '../types/store';
+import { APP_CONSTANTS } from '@/constants/constants';
 
 const initialState: State = {
   page: UI_TEXT.PAGES.GARAGE,
+  counter: {
+    garageCount: APP_CONSTANTS.GARAGE_COUNT,
+    winnersCount: APP_CONSTANTS.WINNERS_COUNT,
+  },
 };
 
 function normalizeState(state: State): State {

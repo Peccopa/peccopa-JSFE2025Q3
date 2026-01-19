@@ -20,7 +20,7 @@ export default class ButtonToGarage extends BaseButton {
     this.render();
   }
 
-  render() {
+  private render() {
     appStore.getState().page === UI_TEXT.PAGES.WINNERS ? this.enable() : this.disable();
   }
 }
