@@ -1,7 +1,11 @@
 const UI_TEXT = {
   PAGES: {
     GARAGE: 'Garage',
-    RESULTS: 'Results',
+    WINNERS: 'Winners',
+  },
+  BUTTONS: {
+    TO_GARAGE: 'To Garage',
+    TO_WINNERS: 'To Winners',
   },
 };
 

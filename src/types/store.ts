@@ -17,11 +17,11 @@ export type Signal =
       payload?: string;
     }
   | {
-      action: 'CLICK_GARAGE_BUTTON';
+      action: 'CLICK_TO_GARAGE_BUTTON';
       payload?: string;
     }
   | {
-      action: 'CLICK_RESULTS_BUTTON';
+      action: 'CLICK_TO_WINNERS_BUTTON';
       payload?: string;
     };
 

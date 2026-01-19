@@ -4,6 +4,8 @@ import BaseComponent from '@/core/baseComponent';
 import appStore from '@/services/appStore';
 import styles from './app.module.scss';
 import '@/styles/global.scss';
+import Garage from '../garage/garage';
+import Winners from '../winners/winners';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -23,7 +25,7 @@ export default class App extends BaseComponent {
 
     const pages: Record<string, () => void> = {
       Garage: this.showGarage.bind(this),
-      Results: this.showResults.bind(this),
+      Winners: this.showWinners.bind(this),
     };
 
     const currentPageName = appStore.getState().page;
@@ -31,15 +33,15 @@ export default class App extends BaseComponent {
   }
 
   switchPage(_state: State, signal: Signal) {
-    if (signal.action === 'CLICK_GARAGE_BUTTON' || signal.action === 'CLICK_RESULTS_BUTTON')
+    if (signal.action === 'CLICK_TO_GARAGE_BUTTON' || signal.action === 'CLICK_TO_WINNERS_BUTTON')
       this.render();
   }
 
   showGarage() {
-    return this;
+    this.setChildren([new Garage({ parent: this })]);
   }
 
-  showResults() {
-    return this;
+  showWinners() {
+    this.setChildren([new Winners({ parent: this })]);
   }
 }
