@@ -1,0 +1,24 @@
+.baseInput {
+  display: flex;
+  min-height: 4rem;
+}
+
+.baseInput[type='text'] {
+  padding: 1rem;
+}
+
+.disabled {
+  pointer-events: none;
+  box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+  border: 0.1rem solid var(--color-shadow-2);
+
+  &::placeholder {
+    color: var(--color-shadow-2);
+  }
+
+  &[type='color'] {
+    opacity: 0.6;
+    filter: grayscale(60%);
+    cursor: not-allowed;
+  }
+}

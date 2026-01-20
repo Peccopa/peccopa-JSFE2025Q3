@@ -30,7 +30,7 @@ export default function reducer(states: States, signal: Signal) {
         ...currentState,
         counter: {
           ...currentState.counter,
-          garageCarsCount: payload,
+          winnersCarsCount: payload,
         },
       });
 

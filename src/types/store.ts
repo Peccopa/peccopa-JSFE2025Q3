@@ -55,6 +55,14 @@ export type Signal =
   | {
       action: 'SET_WINNERS_CARS_COUNT';
       payload: number;
+    }
+  | {
+      action: 'CLICK_ON_CREATE_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_UPDATE_BUTTON';
+      payload?: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;
