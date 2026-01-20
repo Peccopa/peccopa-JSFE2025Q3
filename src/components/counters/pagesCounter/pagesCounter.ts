@@ -1,12 +1,12 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
-import styles from './counter.module.scss';
+import styles from './pagesCounter.module.scss';
 
-export default class Counter extends BaseComponent {
+export default class PagesCounter extends BaseComponent {
   constructor(props?: BaseComponentProps) {
     super({
       tag: 'h3',
-      classes: styles.counter,
+      classes: styles.pagesCounter,
       ...props,
     });
   }

@@ -1,7 +1,7 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './baseButton.module.scss';
-import { APP_PATHES } from '@/constants/pathes';
+import { URL } from '@/constants/url';
 
 export default abstract class BaseButton extends BaseComponent {
   private clickSound?: HTMLAudioElement;
@@ -14,7 +14,7 @@ export default abstract class BaseButton extends BaseComponent {
       ...props,
     });
 
-    this.setClickSound(APP_PATHES.APP_SOUNDS.BASE_BUTTON_CLICK);
+    this.setClickSound(URL.APP_SOUNDS.BASE_BUTTON_CLICK);
   }
 
   setClickSound(url: string): this {

@@ -38,10 +38,10 @@ export default class App extends BaseComponent {
   }
 
   private showGarage() {
-    this.setChildren([new Garage()]);
+    this.setChild(new Garage());
   }
 
   private showWinners() {
-    this.setChildren([new Winners()]);
+    this.setChild(new Winners());
   }
 }

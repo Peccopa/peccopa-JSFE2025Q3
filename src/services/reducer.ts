@@ -17,6 +17,23 @@ export default function reducer(states: States, signal: Signal) {
     case 'CLICK_TO_WINNERS_BUTTON':
       return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.WINNERS });
 
+    case 'SET_GARAGE_CARS_COUNT':
+      return saveToLocalStorage({
+        ...currentState,
+        counter: {
+          ...currentState.counter,
+          garageCarsCount: payload,
+        },
+      });
+    case 'SET_WINNERS_CARS_COUNT':
+      return saveToLocalStorage({
+        ...currentState,
+        counter: {
+          ...currentState.counter,
+          garageCarsCount: payload,
+        },
+      });
+
     default:
       return currentState;
   }

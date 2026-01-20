@@ -2,13 +2,13 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './header.module.scss';
 import Container from '../container/container';
-import Counter from '../counter/counter';
-import Title from '../title/title';
-import UI_TEXT from '@/constants/uiText';
+import GarageTitle from '../titles/garageTitle/garageTitle';
+import GarageCounter from '../counters/garageCounter/garageCounter';
 import ButtonToGarage from '../buttons/buttonToGarage/buttonToGarage';
 import ButtonToWinners from '../buttons/buttonToWinners/buttonToWinners';
 import appStore from '@/services/appStore';
-
+import WinnersTitle from '../titles/winnersTitle/winnersTitle';
+import WinnersCounter from '../counters/winnersCounter/winnersCounter';
 export default class Header extends BaseComponent {
   constructor(props?: BaseComponentProps) {
     super({
@@ -21,17 +21,13 @@ export default class Header extends BaseComponent {
   }
 
   private render() {
-    const { page, counter } = appStore.getState();
-    const pageTitleMap = {
-      [UI_TEXT.PAGES.GARAGE]: counter.garageCarsCount,
-      [UI_TEXT.PAGES.WINNERS]: counter.winnersCarsCount,
-    };
+    const { page } = appStore.getState();
 
-    const titleText = page;
-    const titleCounter = pageTitleMap[page].toString();
+    const titleComponent = page === 'Garage' ? new GarageTitle() : new WinnersTitle();
+    const counterComponent = page === 'Garage' ? new GarageCounter() : new WinnersCounter();
 
     const titleContainer = new Container({
-      children: [new Title({ content: titleText }), new Counter({ content: titleCounter })],
+      children: [titleComponent, counterComponent],
     });
 
     const buttonsContainer = new Container({

@@ -2,8 +2,8 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './footer.module.scss';
 import Container from '@/components/container/container';
-import Counter from '@/components/counter/counter';
-import Title from '@/components/title/title';
+import PagesCounter from '@/components/counters/pagesCounter/pagesCounter';
+import PagesTitle from '@/components/titles/pagesTitle/pagesTitle';
 import UI_TEXT from '@/constants/uiText';
 import appStore from '@/services/appStore';
 import ButtonNext from '../buttons/buttonNext/buttonNext';
@@ -33,8 +33,8 @@ export default class Footer extends BaseComponent {
 
     const titleContainer = new Container({
       children: [
-        new Title({ tag: 'h2', content: titleText }),
-        new Counter({ content: titleCounter }),
+        new PagesTitle({ tag: 'h2', content: titleText }),
+        new PagesCounter({ content: titleCounter }),
       ],
     });
 

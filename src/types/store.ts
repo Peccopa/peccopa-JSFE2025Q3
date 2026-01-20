@@ -39,6 +39,22 @@ export type Signal =
   | {
       action: 'CLICK_PREVIOUS_BUTTON';
       payload?: string;
+    }
+  | {
+      action: 'FETCH_GARAGE_CARS_COUNT';
+      payload?: number;
+    }
+  | {
+      action: 'SET_GARAGE_CARS_COUNT';
+      payload: number;
+    }
+  | {
+      action: 'FETCH_WINNERS_CARS_COUNT';
+      payload?: number;
+    }
+  | {
+      action: 'SET_WINNERS_CARS_COUNT';
+      payload: number;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;
