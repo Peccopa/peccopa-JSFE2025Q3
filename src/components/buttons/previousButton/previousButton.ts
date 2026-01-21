@@ -3,15 +3,16 @@ import BaseButton from '../baseButton';
 import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
 import appStore from '@/services/appStore';
+import styles from './previousButton.module.scss';
 
-export default class ButtonNext extends BaseButton {
+export default class PreviousButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
     super({
-      content: UI_TEXT.BUTTONS.NEXT,
+      content: UI_TEXT.BUTTONS.PREVIOUS,
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_NEXT_BUTTON' });
+          dispatch({ action: 'CLICK_PREVIOUS_BUTTON' });
         },
       },
       ...props,
@@ -21,6 +22,7 @@ export default class ButtonNext extends BaseButton {
   }
 
   private render() {
-    appStore.getState().counter.garagePagesCount > 1 ? this.enable() : this.disable();
+    this.setClasses(styles.previousButton);
+    appStore.getState().counter.garageCurrentPage > 1 ? this.enable() : this.disable();
   }
 }

@@ -4,11 +4,11 @@ import styles from './header.module.scss';
 import Container from '../container/container';
 import GarageTitle from '../titles/garageTitle/garageTitle';
 import GarageCounter from '../counters/garageCounter/garageCounter';
-import ButtonToGarage from '../buttons/buttonToGarage/buttonToGarage';
-import ButtonToWinners from '../buttons/buttonToWinners/buttonToWinners';
 import appStore from '@/services/appStore';
 import WinnersTitle from '../titles/winnersTitle/winnersTitle';
 import WinnersCounter from '../counters/winnersCounter/winnersCounter';
+import GarageButton from '../buttons/garageButton/garageButton';
+import WinnersButton from '../buttons/winnersButton/winnersButton';
 export default class Header extends BaseComponent {
   constructor(props?: BaseComponentProps) {
     super({
@@ -31,7 +31,7 @@ export default class Header extends BaseComponent {
     });
 
     const buttonsContainer = new Container({
-      children: [new ButtonToGarage(), new ButtonToWinners()],
+      children: [new GarageButton(), new WinnersButton()],
     });
 
     this.setChildren([titleContainer, buttonsContainer]);

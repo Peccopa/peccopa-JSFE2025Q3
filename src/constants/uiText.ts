@@ -8,18 +8,23 @@ const UI_TEXT = {
     TO_GARAGE: 'To Garage',
     TO_WINNERS: 'To Winners',
     NEXT: 'Next',
-    PREVIOUS: 'Previous',
+    PREVIOUS: 'Prev',
     CREATE: 'Create',
     UPDATE: 'Update',
     RACE: 'Race',
     RESET: 'Reset',
-    GENTRATE_CARS: 'Generate Cars',
+    GENTRATE_CARS: 'Generate',
     SELECT: 'Select',
     REMOVE: 'Remove',
+    START: 'Start',
+    BRAKE: 'Brake',
   },
   PLACEHOLDERS: {
     CREATE_CARNAME: 'Enter new car name',
     UPDATE_CARNAME: 'Enter new car name',
+  },
+  CARS: {
+    DEFAULT: 'Midnight Phantom',
   },
 };
 

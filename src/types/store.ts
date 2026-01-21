@@ -63,6 +63,34 @@ export type Signal =
   | {
       action: 'CLICK_ON_UPDATE_BUTTON';
       payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_RACE_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_RESET_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_GENERATE_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_SELECT_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_REMOVE_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_START_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_ON_BRAKE_BUTTON';
+      payload?: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

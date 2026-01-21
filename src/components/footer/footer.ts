@@ -6,8 +6,8 @@ import PagesCounter from '@/components/counters/pagesCounter/pagesCounter';
 import PagesTitle from '@/components/titles/pagesTitle/pagesTitle';
 import UI_TEXT from '@/constants/uiText';
 import appStore from '@/services/appStore';
-import ButtonNext from '../buttons/buttonNext/buttonNext';
-import ButtonPrevious from '../buttons/buttonPrevious/buttonPrevious';
+import PreviousButton from '../buttons/previousButton/previousButton';
+import NextButton from '../buttons/nextButton/nextButton';
 
 export default class Footer extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -37,10 +37,12 @@ export default class Footer extends BaseComponent {
         new PagesCounter({ content: titleCounter }),
       ],
     });
+    titleContainer.setClasses(styles.container);
 
     const buttonsContainer = new Container({
-      children: [new ButtonPrevious(), new ButtonNext()],
+      children: [new PreviousButton(), new NextButton()],
     });
+    buttonsContainer.setClasses(styles.container);
 
     this.setChildren([titleContainer, buttonsContainer]);
   }

@@ -2,16 +2,15 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseButton from '../baseButton';
 import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
-import appStore from '@/services/appStore';
 
-export default class ButtonPrevious extends BaseButton {
+export default class GenerateButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
     super({
-      content: UI_TEXT.BUTTONS.PREVIOUS,
+      content: UI_TEXT.BUTTONS.GENTRATE_CARS,
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_PREVIOUS_BUTTON' });
+          dispatch({ action: 'CLICK_ON_GENERATE_BUTTON' });
         },
       },
       ...props,
@@ -20,7 +19,5 @@ export default class ButtonPrevious extends BaseButton {
     this.render();
   }
 
-  private render() {
-    appStore.getState().counter.garageCurrentPage > 1 ? this.enable() : this.disable();
-  }
+  private render() {}
 }

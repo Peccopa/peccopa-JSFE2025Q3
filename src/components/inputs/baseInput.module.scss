@@ -1,10 +1,11 @@
 .baseInput {
   display: flex;
-  min-height: 4rem;
+  min-height: 3rem;
 }
 
 .baseInput[type='text'] {
-  padding: 1rem;
+  padding-left: 1rem;
+  min-width: 19rem;
 }
 
 .disabled {

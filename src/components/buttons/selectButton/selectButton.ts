@@ -2,15 +2,16 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseButton from '../baseButton';
 import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
+import styles from './selectButton.module.scss';
 
-export default class ButtonCreate extends BaseButton {
+export default class SelectButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
     super({
-      content: UI_TEXT.BUTTONS.CREATE,
+      content: UI_TEXT.BUTTONS.SELECT,
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_ON_CREATE_BUTTON' });
+          dispatch({ action: 'CLICK_ON_SELECT_BUTTON' });
         },
       },
       ...props,
@@ -19,5 +20,7 @@ export default class ButtonCreate extends BaseButton {
     this.render();
   }
 
-  private render() {}
+  private render() {
+    this.setClasses(styles.selectButton);
+  }
 }

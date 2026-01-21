@@ -3,8 +3,8 @@ import appStore from './appStore';
 import reducer from './reducer';
 import middleware from './middleware';
 
-export default async function dispatch(signal: Signal) {
-  await middleware(signal);
+export default function dispatch(signal: Signal) {
+  middleware(signal);
 
   const states = {
     currentState: appStore.getState(),

@@ -2,16 +2,15 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseButton from '../baseButton';
 import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
-import appStore from '@/services/appStore';
 
-export default class ButtonToGarage extends BaseButton {
+export default class ResetButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
     super({
-      content: UI_TEXT.BUTTONS.TO_GARAGE,
+      content: UI_TEXT.BUTTONS.RESET,
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_TO_GARAGE_BUTTON' });
+          dispatch({ action: 'CLICK_ON_RESET_BUTTON' });
         },
       },
       ...props,
@@ -20,7 +19,5 @@ export default class ButtonToGarage extends BaseButton {
     this.render();
   }
 
-  private render() {
-    appStore.getState().page === UI_TEXT.PAGES.WINNERS ? this.enable() : this.disable();
-  }
+  private render() {}
 }

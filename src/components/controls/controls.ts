@@ -4,9 +4,12 @@ import styles from './controls.module.scss';
 import Container from '../container/container';
 import CreateInput from '../inputs/createInput/createInput';
 import ColorPicker from '../inputs/colorPicker/colorPicker';
-import ButtonCreate from '../buttons/buttonCreate/buttonCreate';
+import CreateButton from '../buttons/createButton/createButton';
 import UpdateInput from '../inputs/updateInput/updateInput';
-import ButtonUpdate from '../buttons/buttonUpdate/buttonCreate';
+import ButtonUpdate from '../buttons/updateButton/updateButton';
+import RaceButton from '../buttons/raceButton/raceButton';
+import ResetButton from '../buttons/resetButton/resetButton';
+import GenerateButton from '../buttons/generateButton/generateButton';
 
 export default class Controls extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -21,7 +24,7 @@ export default class Controls extends BaseComponent {
 
   render() {
     const createControls = new Container();
-    createControls.setChildren([new CreateInput(), new ColorPicker(), new ButtonCreate()]);
+    createControls.setChildren([new CreateInput(), new ColorPicker(), new CreateButton()]);
 
     const updateControls = new Container();
     updateControls.setChildren([
@@ -30,6 +33,9 @@ export default class Controls extends BaseComponent {
       new ButtonUpdate().disable(),
     ]);
 
-    this.setChildren([createControls, updateControls]);
+    const garageControls = new Container();
+    garageControls.setChildren([new RaceButton(), new ResetButton(), new GenerateButton()]);
+
+    this.setChildren([createControls, updateControls, garageControls]);
   }
 }
