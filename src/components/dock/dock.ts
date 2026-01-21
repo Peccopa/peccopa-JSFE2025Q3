@@ -6,6 +6,9 @@ import SelectButton from '../buttons/selectButton/selectButton';
 import DockTitle from '../titles/dockTitle/dockTitle';
 import Car from '../car/carSVG';
 import Track from '../track/track';
+import RemoveButton from '../buttons/removeButton/removeButton';
+import StartButton from '../buttons/startButton/startButton';
+import BrakeButton from '../buttons/brakeButton/brakeButton';
 
 export default class Dock extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -24,9 +27,9 @@ export default class Dock extends BaseComponent {
     buttons.setChildren([
       new DockTitle(),
       new SelectButton(),
-      new SelectButton(),
-      new SelectButton(),
-      new SelectButton(),
+      new RemoveButton(),
+      new StartButton(),
+      new BrakeButton(),
     ]);
 
     this.setChildren([buttons, new Track()]);
