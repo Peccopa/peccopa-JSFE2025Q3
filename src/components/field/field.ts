@@ -1,7 +1,7 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './field.module.scss';
-import Track from '../track/track';
+import Dock from '../dock/dock';
 
 export default class Field extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -16,13 +16,13 @@ export default class Field extends BaseComponent {
 
   render() {
     this.setChildren([
-      new Track(),
-      new Track(),
-      new Track(),
-      new Track(),
-      new Track(),
-      new Track(),
-      new Track(),
+      new Dock(),
+      new Dock(),
+      new Dock(),
+      new Dock(),
+      new Dock(),
+      new Dock(),
+      new Dock(),
     ]);
   }
 }

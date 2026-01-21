@@ -37,8 +37,8 @@ export default class BaseComponent {
     htmlFor,
     placeholder,
   }: BaseComponentProps) {
-    if (tag) this.createElement(tag);
     if (namespace) this.#namespace = namespace;
+    if (tag) this.createElement(tag);
     if (parent) this.setParent(parent);
     if (children) this.setChildren(children);
     if (classes) this.setClasses(classes);
@@ -175,7 +175,7 @@ export default class BaseComponent {
   createElement(tag: string) {
     this.#element =
       this.#namespace === 'svg'
-        ? document.createElementNS('http://www.w3.org/2000/svg', tag) // ← ДОБАВЛЕНО
+        ? document.createElementNS('http://www.w3.org/2000/svg', tag)
         : document.createElement(tag);
 
     return this;

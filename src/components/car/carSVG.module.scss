@@ -1,0 +1,22 @@
+@use '@/styles/variables' as *;
+
+.car {
+  display: block;
+  width: 10rem;
+}
+
+.carBody {
+  fill: var(--color-dark);
+}
+
+.carWindow {
+  fill: var(--color-shadow-2);
+}
+
+.grayPart {
+  fill: var(--color-shadow-3);
+}
+
+.lightGrayPart {
+  fill: var(--color-shadow-2);
+}

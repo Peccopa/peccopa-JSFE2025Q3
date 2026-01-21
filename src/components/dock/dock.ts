@@ -1,0 +1,34 @@
+import type { BaseComponentProps } from '@/types/components';
+import BaseComponent from '@/core/baseComponent';
+import styles from './dock.module.scss';
+import Container from '../container/container';
+import SelectButton from '../buttons/selectButton/selectButton';
+import DockTitle from '../titles/dockTitle/dockTitle';
+import Car from '../car/carSVG';
+import Track from '../track/track';
+
+export default class Dock extends BaseComponent {
+  constructor(props?: BaseComponentProps) {
+    super({
+      tag: 'div',
+      classes: styles.dock,
+      ...props,
+    });
+
+    this.render();
+  }
+
+  render() {
+    const buttons = new Container();
+    buttons.setClasses(styles.container);
+    buttons.setChildren([
+      new DockTitle(),
+      new SelectButton(),
+      new SelectButton(),
+      new SelectButton(),
+      new SelectButton(),
+    ]);
+
+    this.setChildren([buttons, new Track()]);
+  }
+}

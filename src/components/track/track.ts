@@ -1,9 +1,7 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './track.module.scss';
-import Container from '../container/container';
-import SelectButton from '../buttons/selectButton/selectButton';
-import TrackTitle from '../titles/trackTitle/trackTitle';
+import Car from '../car/carSVG';
 
 export default class Track extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -17,16 +15,11 @@ export default class Track extends BaseComponent {
   }
 
   render() {
-    const buttons = new Container();
-    buttons.setClasses(styles.container);
-    buttons.setChildren([
-      new TrackTitle(),
-      new SelectButton(),
-      new SelectButton(),
-      new SelectButton(),
-      new SelectButton(),
-    ]);
-
-    this.setChild(buttons);
+    const flags = new BaseComponent({
+      tag: 'img',
+      classes: styles.flags,
+      source: './images/flags.svg',
+    });
+    this.setChildren([new Car(), flags]);
   }
 }
