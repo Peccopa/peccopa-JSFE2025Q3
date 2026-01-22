@@ -19,14 +19,19 @@ export default class Car extends BaseComponent {
   }
 
   private createPaths() {
-    pathsData.forEach(({ d, fill, classes }) => {
+    pathsData.forEach(({ d, fill }) => {
       const path = new BaseComponent({
         tag: 'path',
         namespace: 'svg',
-        classes: classes ? styles[classes] : '',
         attributes: { d, fill, 'fill-rule': 'evenodd' },
       });
       this.setChild(path);
     });
+  }
+
+  setColor(color: string): this {
+    const car = this.children[0];
+    car.setAttributes({ fill: color });
+    return this;
   }
 }

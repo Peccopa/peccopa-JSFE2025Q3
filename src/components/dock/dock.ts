@@ -4,7 +4,6 @@ import styles from './dock.module.scss';
 import Container from '../container/container';
 import SelectButton from '../buttons/selectButton/selectButton';
 import DockTitle from '../titles/dockTitle/dockTitle';
-import Car from '../car/carSVG';
 import Track from '../track/track';
 import RemoveButton from '../buttons/removeButton/removeButton';
 import StartButton from '../buttons/startButton/startButton';

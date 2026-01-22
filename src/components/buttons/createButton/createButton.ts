@@ -7,6 +7,7 @@ export default class CreateButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.CREATE,
+      type: 'submit',
       listeners: {
         click: () => {
           this.playSound();

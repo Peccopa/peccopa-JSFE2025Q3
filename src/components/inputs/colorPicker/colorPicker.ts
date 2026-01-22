@@ -5,6 +5,9 @@ export default class ColorPicker extends BaseInput {
   constructor(props?: BaseComponentProps) {
     super({
       type: 'color',
+      attributes: {
+        name: 'carColor',
+      },
       ...props,
     });
   }

@@ -1,5 +1,8 @@
+import type { Garage } from './server';
+
 export type State = {
   page: string;
+  garage: Garage;
   counter: {
     garageCarsCount: number;
     garagePagesCount: number;
@@ -13,6 +16,11 @@ export type State = {
 export type States = {
   currentState: State;
   initialState: State;
+};
+
+export type CarPayload = {
+  name: string;
+  color: string;
 };
 
 export type Signal =
@@ -41,8 +49,16 @@ export type Signal =
       payload?: string;
     }
   | {
+      action: 'FETCH_GARAGE_CARS';
+      payload?: number;
+    }
+  | {
       action: 'FETCH_GARAGE_CARS_COUNT';
       payload?: number;
+    }
+  | {
+      action: 'SET_GARAGE_CARS';
+      payload: Garage;
     }
   | {
       action: 'SET_GARAGE_CARS_COUNT';
@@ -91,6 +107,10 @@ export type Signal =
   | {
       action: 'CLICK_ON_BRAKE_BUTTON';
       payload?: string;
+    }
+  | {
+      action: 'ADD_CAR_TO_GARAGE';
+      payload: CarPayload;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;

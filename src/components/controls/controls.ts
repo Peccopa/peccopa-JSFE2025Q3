@@ -10,6 +10,7 @@ import ButtonUpdate from '../buttons/updateButton/updateButton';
 import RaceButton from '../buttons/raceButton/raceButton';
 import ResetButton from '../buttons/resetButton/resetButton';
 import GenerateButton from '../buttons/generateButton/generateButton';
+import Form from '../form/form';
 
 export default class Controls extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -23,7 +24,7 @@ export default class Controls extends BaseComponent {
   }
 
   render() {
-    const createControls = new Container();
+    const createControls = new Form();
     createControls.setChildren([new CreateInput(), new ColorPicker(), new CreateButton()]);
 
     const updateControls = new Container();

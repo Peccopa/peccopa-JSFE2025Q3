@@ -21,13 +21,11 @@ export default class GarageCounter extends BaseComponent {
   private render() {
     const count = appStore.getState().counter.garageCarsCount;
     this.setContent(count);
-
-    dispatch({ action: 'FETCH_GARAGE_CARS_COUNT' });
   }
 
   updateCounter(_state: State, signal: Signal): void {
-    if (signal.action !== 'SET_GARAGE_CARS_COUNT') return;
+    if (signal.action !== 'SET_GARAGE_CARS') return;
 
-    this.setContent(signal.payload);
+    this.setContent(appStore.getState().garage.length);
   }
 }
