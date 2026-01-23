@@ -19,7 +19,7 @@ export default class GarageCounter extends BaseComponent {
   }
 
   private render() {
-    const count = appStore.getState().counter.garageCarsCount;
+    const count = appStore.getState().garage.length;
     this.setContent(count);
   }
 

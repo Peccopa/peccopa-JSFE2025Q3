@@ -4,6 +4,8 @@ import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
 import appStore from '@/services/appStore';
 import styles from './nextButton.module.scss';
+import { APP_CONSTANTS } from '@/constants/constants';
+import type { Signal, State } from '@/types/store';
 
 export default class NextButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
@@ -18,11 +20,21 @@ export default class NextButton extends BaseButton {
       ...props,
     });
 
+    this.subscriptions = appStore.subscribe([
+      (state, signal) => this.checkButtonStatus(state, signal),
+    ]);
+
     this.render();
   }
 
   private render() {
     this.setClasses(styles.nextButton);
-    appStore.getState().counter.garagePagesCount > 1 ? this.enable() : this.disable();
+  }
+
+  private checkButtonStatus(_state: State, signal: Signal): void {
+    if (signal.action !== 'SET_GARAGE_CARS') return;
+    appStore.getState().garage.length > APP_CONSTANTS.CARS_ON_GARAGE_PAGE
+      ? this.enable()
+      : this.disable();
   }
 }

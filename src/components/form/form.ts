@@ -25,7 +25,6 @@ export default class Form extends BaseComponent {
     const name = data.get('carName')?.toString();
     const color = data.get('carColor')?.toString();
 
-    console.log(name, color);
     if (!name || !color) return;
 
     const car: CarPayload = {

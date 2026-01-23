@@ -21,10 +21,10 @@ export default class Footer extends BaseComponent {
   }
 
   private render() {
-    const { page, counter } = appStore.getState();
+    const { page, counter, currentGaragePage } = appStore.getState();
 
     const pageTitleMap = {
-      [UI_TEXT.PAGES.GARAGE]: counter.garageCurrentPage,
+      [UI_TEXT.PAGES.GARAGE]: currentGaragePage,
       [UI_TEXT.PAGES.WINNERS]: counter.winnersCurrentPage,
     };
 

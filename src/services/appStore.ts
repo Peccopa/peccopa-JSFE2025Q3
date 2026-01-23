@@ -6,10 +6,8 @@ import { APP_CONSTANTS } from '@/constants/constants';
 const initialState: State = {
   page: UI_TEXT.PAGES.GARAGE,
   garage: [{ name: UI_TEXT.CARS.DEFAULT, color: '#000000', id: 1 }],
+  currentGaragePage: APP_CONSTANTS.CURRENT_GARAGE_PAGE,
   counter: {
-    garageCarsCount: APP_CONSTANTS.GARAGE_CARS_COUNT,
-    garagePagesCount: APP_CONSTANTS.GARAGE_PAGES_COUNT,
-    garageCurrentPage: APP_CONSTANTS.GARAGE_CURRENT_PAGE,
     winnersCarsCount: APP_CONSTANTS.WINNERS_CARS_COUNT,
     winnersPagesCount: APP_CONSTANTS.WINNERS_PAGES_COUNT,
     winnersCurrentPage: APP_CONSTANTS.WINNERS_CURRENT_PAGE,

@@ -3,10 +3,8 @@ import type { Garage } from './server';
 export type State = {
   page: string;
   garage: Garage;
+  currentGaragePage: number;
   counter: {
-    garageCarsCount: number;
-    garagePagesCount: number;
-    garageCurrentPage: number;
     winnersCarsCount: number;
     winnersPagesCount: number;
     winnersCurrentPage: number;
@@ -50,10 +48,6 @@ export type Signal =
     }
   | {
       action: 'FETCH_GARAGE_CARS';
-      payload?: number;
-    }
-  | {
-      action: 'FETCH_GARAGE_CARS_COUNT';
       payload?: number;
     }
   | {

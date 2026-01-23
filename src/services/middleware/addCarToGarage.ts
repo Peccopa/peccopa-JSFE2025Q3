@@ -15,7 +15,6 @@ export async function addCarToGarage(payload: CarPayload) {
     if (!response.ok) {
       throw new Error('Failed to create car');
     }
-
     dispatch({ action: 'FETCH_GARAGE_CARS' });
   } catch (error) {
     console.error('Error creating car:', error);

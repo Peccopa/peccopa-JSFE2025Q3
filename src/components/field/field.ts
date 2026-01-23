@@ -22,6 +22,8 @@ export default class Field extends BaseComponent {
   }
 
   private render() {
+    if (this.children.length > 0) this.removeChildren();
+
     this.showGarage();
     dispatch({ action: 'FETCH_GARAGE_CARS' });
   }
@@ -32,7 +34,7 @@ export default class Field extends BaseComponent {
     this.showGarage();
   }
 
-  private showGarage() {
+  private async showGarage() {
     const { garage } = appStore.getState();
     garage.forEach(({ name, color, id }) => {
       const dock = new Dock({ id: `dock-${id}` });

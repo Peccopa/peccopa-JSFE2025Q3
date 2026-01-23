@@ -1,11 +1,9 @@
 import type { BaseComponentProps } from '@/types/components';
+import SoundManager from '@/services/soundManager';
 import BaseComponent from '@/core/baseComponent';
 import styles from './baseButton.module.scss';
-import { URL } from '@/constants/url';
 
 export default abstract class BaseButton extends BaseComponent {
-  private clickSound?: HTMLAudioElement;
-
   constructor(props?: Omit<BaseComponentProps, 'tag'>) {
     super({
       tag: 'button',
@@ -13,20 +11,11 @@ export default abstract class BaseButton extends BaseComponent {
       classes: styles.baseButton,
       ...props,
     });
-
-    this.setClickSound(URL.APP_SOUNDS.BASE_BUTTON_CLICK);
-  }
-
-  setClickSound(url: string): this {
-    this.clickSound = new Audio(url);
-    this.clickSound.preload = 'auto';
-    return this;
   }
 
   playSound() {
-    if (this.clickSound && !this.isDisabled()) {
-      this.clickSound.currentTime = 0;
-      this.clickSound.play().catch(() => {});
+    if (!this.isDisabled()) {
+      SoundManager.playClick();
     }
   }
 
