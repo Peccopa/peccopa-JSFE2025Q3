@@ -3,7 +3,7 @@ import UI_TEXT from '@/constants/uiText';
 import BaseInput from '../baseInput';
 
 export default class UpdateInput extends BaseInput {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       type: 'text',
       id: 'update-input',

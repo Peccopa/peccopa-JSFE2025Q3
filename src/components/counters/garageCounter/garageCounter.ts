@@ -3,10 +3,9 @@ import BaseComponent from '@/core/baseComponent';
 import styles from './garageCounter.module.scss';
 import appStore from '@/services/appStore';
 import type { State, Signal } from '@/types/store';
-import dispatch from '@/services/dispatcher';
 
 export default class GarageCounter extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'h3',
       classes: styles.garageCounter,

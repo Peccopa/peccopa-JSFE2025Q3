@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import appStore from '@/services/appStore';
 
 export default class GarageButton extends BaseButton {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.TO_GARAGE,
       listeners: {

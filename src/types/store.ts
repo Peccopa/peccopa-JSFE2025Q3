@@ -39,7 +39,11 @@ export type Signal =
       payload?: string;
     }
   | {
-      action: 'CLICK_NEXT_BUTTON';
+      action: 'CLICK_GARAGE_NEXT_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_WINNERS_NEXT_BUTTON';
       payload?: string;
     }
   | {
@@ -53,10 +57,6 @@ export type Signal =
   | {
       action: 'SET_GARAGE_CARS';
       payload: Garage;
-    }
-  | {
-      action: 'SET_GARAGE_CARS_COUNT';
-      payload: number;
     }
   | {
       action: 'FETCH_WINNERS_CARS_COUNT';

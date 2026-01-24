@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import styles from './startButton.module.scss';
 
 export default class StartButton extends BaseButton {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.START,
       listeners: {

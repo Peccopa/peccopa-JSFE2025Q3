@@ -10,7 +10,7 @@ import PreviousButton from '../buttons/previousButton/previousButton';
 import NextButton from '../buttons/nextButton/nextButton';
 
 export default class Footer extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'footer',
       classes: styles.footer,

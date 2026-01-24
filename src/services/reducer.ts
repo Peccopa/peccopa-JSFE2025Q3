@@ -23,15 +23,13 @@ export default function reducer(states: States, signal: Signal) {
         garage: [...payload],
       });
 
-    case 'SET_GARAGE_CARS_COUNT':
+    case 'CLICK_GARAGE_NEXT_BUTTON':
       return saveToLocalStorage({
         ...currentState,
-        counter: {
-          ...currentState.counter,
-          garageCarsCount: payload,
-        },
+        currentGaragePage: (currentState.currentGaragePage += 1),
       });
-    case 'SET_WINNERS_CARS_COUNT':
+
+    case 'SET_WINNERS_CARS_COUNT': // удалить?
       return saveToLocalStorage({
         ...currentState,
         counter: {

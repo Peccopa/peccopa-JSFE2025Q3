@@ -8,7 +8,7 @@ import { APP_CONSTANTS } from '@/constants/constants';
 import type { Signal, State } from '@/types/store';
 
 export default class PreviousButton extends BaseButton {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.PREVIOUS,
       listeners: {
@@ -33,7 +33,7 @@ export default class PreviousButton extends BaseButton {
 
   private checkButtonStatus(_state: State, signal: Signal): void {
     if (signal.action !== 'SET_GARAGE_CARS') return;
-    appStore.getState().garage.length > APP_CONSTANTS.CARS_ON_GARAGE_PAGE &&
+    appStore.getState().garage.length > APP_CONSTANTS.CARS_PER_GARAGE_PAGE &&
     APP_CONSTANTS.CURRENT_GARAGE_PAGE > 1
       ? this.enable()
       : this.disable();

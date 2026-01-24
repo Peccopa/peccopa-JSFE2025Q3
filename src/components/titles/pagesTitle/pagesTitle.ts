@@ -4,7 +4,7 @@ import styles from './pagesTitle.module.scss';
 import UI_TEXT from '@/constants/uiText';
 
 export default class PagesTitle extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'h2',
       content: UI_TEXT.PAGES.PAGE,

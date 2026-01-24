@@ -10,7 +10,7 @@ import WinnersCounter from '../counters/winnersCounter/winnersCounter';
 import GarageButton from '../buttons/garageButton/garageButton';
 import WinnersButton from '../buttons/winnersButton/winnersButton';
 export default class Header extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'header',
       classes: styles.header,

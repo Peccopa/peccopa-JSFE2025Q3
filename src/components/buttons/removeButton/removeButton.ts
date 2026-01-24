@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import styles from './removeButton.module.scss';
 
 export default class RemoveButton extends BaseButton {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.REMOVE,
       listeners: {

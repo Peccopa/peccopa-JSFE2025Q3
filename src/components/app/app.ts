@@ -8,7 +8,7 @@ import Garage from '../garage/garage';
 import Winners from '../winners/winners';
 
 export default class App extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.app,

@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import styles from './brakeButton.module.scss';
 
 export default class BrakeButton extends BaseButton {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.BRAKE,
       listeners: {

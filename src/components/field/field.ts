@@ -7,9 +7,10 @@ import DockTitle from '../titles/dockTitle/dockTitle';
 import Car from '../car/carSVG';
 import dispatch from '@/services/dispatcher';
 import type { Signal, State } from '@/types/store';
+import { APP_CONSTANTS } from '@/constants/constants';
 
 export default class Field extends BaseComponent {
-  constructor(props?: BaseComponentProps) {
+  constructor(props: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.field,
@@ -35,8 +36,13 @@ export default class Field extends BaseComponent {
   }
 
   private async showGarage() {
-    const { garage } = appStore.getState();
-    garage.forEach(({ name, color, id }) => {
+    const { garage, currentGaragePage } = appStore.getState();
+
+    const start = (currentGaragePage - 1) * APP_CONSTANTS.CARS_PER_GARAGE_PAGE;
+    const end = start + APP_CONSTANTS.CARS_PER_GARAGE_PAGE;
+    const carsOnPage = garage.slice(start, end);
+
+    carsOnPage.forEach(({ name, color, id }) => {
       const dock = new Dock({ id: `dock-${id}` });
       dock.findChild(DockTitle)?.setContent(name);
       dock.findChild(Car)?.setColor(color);
