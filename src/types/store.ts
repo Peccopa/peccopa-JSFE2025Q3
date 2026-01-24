@@ -98,7 +98,7 @@ export type Signal =
     }
   | {
       action: 'CLICK_ON_REMOVE_BUTTON';
-      payload?: string;
+      payload?: number;
     }
   | {
       action: 'CLICK_ON_START_BUTTON';

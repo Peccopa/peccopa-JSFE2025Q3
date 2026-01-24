@@ -11,7 +11,7 @@ export default class RemoveButton extends BaseButton {
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_ON_REMOVE_BUTTON' });
+          this.removeCar();
         },
       },
       ...props,
@@ -22,5 +22,18 @@ export default class RemoveButton extends BaseButton {
 
   private render() {
     this.setClasses(styles.removeButton);
+  }
+
+  private removeCar(): void {
+    const parentId = this.parent?.parent?.id;
+    if (!parentId) return;
+
+    const id = Number(parentId.split('-').pop());
+    if (Number.isNaN(id)) return;
+
+    dispatch({
+      action: 'CLICK_ON_REMOVE_BUTTON',
+      payload: id,
+    });
   }
 }
