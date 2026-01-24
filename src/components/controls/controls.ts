@@ -13,7 +13,7 @@ import GenerateButton from '../buttons/generateButton/generateButton';
 import Form from '../form/form';
 
 export default class Controls extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.controls,

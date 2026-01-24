@@ -10,7 +10,7 @@ import type { Signal, State } from '@/types/store';
 import { APP_CONSTANTS } from '@/constants/constants';
 
 export default class Field extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.field,
@@ -30,9 +30,14 @@ export default class Field extends BaseComponent {
   }
 
   private updateGarage(_state: State, signal: Signal): void {
-    if (signal.action !== 'SET_GARAGE_CARS') return;
-    if (this.children.length > 0) this.removeChildren();
-    this.showGarage();
+    if (
+      signal.action === 'SET_GARAGE_CARS' ||
+      signal.action === 'CLICK_GARAGE_NEXT_BUTTON' ||
+      signal.action === 'CLICK_GARAGE_PREVIOUS_BUTTON'
+    ) {
+      if (this.children.length > 0) this.removeChildren();
+      this.showGarage();
+    }
   }
 
   private async showGarage() {

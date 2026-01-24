@@ -4,7 +4,7 @@ import type { State } from '../types/store';
 import { APP_CONSTANTS } from '@/constants/constants';
 
 const initialState: State = {
-  page: UI_TEXT.PAGES.GARAGE,
+  view: UI_TEXT.VIEWS.GARAGE,
   garage: [{ name: UI_TEXT.CARS.DEFAULT, color: '#000000', id: 1 }],
   currentGaragePage: APP_CONSTANTS.CURRENT_GARAGE_PAGE,
   counter: {

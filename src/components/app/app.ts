@@ -8,14 +8,14 @@ import Garage from '../garage/garage';
 import Winners from '../winners/winners';
 
 export default class App extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.app,
       ...props,
     });
 
-    this.subscriptions = appStore.subscribe([(state, signal) => this.switchPage(state, signal)]);
+    this.subscriptions = appStore.subscribe([(state, signal) => this.switchView(state, signal)]);
 
     this.render();
   }
@@ -23,16 +23,11 @@ export default class App extends BaseComponent {
   private render() {
     if (this.children.length > 0) this.removeChildren();
 
-    const pages: Record<string, () => void> = {
-      Garage: this.showGarage.bind(this),
-      Winners: this.showWinners.bind(this),
-    };
-
-    const currentPageName = appStore.getState().page;
-    pages[currentPageName]();
+    const { view } = appStore.getState();
+    view === 'GARAGE' ? this.showGarage() : this.showWinners();
   }
 
-  private switchPage(_state: State, signal: Signal) {
+  private switchView(_state: State, signal: Signal) {
     if (signal.action === 'CLICK_TO_GARAGE_BUTTON' || signal.action === 'CLICK_TO_WINNERS_BUTTON')
       this.render();
   }

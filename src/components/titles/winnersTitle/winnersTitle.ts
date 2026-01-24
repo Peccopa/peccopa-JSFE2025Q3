@@ -4,10 +4,10 @@ import styles from './winnersTitle.module.scss';
 import UI_TEXT from '@/constants/uiText';
 
 export default class WinnersTitle extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'h1',
-      content: UI_TEXT.PAGES.WINNERS,
+      content: UI_TEXT.VIEWS.WINNERS,
       classes: styles.winnersTitle,
       ...props,
     });

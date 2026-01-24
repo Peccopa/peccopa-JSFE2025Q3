@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import styles from './selectButton.module.scss';
 
 export default class SelectButton extends BaseButton {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.SELECT,
       listeners: {

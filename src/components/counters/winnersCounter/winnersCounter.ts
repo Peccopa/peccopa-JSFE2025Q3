@@ -6,7 +6,7 @@ import dispatch from '@/services/dispatcher';
 import type { Signal, State } from '@/types/store';
 
 export default class WinnersCounter extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'h3',
       classes: styles.winnersCounter,

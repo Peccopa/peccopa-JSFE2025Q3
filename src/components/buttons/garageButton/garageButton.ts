@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import appStore from '@/services/appStore';
 
 export default class GarageButton extends BaseButton {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.TO_GARAGE,
       listeners: {
@@ -21,6 +21,6 @@ export default class GarageButton extends BaseButton {
   }
 
   private render() {
-    appStore.getState().page === UI_TEXT.PAGES.WINNERS ? this.enable() : this.disable();
+    appStore.getState().view === UI_TEXT.VIEWS.WINNERS ? this.enable() : this.disable();
   }
 }

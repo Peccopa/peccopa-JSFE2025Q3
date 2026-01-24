@@ -4,7 +4,7 @@ import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
 
 export default class GenerateButton extends BaseButton {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.GENTRATE_CARS,
       listeners: {

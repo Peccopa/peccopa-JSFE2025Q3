@@ -10,7 +10,7 @@ import WinnersCounter from '../counters/winnersCounter/winnersCounter';
 import GarageButton from '../buttons/garageButton/garageButton';
 import WinnersButton from '../buttons/winnersButton/winnersButton';
 export default class Header extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'header',
       classes: styles.header,
@@ -21,10 +21,10 @@ export default class Header extends BaseComponent {
   }
 
   private render() {
-    const { page } = appStore.getState();
+    const { view } = appStore.getState();
 
-    const titleComponent = page === 'Garage' ? new GarageTitle() : new WinnersTitle();
-    const counterComponent = page === 'Garage' ? new GarageCounter() : new WinnersCounter();
+    const titleComponent = view === 'GARAGE' ? new GarageTitle() : new WinnersTitle();
+    const counterComponent = view === 'GARAGE' ? new GarageCounter() : new WinnersCounter();
 
     const titleContainer = new Container({
       children: [titleComponent, counterComponent],

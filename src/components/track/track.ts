@@ -4,7 +4,7 @@ import styles from './track.module.scss';
 import Car from '../car/carSVG';
 
 export default class Track extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.track,

@@ -5,7 +5,7 @@ import Header from '../header/header';
 import Footer from '../footer/footer';
 
 export default class Winners extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.winners,

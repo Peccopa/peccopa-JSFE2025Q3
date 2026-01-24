@@ -10,7 +10,7 @@ import StartButton from '../buttons/startButton/startButton';
 import BrakeButton from '../buttons/brakeButton/brakeButton';
 
 export default class Dock extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.dock,

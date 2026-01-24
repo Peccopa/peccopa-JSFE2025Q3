@@ -8,13 +8,13 @@ import { APP_CONSTANTS } from '@/constants/constants';
 import type { Signal, State } from '@/types/store';
 
 export default class PreviousButton extends BaseButton {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       content: UI_TEXT.BUTTONS.PREVIOUS,
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_PREVIOUS_BUTTON' });
+          this.clickButton();
         },
       },
       ...props,
@@ -31,11 +31,23 @@ export default class PreviousButton extends BaseButton {
     this.setClasses(styles.previousButton);
   }
 
+  private clickButton() {
+    const { view } = appStore.getState();
+    const action =
+      view === 'GARAGE' ? 'CLICK_GARAGE_PREVIOUS_BUTTON' : 'CLICK_WINNERS_PREVIOUS_BUTTON';
+    dispatch({ action });
+  }
+
   private checkButtonStatus(_state: State, signal: Signal): void {
-    if (signal.action !== 'SET_GARAGE_CARS') return;
-    appStore.getState().garage.length > APP_CONSTANTS.CARS_PER_GARAGE_PAGE &&
-    APP_CONSTANTS.CURRENT_GARAGE_PAGE > 1
-      ? this.enable()
-      : this.disable();
+    if (
+      signal.action === 'SET_GARAGE_CARS' ||
+      signal.action === 'CLICK_GARAGE_NEXT_BUTTON' ||
+      signal.action === 'CLICK_GARAGE_PREVIOUS_BUTTON'
+    ) {
+      appStore.getState().garage.length > APP_CONSTANTS.CARS_PER_GARAGE_PAGE &&
+      appStore.getState().currentGaragePage > 1
+        ? this.enable()
+        : this.disable();
+    }
   }
 }

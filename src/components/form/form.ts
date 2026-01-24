@@ -5,7 +5,7 @@ import dispatch from '@/services/dispatcher';
 import type { CarPayload } from '@/types/store';
 
 export default class Form extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'form',
       classes: styles.form,

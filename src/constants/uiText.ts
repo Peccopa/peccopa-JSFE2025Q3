@@ -1,9 +1,9 @@
 const UI_TEXT = {
-  PAGES: {
-    GARAGE: 'Garage',
-    WINNERS: 'Winners',
-    PAGE: 'Page :',
+  VIEWS: {
+    GARAGE: 'GARAGE',
+    WINNERS: 'WINNERS',
   },
+  PAGE: 'Page :',
   BUTTONS: {
     TO_GARAGE: 'To Garage',
     TO_WINNERS: 'To Winners',
@@ -26,6 +26,6 @@ const UI_TEXT = {
   CARS: {
     DEFAULT: 'Midnight Phantom',
   },
-};
+} as const;
 
 export default UI_TEXT;

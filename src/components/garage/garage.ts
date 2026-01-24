@@ -7,7 +7,7 @@ import Controls from '../controls/controls';
 import Field from '../field/field';
 
 export default class Garage extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.garage,

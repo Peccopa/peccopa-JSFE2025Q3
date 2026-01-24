@@ -1,7 +1,9 @@
 import type { Garage } from './server';
 
+export type View = 'GARAGE' | 'WINNERS';
+
 export type State = {
-  page: string;
+  view: View;
   garage: Garage;
   currentGaragePage: number;
   counter: {
@@ -47,7 +49,11 @@ export type Signal =
       payload?: string;
     }
   | {
-      action: 'CLICK_PREVIOUS_BUTTON';
+      action: 'CLICK_GARAGE_PREVIOUS_BUTTON';
+      payload?: string;
+    }
+  | {
+      action: 'CLICK_WINNERS_PREVIOUS_BUTTON';
       payload?: string;
     }
   | {

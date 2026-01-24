@@ -3,7 +3,7 @@ import BaseComponent from '@/core/baseComponent';
 import styles from './container.module.scss';
 
 export default class Container extends BaseComponent {
-  constructor(props: BaseComponentProps) {
+  constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',
       classes: styles.container,

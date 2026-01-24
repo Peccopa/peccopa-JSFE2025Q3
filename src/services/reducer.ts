@@ -13,9 +13,9 @@ export default function reducer(states: States, signal: Signal) {
       return saveToLocalStorage({ ...currentState, ...initialState });
 
     case 'CLICK_TO_GARAGE_BUTTON':
-      return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.GARAGE });
+      return saveToLocalStorage({ ...currentState, view: UI_TEXT.VIEWS.GARAGE });
     case 'CLICK_TO_WINNERS_BUTTON':
-      return saveToLocalStorage({ ...currentState, page: UI_TEXT.PAGES.WINNERS });
+      return saveToLocalStorage({ ...currentState, view: UI_TEXT.VIEWS.WINNERS });
 
     case 'SET_GARAGE_CARS':
       return saveToLocalStorage({
@@ -26,7 +26,12 @@ export default function reducer(states: States, signal: Signal) {
     case 'CLICK_GARAGE_NEXT_BUTTON':
       return saveToLocalStorage({
         ...currentState,
-        currentGaragePage: (currentState.currentGaragePage += 1),
+        currentGaragePage: currentState.currentGaragePage + 1,
+      });
+    case 'CLICK_GARAGE_PREVIOUS_BUTTON':
+      return saveToLocalStorage({
+        ...currentState,
+        currentGaragePage: currentState.currentGaragePage - 1,
       });
 
     case 'SET_WINNERS_CARS_COUNT': // удалить?
