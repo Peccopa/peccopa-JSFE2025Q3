@@ -47,7 +47,8 @@ export default class Field extends BaseComponent {
     const end = start + APP_CONSTANTS.CARS_PER_GARAGE_PAGE;
     const carsOnPage = garage.slice(start, end);
 
-    if (!carsOnPage.length) dispatch({ action: 'CLICK_GARAGE_PREVIOUS_BUTTON' });
+    if (!carsOnPage.length && garage.length > 0)
+      dispatch({ action: 'CLICK_GARAGE_PREVIOUS_BUTTON' });
 
     carsOnPage.forEach(({ name, color, id }) => {
       const dock = new Dock({ id: `dock-${id}` });

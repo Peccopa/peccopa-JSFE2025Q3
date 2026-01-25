@@ -1,0 +1,16 @@
+.generateButton {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-shadow-2);
+    }
+
+    &:disabled {
+      background-color: var(--color-shadow-1);
+    }
+
+    &:active {
+      background-color: var(--color-shadow-1);
+      box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { fetchGarageCars } from './middleware/fetchGarageCars';
 import { fetchWinnersCarsCount } from './middleware/fetchWinnersCarsCount';
 import { addCarToGarage } from './middleware/addCarToGarage';
 import { removeCarFromGarage } from './middleware/removeCarFromGarage';
+import { add100CarsToGarage } from './middleware/add100CarsToGarage';
 
 export default async function middleware(signal: Signal) {
   switch (signal.action) {
@@ -14,6 +15,11 @@ export default async function middleware(signal: Signal) {
 
     case 'CLICK_ON_REMOVE_BUTTON': {
       removeCarFromGarage(signal.payload);
+      break;
+    }
+
+    case 'CLICK_ON_GENERATE_BUTTON': {
+      add100CarsToGarage();
       break;
     }
 
