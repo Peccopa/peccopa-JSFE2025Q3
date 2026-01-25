@@ -11,7 +11,7 @@ export default class SelectButton extends BaseButton {
       listeners: {
         click: () => {
           this.playSound();
-          dispatch({ action: 'CLICK_ON_SELECT_BUTTON' });
+          this.clickButton();
         },
       },
       ...props,
@@ -22,5 +22,17 @@ export default class SelectButton extends BaseButton {
 
   private render() {
     this.setClasses(styles.selectButton);
+  }
+
+  private clickButton() {
+    const dock = this.parent?.parent;
+    if (!dock) return;
+
+    if (this.element?.classList.contains(styles.selected)) {
+      this.removeClasses(styles.selected);
+    } else {
+      this.setClasses(styles.selected);
+    }
+    dispatch({ action: 'CLICK_ON_SELECT_BUTTON', payload: dock });
   }
 }

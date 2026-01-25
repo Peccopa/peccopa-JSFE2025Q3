@@ -1,6 +1,7 @@
 .baseInput {
   display: flex;
   min-height: 3rem;
+  transition: all 0.2s ease-in-out;
 }
 
 .baseInput[type='text'] {

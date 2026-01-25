@@ -2,6 +2,8 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './track.module.scss';
 import Car from '../car/carSVG';
+import type { Signal, State } from '@/types/store';
+import appStore from '@/services/appStore';
 
 export default class Track extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -10,6 +12,10 @@ export default class Track extends BaseComponent {
       classes: styles.track,
       ...props,
     });
+
+    this.subscriptions = appStore.subscribe([
+      (state: State, signal: Signal) => this.blockComponent(state, signal),
+    ]);
 
     this.render();
   }
@@ -21,5 +27,17 @@ export default class Track extends BaseComponent {
       source: './images/flags.svg',
     });
     this.setChildren([new Car(), flags]);
+  }
+
+  blockComponent(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_ON_SELECT_BUTTON') {
+      if (this.parent === signal.payload) return;
+
+      if (this.element?.classList.contains(styles.blocked)) {
+        this.removeClasses(styles.blocked);
+      } else {
+        this.setClasses(styles.blocked);
+      }
+    }
   }
 }

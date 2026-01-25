@@ -1,3 +1,4 @@
+import type BaseComponent from '@/core/baseComponent';
 import type { Garage } from './server';
 
 export type View = 'GARAGE' | 'WINNERS';
@@ -6,6 +7,7 @@ export type State = {
   view: View;
   garage: Garage;
   currentGaragePage: number;
+  isCarSelected: boolean;
   counter: {
     winnersCarsCount: number;
     winnersPagesCount: number;
@@ -94,7 +96,7 @@ export type Signal =
     }
   | {
       action: 'CLICK_ON_SELECT_BUTTON';
-      payload?: string;
+      payload: BaseComponent;
     }
   | {
       action: 'CLICK_ON_REMOVE_BUTTON';

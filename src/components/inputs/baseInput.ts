@@ -1,6 +1,8 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './baseInput.module.scss';
+import appStore from '@/services/appStore';
+import type { Signal, State } from '@/types/store';
 
 export default abstract class BaseInput extends BaseComponent {
   constructor(props?: Omit<BaseComponentProps, 'tag'>) {
@@ -9,6 +11,10 @@ export default abstract class BaseInput extends BaseComponent {
       classes: styles.baseInput,
       ...props,
     });
+
+    this.subscriptions = appStore.subscribe([
+      (state: State, signal: Signal) => this.blockComponent(state, signal),
+    ]);
   }
 
   disable(): this {
@@ -35,5 +41,11 @@ export default abstract class BaseInput extends BaseComponent {
 
   isDisabled(): boolean {
     return this.element instanceof HTMLInputElement ? this.element.disabled : false;
+  }
+
+  blockComponent(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_ON_SELECT_BUTTON') {
+      this.disable();
+    }
   }
 }

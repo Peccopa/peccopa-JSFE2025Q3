@@ -17,6 +17,11 @@
       background-color: var(--color-shadow-2);
     }
 
+    &:disabled {
+      background-color: var(--color-shadow-2);
+      box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+    }
+
     &:active {
       background-color: var(--color-shadow-2);
       box-shadow: 0.5px 1px rgb(0 0 0 / 45%);

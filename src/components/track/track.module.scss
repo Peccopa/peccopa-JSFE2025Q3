@@ -6,6 +6,8 @@
   width: 100%;
   border-bottom: 0.2rem solid var(--color-dark);
   padding-left: 0.5rem;
+  opacity: 1;
+  transition: all 0.2s ease-in-out;
 
   background: linear-gradient(to bottom, #6fb7e9 0%, #9fd3f2 45%, #e6eef3 70%, #f4f4f4 100%);
 }
@@ -14,4 +16,9 @@
   display: block;
   width: 10rem;
   height: 6rem;
+}
+
+.blocked {
+  pointer-events: none;
+  opacity: 0.5;
 }

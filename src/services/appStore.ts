@@ -7,6 +7,7 @@ const initialState: State = {
   view: UI_TEXT.VIEWS.GARAGE,
   garage: [{ name: UI_TEXT.CARS.DEFAULT, color: '#000000', id: 1 }],
   currentGaragePage: APP_CONSTANTS.CURRENT_GARAGE_PAGE,
+  isCarSelected: false,
   counter: {
     winnersCarsCount: APP_CONSTANTS.WINNERS_CARS_COUNT,
     winnersPagesCount: APP_CONSTANTS.WINNERS_PAGES_COUNT,

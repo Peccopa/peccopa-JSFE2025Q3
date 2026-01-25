@@ -2,6 +2,7 @@ import UI_TEXT from '@/constants/uiText';
 import type { Signal, States } from '../types/store';
 import saveToLocalStorage from './localSrorage';
 
+// eslint-disable-next-line max-lines-per-function
 export default function reducer(states: States, signal: Signal) {
   const { action, payload } = signal;
   const { currentState, initialState } = states;
@@ -32,6 +33,12 @@ export default function reducer(states: States, signal: Signal) {
       return saveToLocalStorage({
         ...currentState,
         currentGaragePage: currentState.currentGaragePage - 1,
+      });
+
+    case 'CLICK_ON_SELECT_BUTTON':
+      return saveToLocalStorage({
+        ...currentState,
+        isCarSelected: !currentState.isCarSelected,
       });
 
     case 'SET_WINNERS_CARS_COUNT': // удалить?
