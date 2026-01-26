@@ -1,7 +1,14 @@
-import type { BaseComponentProps, ListenersMap, AttributesMap } from '../types/components';
+import type {
+  BaseComponentProps,
+  ListenersMap,
+  AttributesMap,
+  Namespace,
+} from '../types/components';
 
 export default class BaseComponent {
-  #element: HTMLElement | null = null;
+  #element: HTMLElement | SVGElement | null = null;
+
+  #namespace: Namespace = 'html';
 
   #parent: BaseComponent | null = null;
 
@@ -13,6 +20,7 @@ export default class BaseComponent {
 
   constructor({
     tag,
+    namespace,
     parent,
     children,
     classes,
@@ -29,6 +37,7 @@ export default class BaseComponent {
     htmlFor,
     placeholder,
   }: BaseComponentProps) {
+    if (namespace) this.#namespace = namespace;
     if (tag) this.createElement(tag);
     if (parent) this.setParent(parent);
     if (children) this.setChildren(children);
@@ -47,7 +56,7 @@ export default class BaseComponent {
     if (placeholder) this.setPlaceholder(placeholder);
   }
 
-  get element(): HTMLElement | null {
+  get element(): HTMLElement | SVGElement | null {
     return this.#element;
   }
 
@@ -90,7 +99,7 @@ export default class BaseComponent {
   }
 
   setTitle(title: string) {
-    if (this.#element) this.#element.title = title;
+    if (this.#element && this.#element instanceof HTMLElement) this.#element.title = title;
     return this;
   }
 
@@ -164,7 +173,11 @@ export default class BaseComponent {
   }
 
   createElement(tag: string) {
-    this.#element = document.createElement(tag);
+    this.#element =
+      this.#namespace === 'svg'
+        ? document.createElementNS('http://www.w3.org/2000/svg', tag)
+        : document.createElement(tag);
+
     return this;
   }
 

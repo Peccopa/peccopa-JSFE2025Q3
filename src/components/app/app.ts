@@ -4,6 +4,10 @@ import BaseComponent from '@/core/baseComponent';
 import appStore from '@/services/appStore';
 import styles from './app.module.scss';
 import '@/styles/global.scss';
+import Garage from '../garage/garage';
+import Winners from '../winners/winners';
+import { APP_CONSTANTS } from '@/constants/constants';
+import UI_TEXT from '@/constants/uiText';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -13,33 +17,28 @@ export default class App extends BaseComponent {
       ...props,
     });
 
-    this.subscriptions = appStore.subscribe([(state, signal) => this.switchPage(state, signal)]);
+    this.subscriptions = appStore.subscribe([(state, signal) => this.switchView(state, signal)]);
 
     this.render();
   }
 
-  render() {
+  private render() {
     if (this.children.length > 0) this.removeChildren();
 
-    const pages: Record<string, () => void> = {
-      Garage: this.showGarage.bind(this),
-      Results: this.showResults.bind(this),
-    };
-
-    const currentPageName = appStore.getState().page;
-    pages[currentPageName]();
+    const { view } = appStore.getState();
+    view === UI_TEXT.VIEWS.GARAGE ? this.showGarage() : this.showWinners();
   }
 
-  switchPage(_state: State, signal: Signal) {
-    if (signal.action === 'CLICK_GARAGE_BUTTON' || signal.action === 'CLICK_RESULTS_BUTTON')
+  private switchView(_state: State, signal: Signal) {
+    if (signal.action === 'CLICK_TO_GARAGE_BUTTON' || signal.action === 'CLICK_TO_WINNERS_BUTTON')
       this.render();
   }
 
-  showGarage() {
-    return this;
+  private showGarage() {
+    this.setChild(new Garage());
   }
 
-  showResults() {
-    return this;
+  private showWinners() {
+    this.setChild(new Winners());
   }
 }

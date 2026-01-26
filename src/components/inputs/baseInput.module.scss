@@ -1,0 +1,26 @@
+.baseInput {
+  display: flex;
+  min-height: 3rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.baseInput[type='text'] {
+  padding-left: 1rem;
+  min-width: 19rem;
+}
+
+.disabled {
+  pointer-events: none;
+  box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+  border: 0.1rem solid var(--color-shadow-2);
+
+  &::placeholder {
+    color: var(--color-shadow-2);
+  }
+
+  &[type='color'] {
+    opacity: 0.6;
+    filter: grayscale(60%);
+    cursor: not-allowed;
+  }
+}

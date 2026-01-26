@@ -1,0 +1,16 @@
+.removeButton {
+  height: 2rem;
+  min-width: 6rem;
+  font-size: 1.2rem;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-brand-1);
+    }
+
+    &:active {
+      background-color: var(--color-brand-1);
+      box-shadow: 0.5px 1px rgb(0 0 0 / 45%);
+    }
+  }
+}

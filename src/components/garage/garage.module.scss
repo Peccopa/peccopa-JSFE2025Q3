@@ -1,0 +1,11 @@
+.garage {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+.garage > :last-child {
+  margin-top: auto;
+}
