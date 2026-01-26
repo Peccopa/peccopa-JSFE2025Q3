@@ -1,5 +1,5 @@
 import type BaseComponent from '@/core/baseComponent';
-import type { CarState, EngineStatus, Garage, Winners } from './server';
+import type { CarState, Garage, Winners } from './server';
 
 export type View = 'GARAGE' | 'WINNERS';
 

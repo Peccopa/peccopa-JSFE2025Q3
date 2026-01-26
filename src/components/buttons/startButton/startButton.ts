@@ -4,8 +4,7 @@ import UI_TEXT from '@/constants/uiText';
 import dispatch from '@/services/dispatcher';
 import styles from './startButton.module.scss';
 import Dock from '@/components/dock/dock';
-import type BaseComponent from '@/core/baseComponent';
-import type { CarState, EngineStatus } from '@/types/server';
+import type { CarState } from '@/types/server';
 
 export default class StartButton extends BaseButton {
   constructor(props?: BaseComponentProps) {
