@@ -2,7 +2,7 @@ import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
 import styles from './updateForm.module.scss';
 import dispatch from '@/services/dispatcher';
-import type { CarPayload, CarPayloadUpdate } from '@/types/store';
+import type { CarPayloadUpdate } from '@/types/store';
 import appStore from '@/services/appStore';
 
 export default class UpdatrForm extends BaseComponent {

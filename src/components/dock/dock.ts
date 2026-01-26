@@ -8,8 +8,11 @@ import Track from '../track/track';
 import RemoveButton from '../buttons/removeButton/removeButton';
 import StartButton from '../buttons/startButton/startButton';
 import BrakeButton from '../buttons/brakeButton/brakeButton';
+import type { EngineStatus } from '@/types/server';
 
 export default class Dock extends BaseComponent {
+  engineStatus: EngineStatus = 'initial';
+
   constructor(props?: BaseComponentProps) {
     super({
       tag: 'div',

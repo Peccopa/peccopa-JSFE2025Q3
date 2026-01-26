@@ -29,6 +29,8 @@ export default class PreviousButton extends BaseButton {
 
   private render() {
     this.setClasses(styles.previousButton);
+
+    if (appStore.getState().view === UI_TEXT.VIEWS.WINNERS) this.disable();
   }
 
   private clickButton() {

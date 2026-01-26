@@ -3,6 +3,7 @@ import UI_TEXT from '@/constants/uiText';
 import BaseInput from '../baseInput';
 import appStore from '@/services/appStore';
 import type { Signal, State } from '@/types/store';
+import dispatch from '@/services/dispatcher';
 
 export default class UpdateInput extends BaseInput {
   constructor(props?: BaseComponentProps) {
@@ -15,10 +16,25 @@ export default class UpdateInput extends BaseInput {
         maxLength: 16,
       },
       placeholder: UI_TEXT.PLACEHOLDERS.UPDATE_CARNAME,
+      listeners: { input: () => this.onInputChange() },
       ...props,
     });
 
     this.subscriptions = appStore.subscribe([(state, signal) => this.clearInput(state, signal)]);
+
+    this.render();
+  }
+
+  render() {
+    if (this.element instanceof HTMLInputElement)
+      this.element.value = appStore.getState().updateInputValue;
+  }
+
+  onInputChange() {
+    if (this.element instanceof HTMLInputElement) {
+      const value = this.element.value;
+      dispatch({ action: 'UPDATE_INPUT_CHANGE', payload: value });
+    }
   }
 
   clearInput(_state: State, signal: Signal) {

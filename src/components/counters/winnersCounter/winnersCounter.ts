@@ -22,12 +22,12 @@ export default class WinnersCounter extends BaseComponent {
     const count = appStore.getState().counter.winnersCarsCount;
     this.setContent(count);
 
-    dispatch({ action: 'FETCH_WINNERS_CARS_COUNT' });
+    dispatch({ action: 'FETCH_WINNERS_CARS' });
   }
 
   updateCounter(_state: State, signal: Signal): void {
-    if (signal.action !== 'SET_WINNERS_CARS_COUNT') return;
+    if (signal.action !== 'SET_WINNERS_CARS') return;
 
-    this.setContent(signal.payload);
+    this.setContent(signal.payload.length);
   }
 }

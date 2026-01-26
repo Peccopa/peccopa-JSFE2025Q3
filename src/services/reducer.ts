@@ -13,6 +13,15 @@ export default function reducer(states: States, signal: Signal) {
     case 'STORE_RESET':
       return saveToLocalStorage({ ...currentState, ...initialState });
 
+    case 'CREATE_INPUT_CHANGE':
+      return saveToLocalStorage({ ...currentState, createInputValue: payload });
+    case 'UPDATE_INPUT_CHANGE':
+      return saveToLocalStorage({ ...currentState, updateInputValue: payload });
+    case 'CLICK_ON_CREATE_BUTTON':
+      return saveToLocalStorage({ ...currentState, createInputValue: '' });
+    case 'CLICK_ON_UPDATE_BUTTON':
+      return saveToLocalStorage({ ...currentState, updateInputValue: '' });
+
     case 'CLICK_TO_GARAGE_BUTTON':
       return saveToLocalStorage({ ...currentState, view: UI_TEXT.VIEWS.GARAGE });
     case 'CLICK_TO_WINNERS_BUTTON':
@@ -22,6 +31,14 @@ export default function reducer(states: States, signal: Signal) {
       return saveToLocalStorage({
         ...currentState,
         garage: [...payload],
+      });
+    case 'SET_WINNERS_CARS':
+      return saveToLocalStorage({
+        ...currentState,
+        counter: {
+          ...currentState.counter,
+          winnersCarsCount: payload.length,
+        },
       });
 
     case 'CLICK_GARAGE_NEXT_BUTTON':
@@ -42,15 +59,6 @@ export default function reducer(states: States, signal: Signal) {
         ...currentState,
         isCarSelected: !currentState.isCarSelected,
         selectedCarId: !currentState.isCarSelected ? id : null,
-      });
-
-    case 'SET_WINNERS_CARS_COUNT': // удалить?
-      return saveToLocalStorage({
-        ...currentState,
-        counter: {
-          ...currentState.counter,
-          winnersCarsCount: payload,
-        },
       });
 
     default:

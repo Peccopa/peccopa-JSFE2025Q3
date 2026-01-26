@@ -10,6 +10,8 @@ const initialState: State = {
   currentWinnersPage: APP_CONSTANTS.CURRENT_WINNERS_PAGE,
   isCarSelected: false,
   selectedCarId: null,
+  createInputValue: '',
+  updateInputValue: '',
   counter: {
     winnersCarsCount: APP_CONSTANTS.WINNERS_CARS_COUNT,
     winnersPagesCount: APP_CONSTANTS.WINNERS_PAGES_COUNT,

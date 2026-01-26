@@ -1,5 +1,5 @@
 import type BaseComponent from '@/core/baseComponent';
-import type { Garage } from './server';
+import type { CarState, EngineStatus, Garage, Winners } from './server';
 
 export type View = 'GARAGE' | 'WINNERS';
 
@@ -10,6 +10,8 @@ export type State = {
   currentWinnersPage: number;
   isCarSelected: boolean;
   selectedCarId: number | null;
+  createInputValue: string;
+  updateInputValue: string;
   counter: {
     winnersCarsCount: number;
     winnersPagesCount: number;
@@ -69,16 +71,16 @@ export type Signal =
       payload?: number;
     }
   | {
+      action: 'FETCH_WINNERS_CARS';
+      payload?: number;
+    }
+  | {
       action: 'SET_GARAGE_CARS';
       payload: Garage;
     }
   | {
-      action: 'FETCH_WINNERS_CARS_COUNT';
-      payload?: number;
-    }
-  | {
-      action: 'SET_WINNERS_CARS_COUNT';
-      payload: number;
+      action: 'SET_WINNERS_CARS';
+      payload: Winners;
     }
   | {
       action: 'CLICK_ON_CREATE_BUTTON';
@@ -110,7 +112,7 @@ export type Signal =
     }
   | {
       action: 'CLICK_ON_START_BUTTON';
-      payload?: string;
+      payload: CarState;
     }
   | {
       action: 'CLICK_ON_BRAKE_BUTTON';
@@ -122,7 +124,15 @@ export type Signal =
     }
   | {
       action: 'UPDATE_CAR_IN_GARAGE';
-      payload: CarPayload;
+      payload: CarPayloadUpdate;
+    }
+  | {
+      action: 'CREATE_INPUT_CHANGE';
+      payload: string;
+    }
+  | {
+      action: 'UPDATE_INPUT_CHANGE';
+      payload: string;
     };
 
 export type StoreListener = (state: State, signal: Signal) => void;
