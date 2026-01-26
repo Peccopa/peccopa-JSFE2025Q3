@@ -6,6 +6,8 @@ import styles from './app.module.scss';
 import '@/styles/global.scss';
 import Garage from '../garage/garage';
 import Winners from '../winners/winners';
+import { APP_CONSTANTS } from '@/constants/constants';
+import UI_TEXT from '@/constants/uiText';
 
 export default class App extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -24,7 +26,7 @@ export default class App extends BaseComponent {
     if (this.children.length > 0) this.removeChildren();
 
     const { view } = appStore.getState();
-    view === 'GARAGE' ? this.showGarage() : this.showWinners();
+    view === UI_TEXT.VIEWS.GARAGE ? this.showGarage() : this.showWinners();
   }
 
   private switchView(_state: State, signal: Signal) {

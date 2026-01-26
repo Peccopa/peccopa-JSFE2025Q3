@@ -34,7 +34,9 @@ export default class PreviousButton extends BaseButton {
   private clickButton() {
     const { view } = appStore.getState();
     const action =
-      view === 'GARAGE' ? 'CLICK_GARAGE_PREVIOUS_BUTTON' : 'CLICK_WINNERS_PREVIOUS_BUTTON';
+      view === UI_TEXT.VIEWS.GARAGE
+        ? 'CLICK_GARAGE_PREVIOUS_BUTTON'
+        : 'CLICK_WINNERS_PREVIOUS_BUTTON';
     dispatch({ action });
   }
 

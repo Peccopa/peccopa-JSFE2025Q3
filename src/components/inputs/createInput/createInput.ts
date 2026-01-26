@@ -14,7 +14,6 @@ export default class CreateInput extends BaseInput {
         required: true,
         maxLength: 16,
       },
-
       placeholder: UI_TEXT.PLACEHOLDERS.CREATE_CARNAME,
       ...props,
     });

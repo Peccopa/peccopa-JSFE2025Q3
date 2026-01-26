@@ -1,14 +1,14 @@
 import type { BaseComponentProps } from '@/types/components';
 import BaseComponent from '@/core/baseComponent';
-import styles from './form.module.scss';
+import styles from './createForm.module.scss';
 import dispatch from '@/services/dispatcher';
 import type { CarPayload } from '@/types/store';
 
-export default class Form extends BaseComponent {
+export default class CreateForm extends BaseComponent {
   constructor(props?: BaseComponentProps) {
     super({
       tag: 'form',
-      classes: styles.form,
+      classes: styles.createForm,
       listeners: { submit: (event: Event | SubmitEvent) => this.onSubmit(event) },
       ...props,
     });
@@ -32,6 +32,6 @@ export default class Form extends BaseComponent {
       color,
     };
 
-    dispatch({ action: 'ADD_CAR_TO_GARAGE', payload: car });
+    dispatch({ action: 'CREATE_CAR_IN_GARAGE', payload: car });
   }
 }

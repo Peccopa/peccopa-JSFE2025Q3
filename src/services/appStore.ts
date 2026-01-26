@@ -7,7 +7,9 @@ const initialState: State = {
   view: UI_TEXT.VIEWS.GARAGE,
   garage: [{ name: UI_TEXT.CARS.DEFAULT, color: '#000000', id: 1 }],
   currentGaragePage: APP_CONSTANTS.CURRENT_GARAGE_PAGE,
+  currentWinnersPage: APP_CONSTANTS.CURRENT_WINNERS_PAGE,
   isCarSelected: false,
+  selectedCarId: null,
   counter: {
     winnersCarsCount: APP_CONSTANTS.WINNERS_CARS_COUNT,
     winnersPagesCount: APP_CONSTANTS.WINNERS_PAGES_COUNT,
@@ -16,7 +18,7 @@ const initialState: State = {
 };
 
 function normalizeState(state: State): State {
-  const newState = { ...state };
+  const newState = { ...state, isCarSelected: false, selectedCarId: null };
   return newState;
 }
 

@@ -6,7 +6,7 @@ import appStore from '@/services/appStore';
 import type { Signal, State } from '@/types/store';
 
 export default abstract class BaseButton extends BaseComponent {
-  private wasInitiallyDisabled: boolean | null = null;
+  private previousButtonState: boolean | null = null;
 
   constructor(props?: Omit<BaseComponentProps, 'tag'>) {
     super({
@@ -53,11 +53,11 @@ export default abstract class BaseButton extends BaseComponent {
     if (signal.action !== 'CLICK_ON_SELECT_BUTTON') return;
     if (this.parent?.parent === signal.payload) return;
 
-    if (this.wasInitiallyDisabled === null) {
-      this.wasInitiallyDisabled = this.isDisabled();
+    if (this.previousButtonState === null) {
+      this.previousButtonState = this.isDisabled();
     }
 
-    if (this.wasInitiallyDisabled) return;
+    if (this.previousButtonState) return;
 
     if (this.isDisabled()) {
       this.enable();

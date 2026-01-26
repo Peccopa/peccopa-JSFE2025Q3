@@ -36,9 +36,12 @@ export default function reducer(states: States, signal: Signal) {
       });
 
     case 'CLICK_ON_SELECT_BUTTON':
+      const id = Number(signal.payload.element?.id.split('-').at(-1));
+
       return saveToLocalStorage({
         ...currentState,
         isCarSelected: !currentState.isCarSelected,
+        selectedCarId: !currentState.isCarSelected ? id : null,
       });
 
     case 'SET_WINNERS_CARS_COUNT': // удалить?

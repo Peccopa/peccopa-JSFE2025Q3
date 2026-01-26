@@ -3,6 +3,7 @@ import BaseComponent from '@/core/baseComponent';
 import styles from './pagesCounter.module.scss';
 import appStore from '@/services/appStore';
 import type { Signal, State } from '@/types/store';
+import UI_TEXT from '@/constants/uiText';
 
 export default class PagesCounter extends BaseComponent {
   constructor(props?: BaseComponentProps) {
@@ -18,8 +19,9 @@ export default class PagesCounter extends BaseComponent {
   }
 
   private render() {
-    const count = appStore.getState().currentGaragePage;
-    this.setContent(count);
+    const { view } = appStore.getState();
+    if (view === UI_TEXT.VIEWS.GARAGE) this.setContent(appStore.getState().currentGaragePage);
+    if (view === UI_TEXT.VIEWS.WINNERS) this.setContent(appStore.getState().currentWinnersPage);
   }
 
   updateCounter(_state: State, signal: Signal): void {
@@ -29,7 +31,7 @@ export default class PagesCounter extends BaseComponent {
       signal.action === 'CLICK_WINNERS_NEXT_BUTTON'
     ) {
       const { view, currentGaragePage } = appStore.getState();
-      if (view === 'GARAGE') {
+      if (view === UI_TEXT.VIEWS.GARAGE) {
         this.setContent(currentGaragePage);
       }
     }

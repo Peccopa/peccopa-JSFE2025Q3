@@ -7,7 +7,9 @@ export type State = {
   view: View;
   garage: Garage;
   currentGaragePage: number;
+  currentWinnersPage: number;
   isCarSelected: boolean;
+  selectedCarId: number | null;
   counter: {
     winnersCarsCount: number;
     winnersPagesCount: number;
@@ -23,6 +25,10 @@ export type States = {
 export type CarPayload = {
   name: string;
   color: string;
+};
+
+export type CarPayloadUpdate = CarPayload & {
+  id: number;
 };
 
 export type Signal =
@@ -111,7 +117,11 @@ export type Signal =
       payload?: string;
     }
   | {
-      action: 'ADD_CAR_TO_GARAGE';
+      action: 'CREATE_CAR_IN_GARAGE';
+      payload: CarPayload;
+    }
+  | {
+      action: 'UPDATE_CAR_IN_GARAGE';
       payload: CarPayload;
     };
 
