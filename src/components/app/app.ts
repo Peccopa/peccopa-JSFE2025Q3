@@ -6,7 +6,6 @@ import styles from './app.module.scss';
 import '@/styles/global.scss';
 import Garage from '../garage/garage';
 import Winners from '../winners/winners';
-import { APP_CONSTANTS } from '@/constants/constants';
 import UI_TEXT from '@/constants/uiText';
 
 export default class App extends BaseComponent {
