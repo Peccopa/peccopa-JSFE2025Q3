@@ -11,7 +11,8 @@
     "ci:format": "prettier --check .",
     "lint": "eslint .",
     "prepare": "husky install",
-    "check-branch": "validate-branch-name"
+    "check-branch": "validate-branch-name",
+    "test": "jest"
   },
   "devDependencies": {
     "@types/node": "^25.0.9",
@@ -22,6 +23,7 @@
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-unicorn": "^62.0.0",
     "husky": "^9.1.7",
+    "jest": "^30.2.0",
     "prettier": "^3.8.0",
     "sass": "^1.97.2",
     "typescript": "^5.9.3",
