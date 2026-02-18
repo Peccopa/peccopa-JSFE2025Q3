@@ -1,5 +1,5 @@
-import type { BaseComponentProps } from '@/types/components';
-import BaseComponent from '@/core/baseComponent';
+import type { BaseComponentProps } from '@/types/components/base';
+import BaseComponent from '@/core/components/baseComponent';
 import styles from './pagesCounter.module.scss';
 import appStore from '@/services/appStore';
 import type { Signal, State } from '@/types/store';

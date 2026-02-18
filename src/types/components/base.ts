@@ -1,4 +1,4 @@
-import BaseComponent from '@/core/baseComponent';
+import BaseComponent from '@/core/components/baseComponent';
 
 export type ListenersMap = Record<string, EventListener>;
 export type AttributeValue = string | number | boolean | null | undefined;
@@ -8,7 +8,6 @@ export type Namespace = 'html' | 'svg';
 export type BaseComponentProps = {
   tag?: string;
   namespace?: 'html' | 'svg';
-  parent?: BaseComponent | null;
   classes?: string[] | string;
   children?: BaseComponent[];
   listeners?: ListenersMap;
@@ -16,11 +15,4 @@ export type BaseComponentProps = {
   content?: string | number | Node;
   id?: string;
   title?: string;
-  source?: string;
-  href?: string;
-  type?: string;
-  alt?: string;
-  name?: string;
-  htmlFor?: string;
-  placeholder?: string;
 };

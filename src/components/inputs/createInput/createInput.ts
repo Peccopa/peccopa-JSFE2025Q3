@@ -1,4 +1,4 @@
-import type { BaseComponentProps } from '@/types/components';
+import type { BaseComponentProps } from '@/types/components/base';
 import UI_TEXT from '@/constants/uiText';
 import BaseInput from '../baseInput';
 import appStore from '@/services/appStore';

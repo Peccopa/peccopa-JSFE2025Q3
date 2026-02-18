@@ -1,5 +1,5 @@
-import type { BaseComponentProps } from '@/types/components';
-import BaseComponent from '@/core/baseComponent';
+import type { BaseComponentProps } from '@/types/components/base';
+import BaseComponent from '@/core/components/baseComponent';
 import styles from './winnersCounter.module.scss';
 import appStore from '@/services/appStore';
 import dispatch from '@/services/dispatcher';

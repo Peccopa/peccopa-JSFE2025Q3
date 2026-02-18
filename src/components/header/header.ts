@@ -1,5 +1,5 @@
-import type { BaseComponentProps } from '@/types/components';
-import BaseComponent from '@/core/baseComponent';
+import type { BaseComponentProps } from '@/types/components/base';
+import BaseComponent from '@/core/components/baseComponent';
 import styles from './header.module.scss';
 import Container from '../container/container';
 import GarageTitle from '../titles/garageTitle/garageTitle';

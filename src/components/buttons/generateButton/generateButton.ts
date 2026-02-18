@@ -1,4 +1,4 @@
-import type { BaseComponentProps } from '@/types/components';
+import type { BaseComponentProps } from '@/types/components/base';
 import BaseButton from '../baseButton';
 import styles from './generateButton.module.scss';
 import UI_TEXT from '@/constants/uiText';

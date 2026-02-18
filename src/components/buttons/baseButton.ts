@@ -1,6 +1,6 @@
-import type { BaseComponentProps } from '@/types/components';
+import type { BaseComponentProps } from '@/types/components/base';
 import SoundManager from '@/services/soundManager';
-import BaseComponent from '@/core/baseComponent';
+import BaseComponent from '@/core/components/baseComponent';
 import styles from './baseButton.module.scss';
 import appStore from '@/services/appStore';
 import type { Signal, State } from '@/types/store';

@@ -1,4 +1,4 @@
-import type { BaseComponentProps } from '@/types/components';
+import type { BaseComponentProps } from '@/types/components/base';
 import BaseInput from '../baseInput';
 
 export default class ColorPicker extends BaseInput {
