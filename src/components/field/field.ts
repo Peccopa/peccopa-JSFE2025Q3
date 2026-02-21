@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '@/types/components/base';
-import BaseComponent from '@/core/components/baseComponent';
+import BaseComponent from '@/core/components/BaseComponent';
 import styles from './field.module.scss';
 import Dock from '../dock/dock';
 import appStore from '@/services/appStore';

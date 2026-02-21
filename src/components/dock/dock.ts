@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '@/types/components/base';
-import BaseComponent from '@/core/components/baseComponent';
+import BaseComponent from '@/core/components/BaseComponent';
 import styles from './dock.module.scss';
 import Container from '../container/container';
 import SelectButton from '../buttons/selectButton/selectButton';

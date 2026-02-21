@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '@/types/components/base';
-import BaseComponent from '@/core/components/baseComponent';
+import BaseComponent from '@/core/components/BaseComponent';
 import styles from './track.module.scss';
 import Car from '../car/carSVG';
 import type { Signal, State } from '@/types/store';

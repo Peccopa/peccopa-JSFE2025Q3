@@ -1,4 +1,4 @@
-import type BaseComponent from '@/core/components/baseComponent';
+import type BaseComponent from '@/core/components/BaseComponent';
 import type { CarState, Garage, Winners } from './server';
 
 export type View = 'GARAGE' | 'WINNERS';

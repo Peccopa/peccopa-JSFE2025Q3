@@ -1,5 +1,5 @@
 import type { BaseComponentProps } from '@/types/components/base';
-import BaseComponent from '@/core/components/baseComponent';
+import BaseComponent from '@/core/components/BaseComponent';
 import styles from './updateForm.module.scss';
 import dispatch from '@/services/dispatcher';
 import type { CarPayloadUpdate } from '@/types/store';
