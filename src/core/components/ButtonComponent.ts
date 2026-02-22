@@ -1,4 +1,4 @@
-import BaseComponent from './BaseComponent';
+import BaseComponent from './BaseComponent/BaseComponent';
 import type { ButtonComponentProps } from '../../types/components/ButtonComponent.types';
 
 export class ButtonComponent extends BaseComponent {

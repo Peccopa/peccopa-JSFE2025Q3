@@ -1,15 +1,9 @@
-import type {
-  BaseComponentProps,
-  ListenersMap,
-  AttributesMap,
-} from '../../types/components/BaseComponent.types';
-
-import DomManager from '../../core/components/managers/DomManager';
+import type { BaseComponentProps, ListenersMap, AttributesMap } from './BaseComponent.types';
+import DomFacade from './managers/DomFacade';
 
 export default class BaseComponent {
-  private dom: DomManager;
-
-  #parent: BaseComponent | null = null;
+  private dom: DomFacade;
+  private _parent: BaseComponent | null = null;
 
   constructor({
     tag = 'div',
@@ -22,7 +16,7 @@ export default class BaseComponent {
     id,
     title,
   }: BaseComponentProps = {}) {
-    this.dom = new DomManager(this, tag, namespace);
+    this.dom = new DomFacade(this, tag, namespace);
 
     if (classes) this.setClasses(classes);
     if (children) this.setChildren(children);
@@ -33,35 +27,107 @@ export default class BaseComponent {
     if (title !== undefined) this.setTitle(title);
   }
 
+  // ===== Core Properties =====
   get element(): HTMLElement | SVGElement | null {
     return this.dom.element;
   }
 
   get parent(): BaseComponent | null {
-    return this.#parent;
+    return this._parent;
+  }
+
+  get root(): BaseComponent {
+    return this._parent ? this._parent.root : this;
   }
 
   get children(): BaseComponent[] {
     return this.dom.children.list;
   }
 
-  get root(): BaseComponent {
-    return this.#parent ? this.#parent.root : this;
-  }
-
-  get content(): string {
-    return this.element?.textContent ?? '';
-  }
-
-  get id(): string {
+  get id(): string | null {
     return this.element?.id ?? '';
   }
 
+  get content(): string | null {
+    if (this.children.length > 0) return null;
+    return this.element?.textContent ?? '';
+  }
+
+  // ===== Parent / Hierarchy Management =====
   protected setParent(parent: BaseComponent | null) {
-    this.#parent = parent;
+    this._parent = parent;
     return this;
   }
 
+  public findParent<T extends BaseComponent, A extends unknown[] = []>(
+    Class: new (...arguments_: A) => T,
+  ): T | null {
+    let current = this.parent;
+    while (current) {
+      if (current instanceof Class) return current as T;
+      current = current.parent;
+    }
+    return null;
+  }
+
+  public findChild<T extends BaseComponent, A extends unknown[] = []>(
+    Class: new (...arguments_: A) => T,
+  ): T | null {
+    return this.dom.children.list.reduce<T | null>((acc, child) => {
+      if (acc) return acc;
+      if (child instanceof Class) return child as T;
+      return child.findChild(Class);
+    }, null);
+  }
+
+  public findParentByClass(className: string): BaseComponent | null {
+    let current = this.parent;
+    while (current) {
+      if (current.element?.classList.contains(className)) return current;
+      current = current.parent;
+    }
+    return null;
+  }
+
+  public findParentById(id: string): BaseComponent | null {
+    let current = this.parent;
+    while (current) {
+      if (current.id === id) return current;
+      current = current.parent;
+    }
+    return null;
+  }
+
+  public findChildByClass(className: string): BaseComponent | null {
+    return this.dom.children.list.reduce<BaseComponent | null>((acc, child) => {
+      if (acc) return acc;
+      if (child.element?.classList.contains(className)) return child;
+      return child.findChildByClass(className);
+    }, null);
+  }
+
+  public findChildById(id: string): BaseComponent | null {
+    return this.dom.children.list.reduce<BaseComponent | null>((acc, child) => {
+      if (acc) return acc;
+      if (child.id === id) return child;
+      return child.findChildById(id);
+    }, null);
+  }
+
+  public detach(): this {
+    this.parent?.dom.children.detach(this);
+    return this;
+  }
+
+  public destroy(): this {
+    this.dom.events.destroy();
+    this.dom.children.destroy();
+    this.dom.element?.remove();
+    this._parent = null;
+    return this;
+  }
+
+  // ===== Class Management =====
   public setClasses(classes: string[] | string) {
     this.dom.classes.add(classes);
     return this;
@@ -86,6 +152,7 @@ export default class BaseComponent {
     return this.dom.classes.has(classes);
   }
 
+  // ===== Attribute Management =====
   public setAttributes(attributes: AttributesMap) {
     this.dom.attributes.set(attributes);
     return this;
@@ -105,6 +172,7 @@ export default class BaseComponent {
     return this.dom.attributes.has(key);
   }
 
+  // ===== Children Management =====
   public setChildren(children: BaseComponent | BaseComponent[]) {
     this.dom.children.set(children);
     return this;
@@ -125,21 +193,7 @@ export default class BaseComponent {
     return this;
   }
 
-  public remove() {
-    this.dom.events.destroy();
-    this.dom.children.destroy();
-    this.dom.element?.remove();
-
-    if (this.#parent) {
-      const index = this.#parent.children.indexOf(this);
-      if (index !== -1) {
-        this.#parent.children.splice(index, 1);
-      }
-    }
-
-    this.#parent = null;
-  }
-
+  // ===== Event Management =====
   public setListeners(listeners: ListenersMap) {
     this.dom.events.add(listeners);
     return this;
@@ -155,26 +209,18 @@ export default class BaseComponent {
     return this;
   }
 
-  public setContent(content: string | number | Node) {
-    if (!this.dom.element) return this;
-    this.destroyChildren();
-
-    if (content instanceof Node) {
-      this.dom.element.appendChild(content);
-    } else {
-      this.dom.element.textContent = String(content);
-    }
-
+  // ===== Content Management =====
+  public setContent(content: string | number) {
+    this.dom.content.set(content);
     return this;
   }
 
   public clearContent() {
-    if (!this.dom.element) return this;
-    this.destroyChildren();
-    this.dom.element.textContent = '';
+    this.dom.content.clear();
     return this;
   }
 
+  // ===== ID / Title Management =====
   public setId(id: string) {
     if (this.dom.element) this.dom.element.id = id;
     return this;
@@ -187,6 +233,7 @@ export default class BaseComponent {
     return this;
   }
 
+  // ===== Style Management =====
   public setStyle(styles: Partial<CSSStyleDeclaration>) {
     this.dom.styles.set(styles);
     return this;
@@ -197,6 +244,7 @@ export default class BaseComponent {
     return this;
   }
 
+  // ===== Visibility =====
   public show(animated = true, duration = 500) {
     this.dom.visibility.show(animated, duration);
     return this;
@@ -205,26 +253,5 @@ export default class BaseComponent {
   public hide(animated = true, duration = 500) {
     this.dom.visibility.hide(animated, duration);
     return this;
-  }
-
-  public findParent<T extends BaseComponent, A extends unknown[] = []>(
-    Class: new (...arguments_: A) => T,
-  ): T | null {
-    let current = this.parent;
-    while (current) {
-      if (current instanceof Class) return current as T;
-      current = current.parent;
-    }
-    return null;
-  }
-
-  public findChild<T extends BaseComponent, A extends unknown[] = []>(
-    Class: new (...arguments_: A) => T,
-  ): T | null {
-    return this.dom.children.list.reduce<T | null>((acc, child) => {
-      if (acc) return acc;
-      if (child instanceof Class) return child as T;
-      return child.findChild(Class);
-    }, null);
   }
 }

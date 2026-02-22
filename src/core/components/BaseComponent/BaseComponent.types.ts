@@ -1,4 +1,4 @@
-import BaseComponent from '../../core/components/BaseComponent';
+import BaseComponent from './BaseComponent';
 
 export type ListenersMap = Record<string, EventListener>;
 export type AttributeValue = string | number | boolean | null | undefined;
@@ -13,7 +13,7 @@ export type BaseComponentProps = {
   children?: BaseComponent[];
   listeners?: ListenersMap;
   attributes?: AttributesMap;
-  content?: string | number | Node;
+  content?: string | number;
   id?: string;
   title?: string;
 };
