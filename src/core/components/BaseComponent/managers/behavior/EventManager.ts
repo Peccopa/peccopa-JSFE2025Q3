@@ -12,7 +12,11 @@ export default class EventManager {
   public add(listeners: ListenersMap): this {
     Object.entries(listeners).forEach(([event, handler]) => {
       this.element?.addEventListener(event, handler);
-      if (!this.listeners.includes({ event, handler })) {
+      if (
+        !this.listeners.some((listener) => {
+          listener.event === event && listener.handler === handler;
+        })
+      ) {
         this.listeners.push({ event, handler });
       }
     });
@@ -29,13 +33,21 @@ export default class EventManager {
     return this;
   }
 
-  public addSubscription(unsubscribe: () => void): this {
-    this.subscriptions.push(unsubscribe);
+  addSubscriptions(unsubscribe: (() => void) | (() => void)[]): this {
+    const list = Array.isArray(unsubscribe) ? unsubscribe : [unsubscribe];
+    this.subscriptions.push(...list);
     return this;
   }
 
   public clearSubscriptions(): this {
-    this.subscriptions.forEach((unsubscribe) => unsubscribe());
+    this.subscriptions.forEach((unsubscribe) => {
+      try {
+        unsubscribe();
+      } catch (error) {
+        console.error('Subscription cleanup failed', error);
+      }
+    });
+
     this.subscriptions = [];
     return this;
   }

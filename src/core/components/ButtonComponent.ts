@@ -14,6 +14,8 @@ export class ButtonComponent extends BaseComponent {
     if (disabled !== undefined) this.setDisabled(disabled);
     if (name !== undefined) this.setName(name);
     if (value !== undefined) this.setValue(value);
+
+    // this.addSubscription([])
   }
 
   private get button(): HTMLButtonElement {
@@ -23,7 +25,7 @@ export class ButtonComponent extends BaseComponent {
     return this.element;
   }
 
-  public setType(type: 'button' | 'submit' | 'reset') {
+  public setType(type: HTMLButtonElement['type']) {
     this.button.type = type;
     return this;
   }

@@ -3,6 +3,7 @@ import type { Namespace } from '../BaseComponent.types';
 
 import {
   ElementManager,
+  HierarchyManager,
   ChildrenManager,
   ClassManager,
   StyleManager,
@@ -15,6 +16,7 @@ import {
 export default class DomFacade {
   private readonly core: {
     element: ElementManager;
+    hierarchy: HierarchyManager;
     children: ChildrenManager;
   };
 
@@ -36,6 +38,7 @@ export default class DomFacade {
 
     this.core = {
       element: elementManager,
+      hierarchy: new HierarchyManager(owner),
       children: new ChildrenManager(owner, element),
     };
 
@@ -56,6 +59,10 @@ export default class DomFacade {
 
   get element() {
     return this.core.element.domElement;
+  }
+
+  get hierarchy() {
+    return this.core.hierarchy;
   }
 
   get children() {
